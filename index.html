@@ -2219,7 +2219,7 @@ async function refreshLiveTiming(manual=false){
  let succeeded=false;
  try{
    const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),12000);
-   let response;try{response=await fetch(LIVE_TIMING_API_URL+'?t='+Date.now(),{method:'GET',cache:'no-store',headers:{'Accept':'application/json','Cache-Control':'no-cache'},signal:controller.signal});}finally{clearTimeout(timeout)}
+   let response;try{response=await fetch(LIVE_TIMING_API_URL+'?t='+Date.now(),{method:'GET',cache:'no-store',headers:{'Accept':'application/json','Cache-Control':'no-cache','apikey':SUPABASE_PUBLISHABLE_KEY},signal:controller.signal});}finally{clearTimeout(timeout)}
    if(!response.ok)throw new Error(response.status===429?'Limite de requisições atingido.':'HTTP '+response.status);
    const data=await response.json();
    if(!data||typeof data!=='object'||Array.isArray(data))throw new Error('Resposta inválida da API Emperor Servers.');
@@ -2236,7 +2236,10 @@ async function refreshLiveTiming(manual=false){
    const rows=document.getElementById('apiTimingRows');if(rows)rows.innerHTML='<tr><td colspan="12" class="empty">Falha ao consultar o Live Timing: '+rl99Escape(error?.message||'erro desconhecido')+'. Verifique a função live-timing-proxy no Supabase.</td></tr>';
  }finally{
    liveTimingInFlight=false;
-   if(liveTimingPoll!==null){clearTimeout(liveTimingPoll);liveTimingPoll=setTimeout(()=>{if(!document.hidden)refreshLiveTiming();else scheduleLiveTimingResume()},succeeded?10000:5000)}
+   // Sempre agenda a próxima consulta, inclusive após a primeira chamada do carregamento.
+   // Antes, o agendamento dependia de liveTimingPoll já existir, mas ele começa como null.
+   if(liveTimingPoll!==null)clearTimeout(liveTimingPoll);
+   liveTimingPoll=setTimeout(()=>{if(!document.hidden)refreshLiveTiming();else scheduleLiveTimingResume()},succeeded?10000:5000);
  }
  return succeeded;
 }
@@ -2747,7 +2750,7 @@ function setEntryMode(mode){
 const rl117PreferenceKey='rl117_keep_signed_in';
 function rl117KeepSignedIn(){try{return localStorage.getItem(rl117PreferenceKey)!=='0'}catch(_){return true}}
 function rl117SavePreference(){const input=document.getElementById('rl117Remember');if(input)try{localStorage.setItem(rl117PreferenceKey,input.checked?'1':'0')}catch(_){}}
-(function rl117InitRemember(){const input=document.getElementById('rl117Remember');if(input)input.checked=rl117KeepSignedIn()})();
+(function rl117InitRemember(){const input=document.getElementById('rl117Remember');if(input){input.checked=rl117KeepSignedIn();input.addEventListener('change',rl117SavePreference)}})();
 // V115 — executar somente após login interativo bem-sucedido, nunca em falha ou restauração de sessão.
 // V118: a tela de boas-vindas permanece até o portal terminar de preparar a sessão.
 let rl118WelcomeStarted=0;
@@ -3024,16 +3027,15 @@ async function migrateLocalDataToCloud(){if(!cloudIsAdmin)return alert('Entre co
 async function initializeCloud(){
  try{
   const {data,error}=await supabaseClient.auth.getSession();if(error)throw error;
-  if(data.session&&rl117KeepSignedIn()){
-   // A tela de boas-vindas cobre o painel antes de revelar os dados restaurados.
+  if(data.session){
+   // Restaura qualquer sessão válida salva pelo Supabase. Uma preferência antiga
+   // de navegador não pode encerrar uma sessão válida silenciosamente.
    rl115PlayWelcome();cloudUser=data.session.user;
    await refreshCloudRole();await loadCloudData();await afterCloudLogin();await loadGarage();await rl118FinishWelcome();
-  }else if(data.session){
-   await supabaseClient.auth.signOut();
+  }else{
+   document.getElementById('cloudStatus').textContent='Supabase pronto. Faça login ou crie sua conta de piloto.';
    document.getElementById('entryGate').classList.remove('hidden');setEntryMode('login');
-   document.getElementById('cloudStatus').textContent='Login automático desativado. Entre com sua conta.';
   }
-  else{document.getElementById('cloudStatus').textContent='Supabase pronto. Faça login ou crie sua conta de piloto.';document.getElementById('entryGate').classList.remove('hidden');setEntryMode('login')}
  }catch(e){
   rl118WelcomeError();
   document.getElementById('cloudStatus').textContent='Falha ao conectar ao Supabase: '+e.message;
