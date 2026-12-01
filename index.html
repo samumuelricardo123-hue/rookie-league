@@ -4214,6 +4214,46 @@ function rl130UpdateCompare(){const driver=db.drivers.find(d=>String(d.id)===Str
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.getElementById('rl130DriverModal')?.hidden)rl130CloseDriver()});
 </script>
 
+
+<style id="rl88NewsReaderFullscreenFix">
+/* Leitor de notícias em tela cheia: ocupa toda a área disponível */
+#rl88NewsReader{
+  position:fixed!important;inset:0!important;z-index:2147483000!important;
+  display:block!important;width:100vw!important;height:100vh!important;height:100dvh!important;
+  max-width:none!important;max-height:none!important;margin:0!important;padding:0!important;
+  overflow:hidden!important;background:#07100a!important;box-sizing:border-box!important;
+}
+#rl88NewsReader[hidden]{display:none!important}
+#rl88NewsReader .rl88ReaderPanel{
+  position:relative!important;width:100%!important;height:100%!important;
+  min-width:0!important;min-height:100%!important;max-width:none!important;max-height:none!important;
+  margin:0!important;padding:clamp(26px,5vh,64px) clamp(20px,7vw,110px)!important;
+  overflow-x:hidden!important;overflow-y:auto!important;box-sizing:border-box!important;
+  border:0!important;border-radius:0!important;box-shadow:none!important;
+  background:radial-gradient(ellipse at 50% 0%,#1b3521 0%,#0d1a11 48%,#07100a 100%)!important;
+  scrollbar-gutter:stable;
+}
+#rl88ReaderBody{width:min(100%,1100px)!important;margin:0 auto!important;padding:12px 0 40px!important;box-sizing:border-box!important}
+#rl88NewsReader .rl88ReaderClose{
+  position:sticky!important;top:0!important;float:right!important;margin:0 -54px 12px 18px!important;
+  width:46px!important;height:46px!important;display:grid!important;place-items:center!important;
+  background:#14231a!important;border:1px solid #64883f!important;border-radius:10px!important;
+  color:#eff8ed!important;font-size:22px!important;z-index:5!important;
+}
+#rl88NewsReader .rl88ReaderCategory{margin-top:14px!important;font-size:12px!important}
+#rl88NewsReader .rl88ReaderPanel h2{font-size:clamp(30px,5vw,58px)!important;line-height:1.08!important;max-width:1000px!important;margin:18px 0 22px!important}
+#rl88NewsReader .rl88ReaderByline{font-size:12px!important;padding-bottom:24px!important}
+#rl88NewsReader .rl88ReaderText{font-size:clamp(16px,1.35vw,19px)!important;line-height:1.9!important;margin:32px 0 44px!important;white-space:normal!important;overflow-wrap:anywhere!important}
+#rl88NewsReader .rl88ReaderFooter{padding:22px 0 8px!important}
+body.rl88ReaderOpen{overflow:hidden!important}
+@media(max-width:650px){
+ #rl88NewsReader .rl88ReaderPanel{padding:18px 18px 34px!important}
+ #rl88ReaderBody{padding-top:8px!important}
+ #rl88NewsReader .rl88ReaderClose{margin:0 0 12px 12px!important;width:42px!important;height:42px!important}
+ #rl88NewsReader .rl88ReaderPanel h2{font-size:clamp(28px,8vw,40px)!important}
+ #rl88NewsReader .rl88ReaderText{font-size:16px!important;line-height:1.8!important;margin:24px 0 34px!important}
+}
+</style>
 </body></html>
 
 <style>/* Perfil sem cabeçalho duplicado: a foto do piloto aparece apenas na carteira Super Licença. */
