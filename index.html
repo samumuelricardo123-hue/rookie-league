@@ -2099,7 +2099,7 @@ function rl97OpenLiveTiming(){showPage('home');setTimeout(()=>document.getElemen
 
 // Emperor Servers ACSM Web API: leaderboard endpoint is rate-limited.
 const LIVE_TIMING_API_URL=SUPABASE_URL+'/functions/v1/live-timing-proxy';
-let liveTimingPoll=null;
+let liveTimingPoll=null,liveTimingInFlight=false,liveTimingLastSuccess=0,liveTimingRetryDelay=10000;
 function pickValue(obj,keys,fallback='—'){
  for(const key of keys){if(obj&&obj[key]!==undefined&&obj[key]!==null&&obj[key]!=='')return obj[key];}
  return fallback;
@@ -2213,27 +2213,32 @@ function rl102UpdateRaceInfo(data){
 
 async function refreshLiveTiming(manual=false){
  const status=document.getElementById('apiTimingStatus'),dot=document.querySelector('.apiLiveDot');
- if(!status)return;
+ if(!status||liveTimingInFlight)return;
+ liveTimingInFlight=true;
  try{
-   const response=await fetch(LIVE_TIMING_API_URL,{method:'GET',cache:'no-store'});
+   const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),12000);
+   let response;try{response=await fetch(LIVE_TIMING_API_URL,{method:'GET',cache:'no-store',headers:{'Accept':'application/json'},signal:controller.signal});}finally{clearTimeout(timeout)}
    if(!response.ok)throw new Error(response.status===429?'Limite de requisições atingido.':'HTTP '+response.status);
    const data=await response.json();
    renderLiveTimingRows(data);
    rl102UpdateRaceInfo(data);
    status.textContent='Conectado via Supabase · Emperor Servers';document.getElementById('rl97Session').textContent=String(data?.Name||data?.SessionName||'SESSÃO').slice(0,50);
    dot?.classList.add('connected');
+   liveTimingLastSuccess=Date.now();liveTimingRetryDelay=10000;
    document.getElementById('apiTimingUpdated').textContent=new Date().toLocaleTimeString('pt-BR');
  }catch(error){
-   status.textContent=error instanceof TypeError?'Não foi possível acessar a ponte Supabase.':'Sem conexão: '+error.message;
+   status.textContent=error?.name==='AbortError'?'Tempo esgotado ao consultar o servidor.':error instanceof TypeError?'Não foi possível acessar a ponte Supabase.':'Sem conexão: '+error.message;
    dot?.classList.remove('connected');document.getElementById('rl97Session').textContent='SEM CONEXÃO';
    if(manual)document.getElementById('apiTimingRows').innerHTML='<tr><td colspan="12" class="empty">A ponte Supabase não respondeu. Confira a publicação da função live-timing-proxy e os registros no Supabase.</td></tr>';
- }
+ }finally{liveTimingInFlight=false}
 }
 function startLiveTimingPolling(){
  if(liveTimingPoll)clearInterval(liveTimingPoll);
  refreshLiveTiming();
- liveTimingPoll=setInterval(refreshLiveTiming,30000);
+ liveTimingPoll=setInterval(()=>{if(!document.hidden)refreshLiveTiming()},10000);
 }
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&(!liveTimingLastSuccess||Date.now()-liveTimingLastSuccess>8000))refreshLiveTiming()});
+window.addEventListener('online',()=>refreshLiveTiming());
 function toggleLiveTiming(){
  const panel=document.getElementById('liveTimingPanel');
  const btn=panel?.querySelector('.liveExpandBtn');
@@ -3600,38 +3605,20 @@ supabaseClient.auth.onAuthStateChange((_event,session)=>{if(session?.user&&docum
 
 startLiveTimingPolling();
 
-/* Sons sintetizados localmente: sem downloads, sem autoplay e independentes do Race Chat. */
+/* Sons de navegação: desbloqueio de áudio no gesto do usuário, desktop e mobile. */
 (function rookieNavigationSounds(){
- const key='rl_navigation_sounds_v1';
- let enabled=false,ctx=null,last=0;
+ const key='rl_navigation_sounds_v1';let enabled=false,ctx=null,last=0;
  try{enabled=localStorage.getItem(key)==='on'}catch(_e){}
- const toggle=document.getElementById('rlSoundToggle');
- const label=document.getElementById('rlSoundLabel');
- function update(){if(toggle)toggle.setAttribute('aria-pressed',String(enabled));if(label)label.textContent=enabled?'SOM ON':'SOM OFF'}
- function tone(kind){
-  if(!enabled)return;
-  const now=performance.now();if(now-last<75)return;last=now;
-  try{
-   const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
-   if(!ctx)ctx=new AC();if(ctx.state==='suspended')ctx.resume().catch(()=>{});
-   const t=ctx.currentTime,osc=ctx.createOscillator(),gain=ctx.createGain();
-   osc.type='sine';osc.frequency.setValueAtTime(kind==='page'?580:kind==='confirm'?770:430,t);
-   osc.frequency.exponentialRampToValueAtTime(kind==='page'?820:kind==='confirm'?1020:550,t+.085);
-   gain.gain.setValueAtTime(.0001,t);gain.gain.exponentialRampToValueAtTime(.035,t+.008);
-   gain.gain.exponentialRampToValueAtTime(.0001,t+.12);
-   osc.connect(gain);gain.connect(ctx.destination);osc.start(t);osc.stop(t+.13);
-  }catch(_e){}
- }
- update();
- toggle?.addEventListener('click',function(){enabled=!enabled;try{localStorage.setItem(key,enabled?'on':'off')}catch(_e){}update();if(enabled)tone('confirm')});
- document.addEventListener('click',function(event){
-  if(event.target.closest('#rlSoundToggle'))return;
-  const el=event.target.closest('button,a[href],.tabs [data-tab]');if(!el||el.disabled)return;
-  if(el.closest('#rookievoice')||el.closest('#racecenter')||el.closest('#racecontrol'))return;
-  if(el.matches('button[type="submit"]')||el.closest('form')&&el.matches('button'))return;
-  if(el.matches('[data-page]')||el.hasAttribute('data-tab')||el.hasAttribute('onclick')&&/showPage\(/.test(el.getAttribute('onclick')||''))tone('page');
-  else if(el.classList.contains('btn')||el.classList.contains('menuToggle'))tone('click');
- },{passive:true});
+ const toggle=document.getElementById('rlSoundToggle'),label=document.getElementById('rlSoundLabel');
+ const mobileDock=document.getElementById('rl106Dock');
+ let mobileButton=document.getElementById('rlSoundToggleMobile');
+ if(!mobileButton&&mobileDock){mobileButton=document.createElement('button');mobileButton.type='button';mobileButton.id='rlSoundToggleMobile';mobileButton.innerHTML='<span class="rl106-icon" aria-hidden="true">🔊</span><span id="rlSoundLabelMobile">SOM OFF</span>';mobileDock.appendChild(mobileButton);}
+ function update(){[toggle,mobileButton].forEach(b=>{if(b)b.setAttribute('aria-pressed',String(enabled))});if(label)label.textContent=enabled?'SOM ON':'SOM OFF';const ml=document.getElementById('rlSoundLabelMobile');if(ml)ml.textContent=enabled?'SOM ON':'SOM OFF';}
+ async function unlock(){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return false;try{if(!ctx)ctx=new AC();if(ctx.state==='suspended')await ctx.resume();return ctx.state==='running'}catch(_e){return false}}
+ function tone(kind){if(!enabled||!ctx||ctx.state!=='running')return;const now=performance.now();if(now-last<75)return;last=now;try{const t=ctx.currentTime,osc=ctx.createOscillator(),gain=ctx.createGain();osc.type='sine';osc.frequency.setValueAtTime(kind==='page'?580:kind==='confirm'?770:430,t);osc.frequency.exponentialRampToValueAtTime(kind==='page'?820:kind==='confirm'?1020:550,t+.085);gain.gain.setValueAtTime(.0001,t);gain.gain.exponentialRampToValueAtTime(.035,t+.008);gain.gain.exponentialRampToValueAtTime(.0001,t+.12);osc.connect(gain);gain.connect(ctx.destination);osc.start(t);osc.stop(t+.13)}catch(_e){}}
+ async function toggleSound(){enabled=!enabled;try{localStorage.setItem(key,enabled?'on':'off')}catch(_e){}update();if(enabled){const ok=await unlock();if(ok)tone('confirm');else{enabled=false;update();try{localStorage.setItem(key,'off')}catch(_e){}}}}
+ update();toggle?.addEventListener('click',toggleSound);mobileButton?.addEventListener('click',toggleSound);
+ document.addEventListener('click',async event=>{if(event.target.closest('#rlSoundToggle,#rlSoundToggleMobile'))return;const el=event.target.closest('button,a[href],.tabs [data-tab]');if(!el||el.disabled)return;if(el.closest('#rookievoice')||el.closest('#racecenter')||el.closest('#racecontrol'))return;if(el.matches('button[type="submit"]')||el.closest('form')&&el.matches('button'))return;if(!enabled)return;if(!ctx)await unlock();if(el.matches('[data-page]')||el.hasAttribute('data-tab')||el.hasAttribute('onclick')&&/showPage\(/.test(el.getAttribute('onclick')||''))tone('page');else if(el.classList.contains('btn')||el.classList.contains('menuToggle'))tone('click');},{passive:true});
 })();
 
 /* V93: self-contained software 3D renderer. No external libraries or network dependencies. */
