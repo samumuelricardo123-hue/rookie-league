@@ -1394,13 +1394,24 @@ body>header #menuToggle{position:relative;z-index:1004}
 <script>
 const SUPABASE_URL="https://lxformxabgtgafykvhkw.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY="sb_publishable_eRVk8_-1vNP3XyMA_02d4w_OF03caaA";
-// Login automático: localStorage mantém a sessão após fechar o navegador;
-// sessionStorage mantém a sessão apenas nesta aba/sessão do navegador.
+// Login automático: escolha persistente do armazenamento antes da criação do cliente.
+// Na leitura, procura nos dois storages e migra a sessão para o destino escolhido.
 const rl117PreferenceKey='rl117_keep_signed_in';
 function rl117KeepSignedIn(){try{return localStorage.getItem(rl117PreferenceKey)!=='0'}catch(_){return true}}
 const rl117AuthStorage={
- getItem(key){try{return (rl117KeepSignedIn()?localStorage:sessionStorage).getItem(key)}catch(_){return null}},
- setItem(key,value){try{(rl117KeepSignedIn()?localStorage:sessionStorage).setItem(key,value)}catch(error){console.warn('[Rookie League] Não foi possível salvar a sessão:',error)}},
+ getItem(key){
+  try{
+   const preferred=rl117KeepSignedIn()?localStorage:sessionStorage;
+   const fallback=rl117KeepSignedIn()?sessionStorage:localStorage;
+   let value=preferred.getItem(key);
+   if(value===null){value=fallback.getItem(key);if(value!==null){preferred.setItem(key,value);fallback.removeItem(key)}}
+   return value;
+  }catch(error){console.warn('[Rookie League] Falha ao ler sessão salva:',error);return null}
+ },
+ setItem(key,value){
+  try{const target=rl117KeepSignedIn()?localStorage:sessionStorage;const other=rl117KeepSignedIn()?sessionStorage:localStorage;target.setItem(key,value);other.removeItem(key)}
+  catch(error){console.warn('[Rookie League] Não foi possível salvar a sessão:',error)}
+ },
  removeItem(key){try{localStorage.removeItem(key);sessionStorage.removeItem(key)}catch(_){}}
 };
 const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,storage:rl117AuthStorage}});
@@ -2748,7 +2759,21 @@ function setEntryMode(mode){
 // V117 — preferência local: manter a sessão Supabase neste dispositivo.
 // Nunca armazenamos senha ou token manualmente; o Supabase gerencia a sessão.
 function rl117SavePreference(){const input=document.getElementById('rl117Remember');if(input)try{localStorage.setItem(rl117PreferenceKey,input.checked?'1':'0')}catch(_){} }
-(function rl117InitRemember(){const input=document.getElementById('rl117Remember');if(input){input.checked=rl117KeepSignedIn();input.addEventListener('change',()=>{rl117SavePreference();if(!input.checked){try{const authKey=Object.keys(localStorage).find(k=>k.startsWith('sb-')&&k.endsWith('-auth-token'));if(authKey){const value=localStorage.getItem(authKey);if(value)sessionStorage.setItem(authKey,value);localStorage.removeItem(authKey)}}catch(e){console.warn('[Rookie League] Não foi possível ajustar a persistência da sessão:',e)}}else{try{const authKey=Object.keys(sessionStorage).find(k=>k.startsWith('sb-')&&k.endsWith('-auth-token'));if(authKey){const value=sessionStorage.getItem(authKey);if(value)localStorage.setItem(authKey,value);sessionStorage.removeItem(authKey)}}catch(e){console.warn('[Rookie League] Não foi possível manter a sessão:',e)}}})}})();
+(function rl117InitRemember(){
+ const input=document.getElementById('rl117Remember');if(!input)return;
+ input.checked=rl117KeepSignedIn();
+ input.addEventListener('change',()=>{
+  rl117SavePreference();
+  // Move a sessão ativa sem encerrar o login; o adaptador também faz fallback
+  // na próxima inicialização caso o navegador bloqueie um dos storages.
+  try{
+   const from=input.checked?sessionStorage:localStorage;
+   const to=input.checked?localStorage:sessionStorage;
+   const authKey=Object.keys(from).find(k=>k.startsWith('sb-')&&k.endsWith('-auth-token'));
+   if(authKey){const value=from.getItem(authKey);if(value){to.setItem(authKey,value);from.removeItem(authKey)}}
+  }catch(e){console.warn('[Rookie League] Não foi possível migrar a sessão salva:',e)}
+ });
+})();
 // V115 — executar somente após login interativo bem-sucedido, nunca em falha ou restauração de sessão.
 // V118: a tela de boas-vindas permanece até o portal terminar de preparar a sessão.
 let rl118WelcomeStarted=0;
@@ -3213,7 +3238,7 @@ function calendarExportIcs(){
 }
 
 renderAll();
-supabaseClient.auth.onAuthStateChange(async (_event, session)=>{if(!session){if(registrationPollTimer)clearInterval(registrationPollTimer);registrationPollTimer=null;lastPendingRegistrationIds=new Set();registrationNotificationPrimed=false;cloudUser=null;cloudIsAdmin=false;cloudReady=false;document.getElementById('adminNav').hidden=true;document.getElementById('entryGate').classList.remove('hidden')} });
+supabaseClient.auth.onAuthStateChange(async (_event, session)=>{if(_event==='SIGNED_OUT'){if(registrationPollTimer)clearInterval(registrationPollTimer);registrationPollTimer=null;lastPendingRegistrationIds=new Set();registrationNotificationPrimed=false;cloudUser=null;cloudIsAdmin=false;cloudReady=false;document.getElementById('adminNav').hidden=true;document.getElementById('entryGate').classList.remove('hidden')} });
 initializeCloud();
 
 
