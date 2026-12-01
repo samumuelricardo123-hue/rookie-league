@@ -1003,42 +1003,6 @@ body>header #menuToggle{position:relative;z-index:1004}
 .rl126-shell{border:1px solid rgba(218,177,92,.36);border-radius:18px;background:linear-gradient(150deg,#17231f,#080d10);overflow:hidden;box-shadow:0 20px 60px #0005}
 .rl126-top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px 18px;font-size:11px;font-weight:800;letter-spacing:.13em;color:#e9c77d}.rl126-scene{height:min(65vw,560px);min-height:340px;position:relative;overflow:hidden;touch-action:pan-y}.rl126-scene canvas{display:block;width:100%;height:100%;touch-action:none}.rl126-placeholder{display:grid;place-items:center;height:100%;color:#e8d1a2}.rl126-toolbar{display:flex;gap:8px;flex-wrap:wrap;padding:13px 15px;border-top:1px solid #a88c4a55}.rl126-toolbar .btn{font-size:12px}.rl126-info{display:flex;flex-direction:column;gap:5px;margin:0 15px 10px;padding:12px 15px;border-left:3px solid #d6b46c;background:#ffffff0c}.rl126-info strong{color:#f6d899}.rl126-info span{font-size:13px;color:#c7d0ca}.rl126-shell .hint{padding:0 16px}.rl126-mobile{display:flex;justify-content:center;flex-wrap:wrap;gap:7px;padding:0 15px 15px}.rl126-mobile button{background:#25332d;border:1px solid #526a5c;border-radius:8px;color:white;padding:10px;touch-action:none;cursor:pointer}@media(min-width:900px){.rl126-mobile{display:none}}@media(max-width:580px){.rl126-scene{min-height:350px}.rl126-toolbar .btn{flex:1 1 46%}}
 </style><style id="rl107DesktopTransitionFix">@keyframes rlPageEnterFallback{from{opacity:0;transform:translateY(14px);filter:blur(2px)}to{opacity:1;transform:none;filter:blur(0)}}.page.rl-page-enter-fallback{animation:rlPageEnterFallback .36s cubic-bezier(.2,.75,.25,1) both!important}</style>
-
-<style id="rl131-home-race-control">
-/* RL131 — Home Race Control visual upgrade; no data logic changed */
-#home{position:relative;isolation:isolate}
-#home:before{content:"";position:absolute;z-index:-1;pointer-events:none;inset:-20px -4vw auto;height:520px;background:radial-gradient(ellipse at 82% 14%,#b9ff4b12,transparent 34%),linear-gradient(115deg,transparent 55%,#b9ff4b08 55.2%,transparent 55.8%);mask-image:linear-gradient(#000,transparent)}
-#home .rl105Intro{position:relative;padding:24px 26px 25px;margin:4px 0 20px;border:1px solid #526c4b66;border-radius:22px;background:linear-gradient(105deg,#142219f2 0%,#0d1511ed 58%,#18261bdb 100%);box-shadow:0 18px 50px #0005;overflow:hidden}
-#home .rl105Intro:after{content:"RL / MOTORSPORT";position:absolute;right:22px;bottom:-13px;font-size:clamp(35px,7vw,86px);font-weight:1000;letter-spacing:-.08em;color:#ffffff08;white-space:nowrap;pointer-events:none}
-#home .rl105Intro h1{font-size:clamp(42px,6.5vw,78px);letter-spacing:-.075em;text-shadow:0 8px 30px #0008}
-#home .rl105Intro h1 em{text-shadow:0 0 28px #b9ff4b35}
-#home .rl105Intro p{font-size:14px;line-height:1.7}
-#home .rl105IntroBadge{position:relative;z-index:1;background:#b9ff4b12;border-color:#b9ff4b55;font-weight:900}
-#home .rl105RaceHero>.nextRaceAside{background:radial-gradient(circle at 100% 0%,#b9ff4b16,transparent 45%),linear-gradient(145deg,#19271d,#101813)!important;position:relative;overflow:hidden}
-#home .rl105RaceHero>.nextRaceAside:after{content:"🏁";position:absolute;right:18px;top:48px;font-size:76px;opacity:.07;transform:rotate(-14deg);pointer-events:none}
-#home .rl105RaceHero .asideTop{color:var(--green);font-size:10px;font-weight:900;letter-spacing:.13em}
-#home .rl105RaceHero .nextRaceKicker{font-size:10px;letter-spacing:.18em;font-weight:900;color:#c5d5c7}
-#home .rl105RaceHero .bigNum{font-weight:950;letter-spacing:-.07em;line-height:1.05;text-shadow:0 8px 25px #0007}
-#home .rl105RaceHero .rl86CountdownPanel{background:radial-gradient(circle at 90% 10%,#b9ff4b13,transparent 42%),linear-gradient(145deg,#18241d,#0d1511)!important}
-#home .rl105RaceHero .rl86Countdown>span{padding:13px 5px;border:1px solid #536b4c66;border-radius:12px;background:#080e0bd9;font-size:clamp(23px,3vw,36px);font-weight:900;box-shadow:inset 0 1px #ffffff0a}
-#home .rl105RaceHero .rl86Countdown small{display:block;margin-top:4px;color:#9caf9f;font-size:9px;letter-spacing:.13em}
-#home .rl105Quick button{background:linear-gradient(145deg,#17231b,#101813);border-color:#344b3b;box-shadow:inset 0 1px #ffffff08,0 8px 22px #0003;font-size:14px}
-#home .rl105Quick button:first-letter{font-size:20px}
-#home .rl105Quick button:hover{background:linear-gradient(145deg,#203322,#111b14);box-shadow:0 10px 28px #0005,0 0 0 1px #b9ff4b22}
-#home .rl105Timing{border:1px solid #486047!important;background:linear-gradient(150deg,#111b15,#0b120e)!important;box-shadow:0 20px 55px #0005}
-#home .rl97Top{padding-bottom:17px;border-bottom:1px solid #344b3b}
-#home .rl97Top h2{font-size:clamp(20px,2.5vw,29px);letter-spacing:-.04em}
-#home .rl97Summary>div{background:#17251d;border:1px solid #344b3b;border-radius:12px;padding:12px 14px}
-#home .rl97Summary strong{color:var(--green);font-size:20px}
-#home .rl102Card{background:linear-gradient(145deg,#17241b,#101713)!important}
-#home .rl110P1{border:1px solid #73934d!important;background:linear-gradient(105deg,#263b20,#111b14 72%)!important;box-shadow:0 12px 34px #0005}
-#home .rl110P1Label strong{color:var(--green)}
-#home .rl97Table thead th{color:#b9ff4b;font-size:10px;letter-spacing:.1em}
-#home .rl97Table tbody tr:hover{background:#b9ff4b0c}
-#home .rl105Bottom{border-color:#344b3b;background:linear-gradient(90deg,#b9ff4b08,transparent);padding:22px 18px;border-radius:14px}
-@media(max-width:700px){#home .rl105Intro{padding:20px 17px}#home .rl105Intro:after{font-size:42px;right:8px}#home .rl105RaceHero .rl86Countdown>span{padding:10px 2px}#home .rl97TopActions{flex-wrap:wrap}}
-@media(prefers-reduced-motion:no-preference){#home .rl105Intro{animation:rl131Enter .55s ease both}#home .rl105RaceHero>*{animation:rl131Enter .6s ease both}#home .rl105RaceHero>*:nth-child(2){animation-delay:.08s}@keyframes rl131Enter{from{opacity:.0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}}
-</style>
 </head>
 <body>
 <div class="entryGate" id="entryGate">
@@ -1060,7 +1024,7 @@ body>header #menuToggle{position:relative;z-index:1004}
 <label class="entryField">SENHA
       <input autocomplete="current-password" id="entryPassword" placeholder="Mínimo de 6 caracteres" type="password"/>
 </label>
-<label class="rl117Remember"><input type="checkbox" id="rl117Remember" checked/> <span>Login automático neste dispositivo (manter conectado após fechar o navegador)</span></label>
+<label class="rl117Remember"><input type="checkbox" id="rl117Remember" checked/> <span>Manter conectado neste dispositivo</span></label>
 <button class="btn entrySubmit" id="entrySubmit" onclick="submitEntryAuth()" type="button">ENTRAR</button>
 <div class="rl115LoginTag">● SECURE DRIVER ACCESS · ROOKIE LEAGUE</div>
 <p class="entryMessage" id="entryMessage" role="status">A administração é exclusiva da conta autorizada da liga.</p>
@@ -1073,7 +1037,7 @@ body>header #menuToggle{position:relative;z-index:1004}
 <button aria-controls="mainNav" aria-expanded="false" class="menuToggle" id="menuToggle" type="button">☰ MENU</button><nav hidden="" id="mainNav"><button class="active" data-page="home">⌂ Início</button><button data-page="championships">▤ Campeonatos</button><button data-page="fun">★ 4FUN</button><button data-page="results">▥ Resultados</button><button data-page="calendar">▦ Calendário</button><button data-page="news">▤ Notícias</button><button data-page="modding">🧩 Central de Modding</button><button data-page="racecenter">🏁 Race Center</button><button data-page="rookievoice">🏁 Race Chat</button><button data-page="awards">🏆 Premiações</button><button data-page="racecontrol">⚑ Direção de Prova</button><button data-page="drivers">♙ Pilotos</button><button data-page="hall">♛ Hall da Fama</button><button data-page="trophies" id="rl112TrophyNav" hidden>🏆 Sala de Troféus</button><button data-page="admin" hidden="" id="adminNav">⚙ Administração <span class="adminNoticeBadge redDotBadge" hidden="" id="adminRegistrationBadge">0</span></button><button data-page="telemetry">📈 Telemetria</button><button data-page="superlicense" id="superLicenseNav">🛡 Super Licença</button><button data-page="account" id="accountNav">⚙ Configurações <span class="redDotBadge" hidden="" id="pilotAccountBadge"></span></button></nav><button id="rlNoticeBell" class="rlNoticeBell" type="button" aria-label="Abrir notificações" title="Notificações">🔔 <span id="rlNoticeBadge" hidden>0</span></button><button aria-pressed="false" class="rlSoundToggle" id="rlSoundToggle" title="Ativar ou desativar sons de navegação" type="button"><span aria-hidden="true" class="rlSoundLed"></span><span id="rlSoundLabel">SOM OFF</span></button><span aria-label="Plataforma oficial" class="rl77-utility"><i aria-hidden="true"></i> RACING EXPERIENCE</span><span class="status">VERSION • A1.0.8</span>
 </div></header>
 <main class="shell">
-<section class="page active" id="home"><div class="rl105Intro"><div><span class="rl105Eyebrow">● ROOKIE LEAGUE MOTORSPORT</span><h1>RACE <em>CENTER.</em></h1><p>Próxima corrida, tempo real e acesso rápido à liga. Tudo em um só lugar.</p></div><span class="rl105IntroBadge">TEMPORADA OFICIAL</span></div><div class="rl105RaceHero"><div class="heroAside nextRaceAside" id="homeNextRace"><div class="asideTop"><span>AGENDA DA LIGA</span><span>RL MOTORSPORT</span></div><div><div class="nextRaceKicker">PRÓXIMA CORRIDA</div><div class="bigNum nextRaceDate" id="homeNextRaceDate">--/--</div><h3 id="homeNextRaceName">Nenhuma corrida agendada</h3><p id="homeNextRaceInfo">Cadastre uma etapa com data para ela aparecer aqui.</p></div><button class="btn secondary small" onclick="showPage('calendar')">VER CALENDÁRIO →</button></div><section class="rl86CountdownPanel"><span class="rl86Eyebrow">LIGHTS OUT</span><h2>Contagem regressiva</h2><div class="rl86Countdown" id="rl86Countdown"><span>--<small>DIAS</small></span><span>--<small>HORAS</small></span><span>--<small>MIN</small></span><span>--<small>SEG</small></span></div><p id="rl86CountdownInfo">Aguardando próxima etapa</p><button class="btn secondary small" onclick="showPage('calendar')" type="button">VER PRÓXIMA CORRIDA →</button></section></div><div aria-label="Acesso rápido" class="rl105Quick"><button onclick="showPage('championships')" type="button">🏆 <span>Campeonatos</span></button><button onclick="showPage('calendar')" type="button">📅 <span>Calendário</span></button><button onclick="showPage('results')" type="button">🏁 <span>Classificação</span></button><button onclick="showPage('account')" type="button">👤 <span>Minha conta</span></button></div><section aria-label="Live Timing Rookie League" class="rl97Timing rl105Timing" id="rl97HomeTiming"><div class="rl97Top"><div><span class="rl97Eyebrow">ROOKIE LEAGUE · RACE DATA</span><h2><span class="apiLiveDot"></span> LIVE TIMING PRO</h2><p id="apiTimingStatus" role="status">Aguardando dados do servidor…</p></div><div class="rl97TopActions"><span>ATUALIZADO: <b id="apiTimingUpdated">—</b></span><button class="btn secondary small" onclick="refreshLiveTiming(true)" type="button">↻ ATUALIZAR</button><button class="btn secondary small" onclick="showPage('racecenter')" type="button">RACE CENTER ↗</button></div></div><div class="rl97Summary"><div><small>PILOTOS REGISTRADOS</small><strong id="rl97DriverCount">—</strong></div><div><small>SESSÃO</small><strong id="rl97Session">AGUARDANDO</strong></div><div><small>ORIGEM</small><strong>EMPEROR SERVERS</strong></div></div><div class="rl102RaceGrid"><section class="rl102Card"><div class="rl102CardTitle">◈ CIRCUITO <span id="rl102TrackName">Aguardando pista</span></div><div class="rl102Tags" style="margin-top:14px"><span id="rl102OnTrack">0 carros conectados</span><span id="rl102TrackId">—</span></div><p class="rl102Hint" id="rl102MapInfo">Informações do circuito fornecidas pelo servidor.</p></section><section class="rl102Card"><div class="rl102CardTitle">☁ CONDIÇÕES DA PISTA <span>EMPEROR SERVERS</span></div><div class="rl102WeatherGrid"><div><small>AR</small><strong id="rl102Air">—</strong></div><div><small>ASFALTO</small><strong id="rl102Road">—</strong></div><div><small>CLIMA</small><strong id="rl102Condition">—</strong></div><div><small>TEMPO RESTANTE</small><strong id="rl102Remaining">—</strong></div></div><div class="rl102Forecast"><strong>INFORMAÇÕES METEOROLÓGICAS DO SERVIDOR</strong><p id="rl102Forecast">Aguardando condições do servidor…</p><small id="rl102ForecastSource">Fonte: Emperor Servers.</small></div></section></div><section class="rl110P1" id="rl110P1Highlight" aria-live="polite"><div class="rl110P1Label"><span>🏆</span><div><small>NA PONTA</small><strong>P1 · LÍDER ATUAL</strong></div></div><div class="rl110P1Content"><div class="rl110P1Photo" id="rl110P1Photo"><span>🏁</span></div><div class="rl110P1Info"><small>PILOTO EM PRIMEIRO</small><h3 id="rl110P1Name">Aguardando piloto</h3><p id="rl110P1Team">A liderança será destacada quando os dados chegarem.</p></div><div class="rl110P1Stats"><div><small>MELHOR VOLTA</small><strong id="rl110P1Best">—</strong></div><div><small>VOLTAS</small><strong id="rl110P1Laps">—</strong></div></div></div></section><div class="rl97TableScroll"><table class="rl97Table"><thead><tr><th>POS</th><th>PILOTO / EQUIPE</th><th>CARRO</th><th>VOLTA</th><th>ÚLTIMA</th><th>MELHOR</th><th>GAP</th><th>S1</th><th>S2</th><th>S3</th><th>PIT</th><th>VMÁX</th></tr></thead><tbody id="apiTimingRows"><tr><td class="empty" colspan="12">Aguardando a primeira consulta…</td></tr></tbody></table></div><div class="rl97Footer"><span>Dados sujeitos à disponibilidade da API do servidor. Atualização automática a cada 10 segundos enquanto a página estiver ativa.</span></div></section><div class="rl105Bottom"><div><strong>MAIS DA ROOKIE LEAGUE</strong><p>Notícias, pilotos, telemetria e conquistas continuam disponíveis no menu.</p></div><button class="btn secondary small" onclick="showPage('news')" type="button">NOTÍCIAS DO PADDOCK ↗</button></div><div aria-hidden="true" id="rl105LegacyHome" style="display:none!important">
+<section class="page active" id="home"><div class="rl105Intro"><div><span class="rl105Eyebrow">● ROOKIE LEAGUE MOTORSPORT</span><h1>RACE <em>CENTER.</em></h1><p>Próxima corrida, tempo real e acesso rápido à liga. Tudo em um só lugar.</p></div><span class="rl105IntroBadge">TEMPORADA OFICIAL</span></div><div class="rl105RaceHero"><div class="heroAside nextRaceAside" id="homeNextRace"><div class="asideTop"><span>AGENDA DA LIGA</span><span>RL MOTORSPORT</span></div><div><div class="nextRaceKicker">PRÓXIMA CORRIDA</div><div class="bigNum nextRaceDate" id="homeNextRaceDate">--/--</div><h3 id="homeNextRaceName">Nenhuma corrida agendada</h3><p id="homeNextRaceInfo">Cadastre uma etapa com data para ela aparecer aqui.</p></div><button class="btn secondary small" onclick="showPage('calendar')">VER CALENDÁRIO →</button></div><section class="rl86CountdownPanel"><span class="rl86Eyebrow">LIGHTS OUT</span><h2>Contagem regressiva</h2><div class="rl86Countdown" id="rl86Countdown"><span>--<small>DIAS</small></span><span>--<small>HORAS</small></span><span>--<small>MIN</small></span><span>--<small>SEG</small></span></div><p id="rl86CountdownInfo">Aguardando próxima etapa</p><button class="btn secondary small" onclick="showPage('calendar')" type="button">VER PRÓXIMA CORRIDA →</button></section></div><div aria-label="Acesso rápido" class="rl105Quick"><button onclick="showPage('championships')" type="button">🏆 <span>Campeonatos</span></button><button onclick="showPage('calendar')" type="button">📅 <span>Calendário</span></button><button onclick="showPage('results')" type="button">🏁 <span>Classificação</span></button><button onclick="showPage('account')" type="button">👤 <span>Minha conta</span></button></div><section aria-label="Live Timing Rookie League" class="rl97Timing rl105Timing" id="rl97HomeTiming"><div class="rl97Top"><div><span class="rl97Eyebrow">ROOKIE LEAGUE · RACE DATA</span><h2><span class="apiLiveDot"></span> LIVE TIMING PRO</h2><p id="apiTimingStatus" role="status">Aguardando dados do servidor…</p></div><div class="rl97TopActions"><span>ATUALIZADO: <b id="apiTimingUpdated">—</b></span><button class="btn secondary small" onclick="refreshLiveTiming(true)" type="button">↻ ATUALIZAR</button><button class="btn secondary small" onclick="showPage('racecenter')" type="button">RACE CENTER ↗</button></div></div><div class="rl97Summary"><div><small>PILOTOS REGISTRADOS</small><strong id="rl97DriverCount">—</strong></div><div><small>SESSÃO</small><strong id="rl97Session">AGUARDANDO</strong></div><div><small>ORIGEM</small><strong>EMPEROR SERVERS</strong></div></div><div class="rl102RaceGrid"><section class="rl102Card"><div class="rl102CardTitle">◈ CIRCUITO <span id="rl102TrackName">Aguardando pista</span></div><div class="rl102Tags" style="margin-top:14px"><span id="rl102OnTrack">0 carros conectados</span><span id="rl102TrackId">—</span></div><p class="rl102Hint" id="rl102MapInfo">Informações do circuito fornecidas pelo servidor.</p></section><section class="rl102Card"><div class="rl102CardTitle">☁ CONDIÇÕES DA PISTA <span>EMPEROR SERVERS</span></div><div class="rl102WeatherGrid"><div><small>AR</small><strong id="rl102Air">—</strong></div><div><small>ASFALTO</small><strong id="rl102Road">—</strong></div><div><small>CLIMA</small><strong id="rl102Condition">—</strong></div><div><small>TEMPO RESTANTE</small><strong id="rl102Remaining">—</strong></div></div><div class="rl102Forecast"><strong>INFORMAÇÕES METEOROLÓGICAS DO SERVIDOR</strong><p id="rl102Forecast">Aguardando condições do servidor…</p><small id="rl102ForecastSource">Fonte: Emperor Servers.</small></div></section></div><section class="rl110P1" id="rl110P1Highlight" aria-live="polite"><div class="rl110P1Label"><span>🏆</span><div><small>NA PONTA</small><strong>P1 · LÍDER ATUAL</strong></div></div><div class="rl110P1Content"><div class="rl110P1Photo" id="rl110P1Photo"><span>🏁</span></div><div class="rl110P1Info"><small>PILOTO EM PRIMEIRO</small><h3 id="rl110P1Name">Aguardando piloto</h3><p id="rl110P1Team">A liderança será destacada quando os dados chegarem.</p></div><div class="rl110P1Stats"><div><small>MELHOR VOLTA</small><strong id="rl110P1Best">—</strong></div><div><small>VOLTAS</small><strong id="rl110P1Laps">—</strong></div></div></div></section><div class="rl97TableScroll"><table class="rl97Table"><thead><tr><th>POS</th><th>PILOTO / EQUIPE</th><th>CARRO</th><th>VOLTA</th><th>ÚLTIMA</th><th>MELHOR</th><th>GAP</th><th>S1</th><th>S2</th><th>S3</th><th>PIT</th><th>VMÁX</th></tr></thead><tbody id="apiTimingRows"><tr><td class="empty" colspan="12">Aguardando a primeira consulta…</td></tr></tbody></table></div><div class="rl97Footer"><span>Dados sujeitos à disponibilidade da API do servidor. Atualização automática a cada 30 segundos.</span></div></section><div class="rl105Bottom"><div><strong>MAIS DA ROOKIE LEAGUE</strong><p>Notícias, pilotos, telemetria e conquistas continuam disponíveis no menu.</p></div><button class="btn secondary small" onclick="showPage('news')" type="button">NOTÍCIAS DO PADDOCK ↗</button></div><div aria-hidden="true" id="rl105LegacyHome" style="display:none!important">
 <div class="hero"><div class="heroMain"><div aria-hidden="true" class="rl77-track"><svg viewbox="0 0 330 310"><path class="rl77-track-shadow" d="M63 260 L44 215 Q35 183 73 166 L122 147 Q151 133 140 103 L126 75 Q118 55 140 41 Q167 22 193 47 L232 84 Q248 101 268 95 Q304 86 307 121 Q311 149 273 164 L240 175 Q211 188 217 214 L226 242 Q235 280 197 286 L142 290 Q95 296 63 260Z"></path><path d="M63 260 L44 215 Q35 183 73 166 L122 147 Q151 133 140 103 L126 75 Q118 55 140 41 Q167 22 193 47 L232 84 Q248 101 268 95 Q304 86 307 121 Q311 149 273 164 L240 175 Q211 188 217 214 L226 242 Q235 280 197 286 L142 290 Q95 296 63 260Z"></path></svg></div><div class="kicker">● PORTAL OFICIAL • ROOKIE LEAGUE MOTORSPORT</div><h1>A CORRIDA<br/>COMEÇA <span>AQUI.</span></h1><p>Campeonatos, resultados, pilotos e conquistas. Acompanhe a história da Rookie League Motorsport.</p><div class="actions"><button class="btn" onclick="showPage('championships')">VER CAMPEONATOS ↗</button><button class="btn secondary" onclick="showPage('hall')">HALL DA FAMA</button><a class="btn secondary" href="https://acstuff.ru/s/q:race/online/join?httpPort=9601&amp;ip=172.233.26.106" rel="noopener noreferrer" target="_blank">JUNTAR AO SERVIDOR ↗</a></div><div class="rl77-hero-foot"><b>RL / 77</b><span>PRECISÃO • COMPETIÇÃO • COMUNIDADE</span></div></div>
 </div>
 <div aria-label="Acesso rápido" class="rl86CommandBar"><div class="rl86CommandTitle"><span class="rl86Pulse"></span><div><strong>CENTRAL DE CORRIDA</strong><small>ACESSO RÁPIDO À LIGA</small></div></div><button onclick="showPage('racecenter')" type="button">🏁 RACE CENTER <span>↗</span></button><button onclick="showPage('telemetry')" type="button">📈 TELEMETRIA <span>↗</span></button><button onclick="showPage('results')" type="button">🏆 RESULTADOS <span>↗</span></button><button onclick="showPage('account')" type="button">♙ CONFIGURAÇÕES <span>↗</span></button></div>
@@ -1169,7 +1133,7 @@ body>header #menuToggle{position:relative;z-index:1004}
 <div class="raceCenterGrid" id="raceCenterGrid"></div>
 <div class="panel raceCenterDetail" id="raceCenterDetail"><p class="empty">Selecione uma etapa para abrir o Race Center.</p></div>
 </section>
-<section class="page" id="drivers"><div class="subhead"><div class="kicker">GRID DE PILOTOS</div><h1>Pilotos</h1><p>Cadastro e histórico dos competidores.</p></div><div class="sectionHead"><div><h2>Grid de pilotos</h2><p>Todos os competidores cadastrados na Rookie League.</p></div></div><div class="rl90DriverSummary" id="rl90DriverSummary"></div><div class="rl90DriverGrid" id="rl90DriverGrid"></div><div class="panel tableWrap rl90DriverTable"><table><thead><tr><th>Piloto</th><th>Equipe</th><th>Títulos</th><th>Pontos registrados</th></tr></thead><tbody id="driverRows"></tbody></table></div></section>
+<section class="page" id="drivers"><div class="subhead"><div class="kicker">GRID DE PILOTOS</div><h1>Pilotos</h1><p>Cadastro e histórico dos competidores.</p></div><div class="sectionHead"><div><h2>Pilotos cadastrados</h2><p>Use a administração para adicionar novos pilotos.</p></div><div class="tools"><input id="driverSearch" oninput="renderAll()" placeholder="Buscar piloto..."/></div></div><div class="rl90DriverSummary" id="rl90DriverSummary"></div><div class="rl90DriverGrid" id="rl90DriverGrid"></div><div class="panel tableWrap rl90DriverTable"><table><thead><tr><th>Piloto</th><th>Equipe</th><th>Títulos</th><th>Pontos registrados</th></tr></thead><tbody id="driverRows"></tbody></table></div></section>
 <section class="page" id="trophies" hidden><div class="subhead"><div class="kicker">ROOKIE LEAGUE MOTORSPORT · LEGADO</div><h1>🏆 Sala de Troféus</h1><p>Conquistas oficiais dos pilotos, vitórias e a história dos campeões.</p></div><div class="rl91Hero"><div><span class="rl91Eyebrow">HALL OF CHAMPIONS</span><h2>O legado se conquista na pista.</h2><p>Conheça os pilotos que marcaram a história da Rookie League.</p></div><div aria-hidden="true" class="rl92Showcase"><div class="rl92Pedestal"><span class="rl92Cup rl92Silver"></span></div><div class="rl92Pedestal rl92MainPedestal"><span class="rl92Cup rl92Gold"></span></div><div class="rl92Pedestal"><span class="rl92Cup rl92Bronze"></span></div></div></div><div class="rl93Invite"><span>✦ NOVO · TROFÉUS EM 3D</span><strong>Explore as conquistas em 360°</strong><p>Gire o troféu com o mouse ou o dedo, aproxime e observe cada detalhe.</p><button class="btn" onclick="rl93Open('gold','Troféu de Campeão')" type="button">🏆 EXPLORAR TROFÉU 3D</button></div><div class="rl91Stats" id="rl91Stats"></div><div class="rl92Featured" id="rl92Featured"></div><div class="rl91Toolbar"><input aria-label="Buscar troféus por piloto ou equipe" id="rl91Search" oninput="rl91RenderTrophies()" placeholder="Buscar piloto ou equipe…" type="search"/><select aria-label="Filtrar conquistas" id="rl91Filter" onchange="rl91RenderTrophies()"><option value="all">Todas as conquistas</option><option value="titles">Campeões</option><option value="wins">Vencedores de etapas</option><option value="podiums">Com pódios</option></select></div><div class="rl92SectionHead"><h3>🏁 GALERIA DE CONQUISTAS</h3><span>Dados oficiais da Rookie League</span></div><div class="rl91Gallery" id="rl91Gallery"></div><p class="hint">Títulos são exibidos apenas quando cadastrados oficialmente. Vitórias e pódios usam os resultados de etapas disponíveis no portal; não representam necessariamente classificações finais de campeonato.</p></section>
 <section class="page" id="hall"><div class="subhead"><div class="kicker">ROOKIE LEAGUE · LEGADO DOS CAMPEÕES</div><h1>🏆 Museu Virtual 3D</h1><p>Explore a história dos campeões da Rookie League Motorsport.</p></div>
 <div class="rl126-shell"><div class="rl126-top"><span>✦ HALL DA FAMA · MUSEU INTERATIVO</span><span id="rl126ModeLabel">PASSEIO CINEMATOGRÁFICO</span></div>
@@ -1394,27 +1358,7 @@ body>header #menuToggle{position:relative;z-index:1004}
 <script>
 const SUPABASE_URL="https://lxformxabgtgafykvhkw.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY="sb_publishable_eRVk8_-1vNP3XyMA_02d4w_OF03caaA";
-// Login automático: escolha persistente do armazenamento antes da criação do cliente.
-// Na leitura, procura nos dois storages e migra a sessão para o destino escolhido.
-const rl117PreferenceKey='rl117_keep_signed_in';
-function rl117KeepSignedIn(){try{return localStorage.getItem(rl117PreferenceKey)!=='0'}catch(_){return true}}
-const rl117AuthStorage={
- getItem(key){
-  try{
-   const preferred=rl117KeepSignedIn()?localStorage:sessionStorage;
-   const fallback=rl117KeepSignedIn()?sessionStorage:localStorage;
-   let value=preferred.getItem(key);
-   if(value===null){value=fallback.getItem(key);if(value!==null){preferred.setItem(key,value);fallback.removeItem(key)}}
-   return value;
-  }catch(error){console.warn('[Rookie League] Falha ao ler sessão salva:',error);return null}
- },
- setItem(key,value){
-  try{const target=rl117KeepSignedIn()?localStorage:sessionStorage;const other=rl117KeepSignedIn()?sessionStorage:localStorage;target.setItem(key,value);other.removeItem(key)}
-  catch(error){console.warn('[Rookie League] Não foi possível salvar a sessão:',error)}
- },
- removeItem(key){try{localStorage.removeItem(key);sessionStorage.removeItem(key)}catch(_){}}
-};
-const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,storage:rl117AuthStorage}});
+const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
 let cloudUser=null,cloudIsAdmin=false,cloudReady=false;
 let registrationPollTimer=null,lastPendingRegistrationIds=new Set(),registrationNotificationPrimed=false;
 const seed={
@@ -2098,8 +2042,7 @@ function rl90NormName(s){return String(s||'').normalize('NFD').replace(/[\u0300-
 function rl90PilotByName(name){const n=rl90NormName(name);return (db.drivers||[]).find(d=>rl90NormName(d.name)===n)||null}
 function rl90PhotoMarkup(driver,extra=''){const url=driver?.profile_photo_url;const name=String(driver?.name||'Piloto');const initials=name.split(/\s+/).slice(0,2).map(x=>x[0]||'').join('').toUpperCase();const safe=typeof rl82SafePhoto==='function'?rl82SafePhoto(url):(/^(https:\/\/|data:image\/)/i.test(String(url||''))?url:'');return `<span class="rl90Avatar ${extra}">${safe?`<img src="${esc(safe)}" alt="Foto de ${esc(name)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span hidden>${esc(initials||'🏁')}</span>`:`<span>${esc(initials||'🏁')}</span>`}</span>`}
 function rl90PilotLine(name){const d=rl90PilotByName(name);return `<span class="rl90PilotLine">${rl90PhotoMarkup(d||{name})}<span>${esc(name)}</span></span>`}
-function rl90RenderDrivers(){rl130RenderDriverGrid()}
-function rl130RenderDriverGrid(){const grid=document.getElementById('rl90DriverGrid'),sum=document.getElementById('rl90DriverSummary');if(!grid)return;const q=(document.getElementById('driverSearch')?.value||'').trim().toLowerCase(),team=document.getElementById('rl130TeamFilter')?.value||'',cat=document.getElementById('rl130CategoryFilter')?.value||'',sort=document.getElementById('rl130Sort')?.value||'name';const all=db.drivers||[];const fill=(id,values,label)=>{const el=document.getElementById(id);if(!el)return;const val=el.value;el.innerHTML=`<option value="">${label}</option>`+values.map(v=>`<option value="${esc(v)}">${esc(v)}</option>`).join('');if(values.includes(val))el.value=val};fill('rl130TeamFilter',[...new Set(all.map(d=>d.team).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'pt-BR')),'Todas as equipes');fill('rl130CategoryFilter',[...new Set(all.map(d=>d.category).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'pt-BR')),'Todas as categorias');const list=all.filter(d=>[d.name,d.team,d.category].some(v=>String(v||'').toLowerCase().includes(q))&&(!team||d.team===team)&&(!cat||d.category===cat));const stat=d=>rl130DriverStats(d);list.sort((a,b)=>{if(sort==='name')return String(a.name).localeCompare(String(b.name),'pt-BR');const x=stat(a),y=stat(b);return (y[sort==='points'?'points':sort==='wins'?'wins':sort==='podiums'?'podiums':'titles']-x[sort==='points'?'points':sort==='wins'?'wins':sort==='podiums'?'podiums':'titles'])||String(a.name).localeCompare(String(b.name),'pt-BR')});if(sum)sum.innerHTML=`<span><b>${list.length}</b> pilotos exibidos</span><span><b>${list.filter(d=>d.profile_photo_url).length}</b> com foto</span><span><b>${new Set(list.map(d=>d.team).filter(Boolean)).size}</b> equipes</span><span><b>${list.reduce((n,d)=>n+stat(d).wins,0)}</b> vitórias no grid</span>`;grid.innerHTML=list.map(d=>{const x=stat(d),points=x.points;return `<article class="rl90DriverCard rl130DriverClickable" role="button" tabindex="0" aria-label="Abrir perfil de ${esc(d.name)}" onclick="rl130OpenDriver('${String(d.id).replace(/'/g, '&#39;')}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();rl130OpenDriver('${String(d.id).replace(/'/g, '&#39;')}')}"><div class="rl90DriverPhoto">${rl90PhotoMarkup(d,'rl90LargeAvatar')}<span class="rl90DriverNumber">${d.car_number?'#'+esc(d.car_number):'PILOTO RL'}</span></div><div class="rl90DriverInfo"><small>${esc(d.category||'ROOKIE LEAGUE')}</small><h3>${esc(d.name)}</h3><p>${esc(d.team||'Equipe não informada')}</p><div class="rl90DriverNumbers"><span><strong>${x.titles}</strong><small>TÍTULOS</small></span><span><strong>${rl130Format(points)}</strong><small>PONTOS</small></span><span><strong>${x.rows.length}</strong><small>ETAPAS</small></span></div><span class="rl130OpenHint">${x.wins} VITÓRIAS · ${x.podiums} PÓDIOS · VER PERFIL ↗</span></div></article>`}).join('')||'<p class="hint">Nenhum piloto encontrado com esses filtros.</p>'}
+function rl90RenderDrivers(){const grid=document.getElementById('rl90DriverGrid'),sum=document.getElementById('rl90DriverSummary');if(!grid)return;const q=(document.getElementById('driverSearch')?.value||'').trim().toLowerCase();const list=(db.drivers||[]).filter(d=>[d.name,d.team,d.category].some(v=>String(v||'').toLowerCase().includes(q))).sort((a,b)=>String(a.name).localeCompare(String(b.name),'pt-BR'));if(sum)sum.innerHTML=`<span><b>${list.length}</b> pilotos exibidos</span><span><b>${list.filter(d=>d.profile_photo_url).length}</b> com foto</span><span><b>${new Set(list.map(d=>d.team).filter(Boolean)).size}</b> equipes</span>`;grid.innerHTML=list.map(d=>{const results=db.results.filter(r=>String(r.driverId)===String(d.id)),points=results.reduce((a,r)=>a+Number(r.points||0),0),titles=titleCount(d.id);return `<article class="rl90DriverCard"><div class="rl90DriverPhoto">${rl90PhotoMarkup(d,'rl90LargeAvatar')}<span class="rl90DriverNumber">${d.car_number?'#'+esc(d.car_number):'PILOTO RL'}</span></div><div class="rl90DriverInfo"><small>${esc(d.category||'ROOKIE LEAGUE')}</small><h3>${esc(d.name)}</h3><p>${esc(d.team||'Equipe não informada')}</p><div class="rl90DriverNumbers"><span><strong>${titles}</strong><small>TÍTULOS</small></span><span><strong>${points.toLocaleString('pt-BR',{maximumFractionDigits:1})}</strong><small>PONTOS</small></span><span><strong>${results.length}</strong><small>ETAPAS</small></span></div></div></article>`}).join('')||'<p class="hint">Nenhum piloto encontrado.</p>'}
 function rl90ChampPodium(table){return `<div class="rl90ChampPodium">${table.slice(0,3).map((x,i)=>{const d=db.drivers.find(p=>String(p.id)===String(x.id))||{name:x.name};return `<div class="rl90ChampPodiumCard rl90Rank${i+1}"><div class="rl90Medal">${['🥇','🥈','🥉'][i]} ${i+1}º LUGAR</div>${rl90PhotoMarkup(d,'rl90PodiumAvatar')}<strong>${esc(x.name)}</strong><small>${esc(d.team||'Equipe não informada')}</small><b>${Number(x.points).toLocaleString('pt-BR',{maximumFractionDigits:2})} PTS</b></div>`}).join('')}</div>`}
 function rl89RefreshStandingsUI(){
  const sel=document.getElementById('officialResultChamp'),data=typeof officialServerResults==='object'?officialServerResults[sel?.value]:null;
@@ -2119,7 +2062,7 @@ function rl97OpenLiveTiming(){showPage('home');setTimeout(()=>document.getElemen
 
 // Emperor Servers ACSM Web API: leaderboard endpoint is rate-limited.
 const LIVE_TIMING_API_URL=SUPABASE_URL+'/functions/v1/live-timing-proxy';
-let liveTimingPoll=null,liveTimingInFlight=false,liveTimingLastSuccess=0,liveTimingRetryDelay=10000;
+let liveTimingPoll=null;
 function pickValue(obj,keys,fallback='—'){
  for(const key of keys){if(obj&&obj[key]!==undefined&&obj[key]!==null&&obj[key]!=='')return obj[key];}
  return fallback;
@@ -2233,37 +2176,27 @@ function rl102UpdateRaceInfo(data){
 
 async function refreshLiveTiming(manual=false){
  const status=document.getElementById('apiTimingStatus'),dot=document.querySelector('.apiLiveDot');
- if(!status||liveTimingInFlight)return false;
- liveTimingInFlight=true;
+ if(!status)return;
  try{
-   const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),12000);
-   let response;try{response=await fetch(LIVE_TIMING_API_URL+'?t='+Date.now(),{method:'GET',cache:'no-store',headers:{'Accept':'application/json','apikey':SUPABASE_PUBLISHABLE_KEY},signal:controller.signal});}finally{clearTimeout(timeout)}
+   const response=await fetch(LIVE_TIMING_API_URL,{method:'GET',cache:'no-store'});
    if(!response.ok)throw new Error(response.status===429?'Limite de requisições atingido.':'HTTP '+response.status);
    const data=await response.json();
-   if(!data||typeof data!=='object'||Array.isArray(data))throw new Error('Resposta inválida da API Emperor Servers.');
-   renderLiveTimingRows(data);rl102UpdateRaceInfo(data);
-   const hasSession=!!(data.Name||data.SessionName||data.Track||data.TrackName||rl99Drivers(data).length);
-   status.textContent=hasSession?'Conectado via Supabase · Emperor Servers':'API acessível, mas sem sessão ativa ou pilotos retornados pela Emperor Servers.';
-   document.getElementById('rl97Session').textContent=String(data?.Name||data?.SessionName||'SESSÃO').slice(0,50);
-   dot?.classList.add('connected');liveTimingLastSuccess=Date.now();
+   renderLiveTimingRows(data);
+   rl102UpdateRaceInfo(data);
+   status.textContent='Conectado via Supabase · Emperor Servers';document.getElementById('rl97Session').textContent=String(data?.Name||data?.SessionName||'SESSÃO').slice(0,50);
+   dot?.classList.add('connected');
    document.getElementById('apiTimingUpdated').textContent=new Date().toLocaleTimeString('pt-BR');
-   return true;
  }catch(error){
-   status.textContent=error?.name==='AbortError'?'Tempo esgotado ao consultar o servidor.':error instanceof TypeError?'Não foi possível acessar a ponte Supabase.':'Sem conexão: '+error.message;
+   status.textContent=error instanceof TypeError?'Não foi possível acessar a ponte Supabase.':'Sem conexão: '+error.message;
    dot?.classList.remove('connected');document.getElementById('rl97Session').textContent='SEM CONEXÃO';
-   const rows=document.getElementById('apiTimingRows');if(rows)rows.innerHTML='<tr><td colspan="12" class="empty">Falha ao consultar o Live Timing: '+rl99Escape(error?.message||'erro desconhecido')+'. Verifique a função live-timing-proxy no Supabase.</td></tr>';
-   return false;
- }finally{liveTimingInFlight=false;}
+   if(manual)document.getElementById('apiTimingRows').innerHTML='<tr><td colspan="12" class="empty">A ponte Supabase não respondeu. Confira a publicação da função live-timing-proxy e os registros no Supabase.</td></tr>';
+ }
 }
 function startLiveTimingPolling(){
- if(liveTimingPoll!==null)clearInterval(liveTimingPoll);
+ if(liveTimingPoll)clearInterval(liveTimingPoll);
  refreshLiveTiming();
- // Temporizador independente da resposta da API: a falha ou demora de uma chamada
- // nunca impede que as próximas tentativas sejam disparadas.
- liveTimingPoll=setInterval(()=>{if(!document.hidden&&!liveTimingInFlight)refreshLiveTiming();},10000);
+ liveTimingPoll=setInterval(refreshLiveTiming,30000);
 }
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!liveTimingInFlight)refreshLiveTiming()});
-window.addEventListener('online',()=>{if(!liveTimingInFlight)refreshLiveTiming()});
 function toggleLiveTiming(){
  const panel=document.getElementById('liveTimingPanel');
  const btn=panel?.querySelector('.liveExpandBtn');
@@ -2758,22 +2691,10 @@ function setEntryMode(mode){
 
 // V117 — preferência local: manter a sessão Supabase neste dispositivo.
 // Nunca armazenamos senha ou token manualmente; o Supabase gerencia a sessão.
-function rl117SavePreference(){const input=document.getElementById('rl117Remember');if(input)try{localStorage.setItem(rl117PreferenceKey,input.checked?'1':'0')}catch(_){} }
-(function rl117InitRemember(){
- const input=document.getElementById('rl117Remember');if(!input)return;
- input.checked=rl117KeepSignedIn();
- input.addEventListener('change',()=>{
-  rl117SavePreference();
-  // Move a sessão ativa sem encerrar o login; o adaptador também faz fallback
-  // na próxima inicialização caso o navegador bloqueie um dos storages.
-  try{
-   const from=input.checked?sessionStorage:localStorage;
-   const to=input.checked?localStorage:sessionStorage;
-   const authKey=Object.keys(from).find(k=>k.startsWith('sb-')&&k.endsWith('-auth-token'));
-   if(authKey){const value=from.getItem(authKey);if(value){to.setItem(authKey,value);from.removeItem(authKey)}}
-  }catch(e){console.warn('[Rookie League] Não foi possível migrar a sessão salva:',e)}
- });
-})();
+const rl117PreferenceKey='rl117_keep_signed_in';
+function rl117KeepSignedIn(){try{return localStorage.getItem(rl117PreferenceKey)!=='0'}catch(_){return true}}
+function rl117SavePreference(){const input=document.getElementById('rl117Remember');if(input)try{localStorage.setItem(rl117PreferenceKey,input.checked?'1':'0')}catch(_){}}
+(function rl117InitRemember(){const input=document.getElementById('rl117Remember');if(input)input.checked=rl117KeepSignedIn()})();
 // V115 — executar somente após login interativo bem-sucedido, nunca em falha ou restauração de sessão.
 // V118: a tela de boas-vindas permanece até o portal terminar de preparar a sessão.
 let rl118WelcomeStarted=0;
@@ -2804,7 +2725,6 @@ async function submitEntryAuth(){
  const name=document.getElementById('entryName').value.trim(),email=document.getElementById('entryEmail').value.trim(),pass=document.getElementById('entryPassword').value;
  if(!email||pass.length<6||(authMode==='register'&&!name)){document.getElementById('entryMessage').textContent='Informe os dados. A senha deve ter pelo menos 6 caracteres.';return}
  const btn=document.getElementById('entrySubmit');btn.disabled=true;btn.textContent='AGUARDE...';
- rl117SavePreference();
  try{
   let result;
   if(authMode==='register') result=await supabaseClient.auth.signUp({email,password:pass,options:{data:{name,display_name:name}}});
@@ -2818,7 +2738,7 @@ async function submitEntryAuth(){
 async function submitAuth(){
  const name=document.getElementById('authName').value.trim(),email=document.getElementById('authEmail').value.trim(),pass=document.getElementById('authPassword').value;
  if(!email||pass.length<6||(authMode==='register'&&!name))return alert('Informe os dados solicitados. A senha deve ter pelo menos 6 caracteres.');
- try{if(authMode==='login')rl117SavePreference();let result;if(authMode==='register')result=await supabaseClient.auth.signUp({email,password:pass,options:{data:{name,display_name:name}}});else result=await supabaseClient.auth.signInWithPassword({email,password:pass});if(result.error)throw result.error;if(authMode==='login')rl117SavePreference();cloudUser=result.data.user;if(authMode==='register'&&!result.data.session){alert('Cadastro de piloto criado! Seu perfil e carteira R (SR 2,50) já foram provisionados. Confirme seu e-mail antes de entrar.');return}rl115PlayWelcome();await refreshCloudRole();await loadCloudData();await afterCloudLogin();await rl118FinishWelcome()}catch(e){rl118WelcomeError();alert('Não foi possível autenticar: '+(e.message||e))}
+ try{let result;if(authMode==='register')result=await supabaseClient.auth.signUp({email,password:pass,options:{data:{name,display_name:name}}});else result=await supabaseClient.auth.signInWithPassword({email,password:pass});if(result.error)throw result.error;cloudUser=result.data.user;if(authMode==='register'&&!result.data.session){alert('Cadastro de piloto criado! Seu perfil e carteira R (SR 2,50) já foram provisionados. Confirme seu e-mail antes de entrar.');return}rl115PlayWelcome();await refreshCloudRole();await loadCloudData();await afterCloudLogin();await rl118FinishWelcome()}catch(e){rl118WelcomeError();alert('Não foi possível autenticar: '+(e.message||e))}
 }
 async function refreshCloudRole(){
  cloudIsAdmin=false;if(!cloudUser)return;
@@ -3049,40 +2969,24 @@ async function syncChangedDataToCloud(){
 }
 async function migrateLocalDataToCloud(){if(!cloudIsAdmin)return alert('Entre com a conta administradora.');if(!confirm('Enviar os registros deste navegador para o Supabase? Os registros existentes serão atualizados por ID; nada será apagado.'))return;try{await syncChangedDataToCloud();alert('Dados enviados ao Supabase. Confira as tabelas no painel antes de ativar a leitura remota.')}catch(e){alert('Falha na migração: '+(e.message||e))}}
 async function initializeCloud(){
- let session=null;
  try{
   const {data,error}=await supabaseClient.auth.getSession();if(error)throw error;
-  session=data?.session||null;
+  if(data.session&&rl117KeepSignedIn()){
+   // A tela de boas-vindas cobre o painel antes de revelar os dados restaurados.
+   rl115PlayWelcome();cloudUser=data.session.user;
+   await refreshCloudRole();await loadCloudData();await afterCloudLogin();await loadGarage();await rl118FinishWelcome();
+  }else if(data.session){
+   await supabaseClient.auth.signOut();
+   document.getElementById('entryGate').classList.remove('hidden');setEntryMode('login');
+   document.getElementById('cloudStatus').textContent='Login automático desativado. Entre com sua conta.';
+  }
+  else{document.getElementById('cloudStatus').textContent='Supabase pronto. Faça login ou crie sua conta de piloto.';document.getElementById('entryGate').classList.remove('hidden');setEntryMode('login')}
  }catch(e){
-  document.getElementById('cloudStatus').textContent='Não foi possível restaurar a sessão: '+(e.message||e);
-  document.getElementById('entryGate').classList.remove('hidden');setEntryMode('login');return;
+  rl118WelcomeError();
+  document.getElementById('cloudStatus').textContent='Falha ao conectar ao Supabase: '+e.message;
+  document.getElementById('entryGate').classList.remove('hidden');
+  document.getElementById('entryMessage').textContent='Erro de conexão: '+e.message;
  }
- if(!session){
-  document.getElementById('cloudStatus').textContent='Supabase pronto. Faça login ou crie sua conta de piloto.';
-  document.getElementById('entryGate').classList.remove('hidden');setEntryMode('login');return;
- }
- // A autenticação é restaurada separadamente do carregamento dos dados.
- // Uma falha em tabela/perfil não deve expulsar o usuário nem simular logout.
- cloudUser=session.user;
- document.getElementById('entryGate').classList.add('hidden');
- document.getElementById('cloudStatus').textContent='Sessão restaurada. Preparando os dados do portal…';
- try{
-  await refreshCloudRole();
- }catch(e){
-  console.warn('[Rookie League] Falha ao consultar perfil após restaurar sessão:',e);
-  cloudIsAdmin=false;cloudReady=true;rl112ApplyVisibility();
- }
- try{await loadCloudData();}catch(e){
-  console.error('[Rookie League] Sessão válida, mas houve falha ao carregar dados:',e);
-  document.getElementById('cloudStatus').textContent='Login mantido. Alguns dados não puderam ser carregados: '+(e.message||e);
- }
- try{await afterCloudLogin();}catch(e){
-  console.error('[Rookie League] Falha ao concluir preparação da conta:',e);
-  document.getElementById('entryGate').classList.add('hidden');
-  document.getElementById('cloudStatus').textContent='Login restaurado; preparação parcial do portal: '+(e.message||e);
- }
- try{await loadGarage();}catch(e){console.warn('[Rookie League] Falha ao carregar garagem:',e)}
- await rl118FinishWelcome();
 }
 
 function addDriver(){let name=document.getElementById('pilotName').value.trim(),email=document.getElementById('pilotEmail').value.trim().toLowerCase();if(!name)return alert('Informe o nome do piloto.');if(db.drivers.some(d=>d.name.toLowerCase()===name.toLowerCase()))return alert('Este piloto já está cadastrado.');if(email&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email))return alert('Informe um e-mail válido.');db.drivers.push({id:uid(),name,team:document.getElementById('pilotTeam').value.trim(),category:document.getElementById('pilotClass').value,email});document.getElementById('pilotName').value='';document.getElementById('pilotTeam').value='';document.getElementById('pilotEmail').value='';save();alert('Piloto cadastrado!')}
@@ -3238,7 +3142,7 @@ function calendarExportIcs(){
 }
 
 renderAll();
-supabaseClient.auth.onAuthStateChange(async (_event, session)=>{if(_event==='SIGNED_OUT'){if(registrationPollTimer)clearInterval(registrationPollTimer);registrationPollTimer=null;lastPendingRegistrationIds=new Set();registrationNotificationPrimed=false;cloudUser=null;cloudIsAdmin=false;cloudReady=false;document.getElementById('adminNav').hidden=true;document.getElementById('entryGate').classList.remove('hidden')} });
+supabaseClient.auth.onAuthStateChange(async (_event, session)=>{if(!session){if(registrationPollTimer)clearInterval(registrationPollTimer);registrationPollTimer=null;lastPendingRegistrationIds=new Set();registrationNotificationPrimed=false;cloudUser=null;cloudIsAdmin=false;cloudReady=false;document.getElementById('adminNav').hidden=true;document.getElementById('entryGate').classList.remove('hidden')} });
 initializeCloud();
 
 
@@ -3659,20 +3563,38 @@ supabaseClient.auth.onAuthStateChange((_event,session)=>{if(session?.user&&docum
 
 startLiveTimingPolling();
 
-/* Sons de navegação: desbloqueio de áudio no gesto do usuário, desktop e mobile. */
+/* Sons sintetizados localmente: sem downloads, sem autoplay e independentes do Race Chat. */
 (function rookieNavigationSounds(){
- const key='rl_navigation_sounds_v1';let enabled=false,ctx=null,last=0;
+ const key='rl_navigation_sounds_v1';
+ let enabled=false,ctx=null,last=0;
  try{enabled=localStorage.getItem(key)==='on'}catch(_e){}
- const toggle=document.getElementById('rlSoundToggle'),label=document.getElementById('rlSoundLabel');
- const mobileDock=document.getElementById('rl106Dock');
- let mobileButton=document.getElementById('rlSoundToggleMobile');
- if(!mobileButton&&mobileDock){mobileButton=document.createElement('button');mobileButton.type='button';mobileButton.id='rlSoundToggleMobile';mobileButton.innerHTML='<span class="rl106-icon" aria-hidden="true">🔊</span><span id="rlSoundLabelMobile">SOM OFF</span>';mobileDock.appendChild(mobileButton);}
- function update(){[toggle,mobileButton].forEach(b=>{if(b)b.setAttribute('aria-pressed',String(enabled))});if(label)label.textContent=enabled?'SOM ON':'SOM OFF';const ml=document.getElementById('rlSoundLabelMobile');if(ml)ml.textContent=enabled?'SOM ON':'SOM OFF';}
- async function unlock(){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return false;try{if(!ctx)ctx=new AC();if(ctx.state==='suspended')await ctx.resume();return ctx.state==='running'}catch(_e){return false}}
- function tone(kind){if(!enabled||!ctx||ctx.state!=='running')return;const now=performance.now();if(now-last<75)return;last=now;try{const t=ctx.currentTime,osc=ctx.createOscillator(),gain=ctx.createGain();osc.type='sine';osc.frequency.setValueAtTime(kind==='page'?580:kind==='confirm'?770:430,t);osc.frequency.exponentialRampToValueAtTime(kind==='page'?820:kind==='confirm'?1020:550,t+.085);gain.gain.setValueAtTime(.0001,t);gain.gain.exponentialRampToValueAtTime(.035,t+.008);gain.gain.exponentialRampToValueAtTime(.0001,t+.12);osc.connect(gain);gain.connect(ctx.destination);osc.start(t);osc.stop(t+.13)}catch(_e){}}
- async function toggleSound(){enabled=!enabled;try{localStorage.setItem(key,enabled?'on':'off')}catch(_e){}update();if(enabled){const ok=await unlock();if(ok)tone('confirm');else{enabled=false;update();try{localStorage.setItem(key,'off')}catch(_e){}}}}
- update();toggle?.addEventListener('click',toggleSound);mobileButton?.addEventListener('click',toggleSound);
- document.addEventListener('click',async event=>{if(event.target.closest('#rlSoundToggle,#rlSoundToggleMobile'))return;const el=event.target.closest('button,a[href],.tabs [data-tab]');if(!el||el.disabled)return;if(el.closest('#rookievoice')||el.closest('#racecenter')||el.closest('#racecontrol'))return;if(el.matches('button[type="submit"]')||el.closest('form')&&el.matches('button'))return;if(!enabled)return;if(!ctx)await unlock();if(el.matches('[data-page]')||el.hasAttribute('data-tab')||el.hasAttribute('onclick')&&/showPage\(/.test(el.getAttribute('onclick')||''))tone('page');else if(el.classList.contains('btn')||el.classList.contains('menuToggle'))tone('click');},{passive:true});
+ const toggle=document.getElementById('rlSoundToggle');
+ const label=document.getElementById('rlSoundLabel');
+ function update(){if(toggle)toggle.setAttribute('aria-pressed',String(enabled));if(label)label.textContent=enabled?'SOM ON':'SOM OFF'}
+ function tone(kind){
+  if(!enabled)return;
+  const now=performance.now();if(now-last<75)return;last=now;
+  try{
+   const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+   if(!ctx)ctx=new AC();if(ctx.state==='suspended')ctx.resume().catch(()=>{});
+   const t=ctx.currentTime,osc=ctx.createOscillator(),gain=ctx.createGain();
+   osc.type='sine';osc.frequency.setValueAtTime(kind==='page'?580:kind==='confirm'?770:430,t);
+   osc.frequency.exponentialRampToValueAtTime(kind==='page'?820:kind==='confirm'?1020:550,t+.085);
+   gain.gain.setValueAtTime(.0001,t);gain.gain.exponentialRampToValueAtTime(.035,t+.008);
+   gain.gain.exponentialRampToValueAtTime(.0001,t+.12);
+   osc.connect(gain);gain.connect(ctx.destination);osc.start(t);osc.stop(t+.13);
+  }catch(_e){}
+ }
+ update();
+ toggle?.addEventListener('click',function(){enabled=!enabled;try{localStorage.setItem(key,enabled?'on':'off')}catch(_e){}update();if(enabled)tone('confirm')});
+ document.addEventListener('click',function(event){
+  if(event.target.closest('#rlSoundToggle'))return;
+  const el=event.target.closest('button,a[href],.tabs [data-tab]');if(!el||el.disabled)return;
+  if(el.closest('#rookievoice')||el.closest('#racecenter')||el.closest('#racecontrol'))return;
+  if(el.matches('button[type="submit"]')||el.closest('form')&&el.matches('button'))return;
+  if(el.matches('[data-page]')||el.hasAttribute('data-tab')||el.hasAttribute('onclick')&&/showPage\(/.test(el.getAttribute('onclick')||''))tone('page');
+  else if(el.classList.contains('btn')||el.classList.contains('menuToggle'))tone('click');
+ },{passive:true});
 })();
 
 /* V93: self-contained software 3D renderer. No external libraries or network dependencies. */
@@ -4180,78 +4102,6 @@ body::before {
 }
 @media(max-width:700px) {
   body { background-attachment:scroll !important; background-position:center top !important; }
-}
-</style>
-
-<div class="rl130Modal" id="rl130DriverModal" hidden role="dialog" aria-modal="true" aria-labelledby="rl130DriverName">
- <div class="rl130Backdrop" onclick="rl130CloseDriver()"></div>
- <section class="rl130Dialog"><button class="rl130Close" type="button" aria-label="Fechar perfil" onclick="rl130CloseDriver()">✕</button><div id="rl130DriverContent"><p class="hint">Carregando perfil do piloto…</p></div></section>
-</div>
-<style id="rl130DriverProfileStyles">
-.rl130DriverClickable{cursor:pointer;position:relative;text-align:left;color:inherit}.rl130DriverClickable:focus-visible{outline:2px solid var(--green);outline-offset:4px}.rl130OpenHint{display:block;margin-top:15px;padding-top:11px;border-top:1px solid #ffffff12;color:var(--green);font-size:10px;font-weight:900;letter-spacing:.08em}.rl130Modal[hidden]{display:none!important}.rl130Modal{position:fixed;inset:0;z-index:10020;display:grid;place-items:center;padding:clamp(8px,2vw,24px)}.rl130Backdrop{position:absolute;inset:0;background:#020704dc;backdrop-filter:blur(8px)}.rl130Dialog{position:relative;width:min(1120px,100%);max-height:min(92dvh,980px);overflow:auto;border:1px solid #4c694b;border-radius:22px;background:linear-gradient(145deg,#142219,#09110c 78%);box-shadow:0 30px 100px #000c;padding:clamp(16px,3vw,30px)}.rl130Close{position:sticky;top:0;float:right;z-index:3;width:40px;height:40px;border:1px solid #597052;border-radius:12px;background:#1b2b20;color:#fff;font-size:18px;cursor:pointer}.rl130Hero{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:22px;padding:12px 52px 22px 0;border-bottom:1px solid #ffffff18}.rl130Hero .rl90Avatar{width:116px;height:116px;font-size:30px;border-width:3px}.rl130Eyebrow{color:var(--green);font-size:10px;font-weight:900;letter-spacing:.18em}.rl130Hero h2{font-size:clamp(26px,4vw,42px);line-height:1.08;margin:7px 0}.rl130Hero p{margin:0;color:#aabbaa}.rl130Badges{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}.rl130Badges span{border:1px solid #456044;background:#b9ff4b0d;border-radius:99px;padding:6px 10px;color:#d8e8d6;font-size:11px}.rl130Stats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:9px;margin:17px 0}.rl130Stat{border:1px solid #344b39;border-radius:12px;background:#101b14;padding:13px;min-width:0}.rl130Stat small{display:block;color:#9eb09f;font-size:9px;font-weight:900;letter-spacing:.08em}.rl130Stat strong{display:block;color:#d7f7bc;font-size:clamp(18px,2.2vw,25px);margin-top:5px;overflow-wrap:anywhere}.rl130Section{margin-top:20px;border:1px solid #304535;border-radius:14px;overflow:hidden;background:#0d1711}.rl130SectionHead{padding:14px 16px;border-bottom:1px solid #304535}.rl130SectionHead h3{margin:0;font-size:16px}.rl130SectionHead p{margin:4px 0 0;color:#9eb09f;font-size:11px}.rl130TableWrap{overflow:auto}.rl130Table{width:100%;min-width:580px;border-collapse:collapse}.rl130Table th,.rl130Table td{padding:11px 13px;text-align:left;border-bottom:1px solid #ffffff10;font-size:12px}.rl130Table th{color:#aebfae;font-size:9px;letter-spacing:.08em}.rl130ChampList{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:9px;padding:13px}.rl130ChampItem{border:1px solid #344b39;border-radius:10px;background:#132018;padding:12px}.rl130ChampItem strong{display:block}.rl130ChampItem small{display:block;color:#a9b9aa;margin-top:5px}.rl130CompareControls{display:flex;gap:9px;align-items:center;flex-wrap:wrap;padding:14px}.rl130CompareControls select{min-width:min(100%,260px);background:#0a120d;color:#fff;border:1px solid #466044;border-radius:9px;padding:10px}.rl130CompareGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:0 14px 14px}.rl130CompareCard{border:1px solid #3c543f;border-radius:12px;background:#132018;padding:13px;min-width:0}.rl130CompareCard header{display:flex;align-items:center;gap:10px;background:none;border:0;min-height:0;position:static}.rl130CompareCard .rl90Avatar{width:44px;height:44px}.rl130CompareCard strong{display:block;overflow-wrap:anywhere}.rl130CompareRows{margin-top:12px;display:grid;gap:8px}.rl130CompareRow{display:flex;justify-content:space-between;gap:10px;font-size:12px;color:#aabaaa}.rl130CompareRow b{color:#e7f3e5;font-variant-numeric:tabular-nums}.rl130Empty{padding:18px;color:#9eb09f;font-size:12px}.rl130LicenseNote{padding:12px 15px;color:#aabaaa;font-size:11px}
-@media(max-width:760px){.rl130Stats{grid-template-columns:repeat(3,minmax(0,1fr))}.rl130Hero{grid-template-columns:auto 1fr;gap:13px}.rl130Hero .rl90Avatar{width:82px;height:82px}.rl130CompareGrid{grid-template-columns:1fr}.rl130Dialog{max-height:94dvh;border-radius:17px}}
-@media(max-width:420px){.rl130Stats{grid-template-columns:repeat(2,minmax(0,1fr))}.rl130Hero{grid-template-columns:1fr}.rl130Hero .rl90Avatar{width:88px;height:88px}}
-
-/* Destaque ampliado para as fotos no grid de pilotos */
-.rl90DriverCard .rl90DriverPhoto{position:relative;min-height:248px;height:248px;justify-content:center;align-items:center;padding:18px;background:radial-gradient(ellipse at 50% 65%,#a6ff0030,transparent 68%),linear-gradient(145deg,#1c3524,#0c1710);overflow:hidden}
-.rl90DriverCard .rl90LargeAvatar{width:196px;height:196px;flex:none;border-radius:20px;border:3px solid #8fca55;font-size:48px;box-shadow:0 0 0 7px #a6ff0014,0 14px 32px #0009}
-.rl90DriverCard .rl90LargeAvatar img{object-fit:cover;object-position:center 28%}
-.rl90DriverCard .rl90DriverNumber{position:absolute;top:13px;right:14px;padding:7px 10px;border:1px solid #70934d88;border-radius:9px;background:#071009c9;backdrop-filter:blur(5px)}
-@media(max-width:700px){.rl90DriverCard .rl90DriverPhoto{height:220px;min-height:220px}.rl90DriverCard .rl90LargeAvatar{width:168px;height:168px;border-radius:18px}}
-@media(max-width:420px){.rl90DriverCard .rl90DriverPhoto{height:205px;min-height:205px}.rl90DriverCard .rl90LargeAvatar{width:154px;height:154px}}
-</style>
-<script id="rl130DriverProfileScript">
-let rl130ActiveDriverId=null;
-function rl130DriverStats(driver){const rows=(db.results||[]).filter(r=>String(r.driverId)===String(driver.id));const wins=rows.filter(r=>Number(r.position)===1).length,podiums=rows.filter(r=>Number(r.position)>=1&&Number(r.position)<=3).length,points=rows.reduce((s,r)=>s+Number(r.points||0),0),best=rows.reduce((m,r)=>Number(r.position)>0?Math.min(m,Number(r.position)):m,Infinity);return {rows,wins,podiums,points,best:Number.isFinite(best)?best:null,titles:titleCount(driver.id)}}
-function rl130Format(value,digits=1){return Number(value||0).toLocaleString('pt-BR',{maximumFractionDigits:digits})}
-function rl130ChampionshipSummary(driver){const grouped=new Map();for(const r of db.results.filter(x=>String(x.driverId)===String(driver.id))){const race=db.races.find(x=>String(x.id)===String(r.raceId));if(!race)continue;const key=String(race.champId||'sem-campeonato');const champ=db.championships.find(c=>String(c.id)===key);if(!grouped.has(key))grouped.set(key,{name:champ?.name||'Campeonato não identificado',starts:0,points:0,wins:0,podiums:0});const g=grouped.get(key);g.starts++;g.points+=Number(r.points||0);if(Number(r.position)===1)g.wins++;if(Number(r.position)>=1&&Number(r.position)<=3)g.podiums++;}return [...grouped.values()].sort((a,b)=>b.points-a.points)}
-function rl130CompareMarkup(driver,other){const a=rl130DriverStats(driver),b=rl130DriverStats(other);const metrics=[['Pontos',a.points,b.points],['Etapas',a.rows.length,b.rows.length],['Vitórias',a.wins,b.wins],['Aproveitamento de vitórias',a.rows.length?rl130Format(a.wins/a.rows.length*100,1)+'%':'—',b.rows.length?rl130Format(b.wins/b.rows.length*100,1)+'%':'—'],['Pódios',a.podiums,b.podiums],['Aproveitamento de pódios',a.rows.length?rl130Format(a.podiums/a.rows.length*100,1)+'%':'—',b.rows.length?rl130Format(b.podiums/b.rows.length*100,1)+'%':'—'],['Títulos',a.titles,b.titles],['Melhor chegada',a.best??'—',b.best??'—']];return `<div class="rl130CompareGrid"><article class="rl130CompareCard"><header>${rl90PhotoMarkup(driver)}<div><strong>${esc(driver.name)}</strong><small>${esc(driver.team||'Equipe não informada')}</small></div></header><div class="rl130CompareRows">${metrics.map(m=>`<div class="rl130CompareRow"><span>${m[0]}</span><b>${typeof m[1]==='number'?rl130Format(m[1]):m[1]}</b></div>`).join('')}</div></article><article class="rl130CompareCard"><header>${rl90PhotoMarkup(other)}<div><strong>${esc(other.name)}</strong><small>${esc(other.team||'Equipe não informada')}</small></div></header><div class="rl130CompareRows">${metrics.map(m=>`<div class="rl130CompareRow"><span>${m[0]}</span><b>${typeof m[2]==='number'?rl130Format(m[2]):m[2]}</b></div>`).join('')}</div></article></div>`}
-function rl130RenderDriverProfile(){const driver=db.drivers.find(d=>String(d.id)===String(rl130ActiveDriverId));const box=document.getElementById('rl130DriverContent');if(!driver||!box)return;const s=rl130DriverStats(driver),champions=rl130ChampionshipSummary(driver),rows=s.rows.slice().sort((a,b)=>{const ra=db.races.find(x=>String(x.id)===String(a.raceId)),rb=db.races.find(x=>String(x.id)===String(b.raceId));return String(rb?.date||'').localeCompare(String(ra?.date||''))}),otherDrivers=db.drivers.filter(d=>String(d.id)!==String(driver.id)).sort((a,b)=>String(a.name).localeCompare(String(b.name),'pt-BR'));const selected=document.getElementById('rl130CompareSelect')?.value||otherDrivers[0]?.id||'';const other=otherDrivers.find(d=>String(d.id)===String(selected));box.innerHTML=`<div class="rl130Hero">${rl90PhotoMarkup(driver)}<div><span class="rl130Eyebrow">ROOKIE LEAGUE MOTORSPORT · DRIVER PROFILE</span><h2 id="rl130DriverName">${esc(driver.name)}</h2><p>${esc(driver.team||'Equipe não informada')} ${driver.car_number?' · #'+esc(driver.car_number):''}</p><div class="rl130Badges"><span>${esc(driver.category||'Categoria não informada')}</span><span>Perfil oficial</span></div></div></div><div class="rl130Stats"><div class="rl130Stat"><small>PONTOS</small><strong>${rl130Format(s.points)}</strong></div><div class="rl130Stat"><small>CORRIDAS</small><strong>${s.rows.length}</strong></div><div class="rl130Stat"><small>VITÓRIAS</small><strong>${s.wins}</strong></div><div class="rl130Stat"><small>PÓDIOS</small><strong>${s.podiums}</strong></div><div class="rl130Stat"><small>TÍTULOS</small><strong>${s.titles}</strong></div><div class="rl130Stat"><small>MELHOR CHEGADA</small><strong>${s.best?s.best+'º':'—'}</strong></div><div class="rl130Stat"><small>APROV. VITÓRIAS</small><strong>${s.rows.length?rl130Format(s.wins/s.rows.length*100,1)+'%':'—'}</strong></div><div class="rl130Stat"><small>APROV. PÓDIOS</small><strong>${s.rows.length?rl130Format(s.podiums/s.rows.length*100,1)+'%':'—'}</strong></div></div><section class="rl130Section"><div class="rl130SectionHead"><h3>Carteira e Safety Rating</h3><p>Informações oficiais vinculadas ao cadastro, quando disponíveis.</p></div><div id="rl130LicenseInfo" class="rl130LicenseNote">Consultando carteira do piloto…</div></section><section class="rl130Section"><div class="rl130SectionHead"><h3>Desempenho por campeonato</h3><p>Consolidação dos resultados registrados para este piloto.</p></div>${champions.length?`<div class="rl130ChampList">${champions.map(c=>`<article class="rl130ChampItem"><strong>${esc(c.name)}</strong><small>${c.starts} etapas · ${rl130Format(c.points)} pontos</small><small>${c.wins} vitórias · ${c.podiums} pódios</small></article>`).join('')}</div>`:'<div class="rl130Empty">Ainda não há resultados vinculados a campeonatos para este piloto.</div>'}</section><section class="rl130Section"><div class="rl130SectionHead"><h3>Histórico de etapas</h3><p>Resultados já registrados no portal; etapas sem resultado não são contabilizadas.</p></div><div class="rl130TableWrap"><table class="rl130Table"><thead><tr><th>Etapa</th><th>Campeonato</th><th>Posição</th><th>Pontos</th><th>Data</th></tr></thead><tbody>${rows.map(r=>{const race=db.races.find(x=>String(x.id)===String(r.raceId)),champ=db.championships.find(c=>String(c.id)===String(race?.champId));return `<tr><td>${esc(race?.name||'Etapa não identificada')}</td><td>${esc(champ?.name||'—')}</td><td>${Number(r.position)>0?Number(r.position)+'º':'—'}</td><td>${rl130Format(r.points)}</td><td>${esc(race?.date||'—')}</td></tr>`}).join('')||'<tr><td colspan="5" class="rl130Empty">Nenhum resultado registrado.</td></tr>'}</tbody></table></div></section><section class="rl130Section"><div class="rl130SectionHead"><h3>Comparação piloto a piloto</h3><p>Compare os números calculados a partir dos resultados disponíveis.</p></div><div class="rl130CompareControls"><label for="rl130CompareSelect">Comparar com</label><select id="rl130CompareSelect" onchange="rl130UpdateCompare()">${otherDrivers.map(d=>`<option value="${esc(d.id)}" ${String(d.id)===String(selected)?'selected':''}>${esc(d.name)}</option>`).join('')}</select></div><div id="rl130CompareResult">${other?rl130CompareMarkup(driver,other):'<div class="rl130Empty">Cadastre outro piloto para habilitar a comparação.</div>'}</div></section>`;rl130LoadLicense(driver)}
-async function rl130LoadLicense(driver){const el=document.getElementById('rl130LicenseInfo');if(!el)return;try{if(typeof ensureDriverLicense!=='function')throw new Error('Consulta de carteira indisponível');const license=await ensureDriverLicense(driver.id);if(!document.getElementById('rl130LicenseInfo'))return;el.innerHTML=`<div class="rl130Badges"><span>Licença: ${esc(license.license_class||'—')}</span><span>Safety Rating: ${Number(license.safety_rating??2.5).toFixed(2)}</span><span>Próxima classe: ${esc(typeof nextLicenseClass==='function'?nextLicenseClass(license.license_class||'R'):'—')}</span></div>`}catch(e){if(document.getElementById('rl130LicenseInfo'))el.textContent='Carteira/SR não disponível no momento. Os demais dados do perfil continuam disponíveis.'}}
-function rl130OpenDriver(id){rl130ActiveDriverId=String(id);const modal=document.getElementById('rl130DriverModal');if(!modal)return;modal.hidden=false;document.body.style.overflow='hidden';rl130RenderDriverProfile();modal.querySelector('.rl130Close')?.focus()}
-function rl130CloseDriver(){const modal=document.getElementById('rl130DriverModal');if(!modal)return;modal.hidden=true;document.body.style.overflow='';rl130ActiveDriverId=null}
-function rl130UpdateCompare(){const driver=db.drivers.find(d=>String(d.id)===String(rl130ActiveDriverId)),other=db.drivers.find(d=>String(d.id)===String(document.getElementById('rl130CompareSelect')?.value));const box=document.getElementById('rl130CompareResult');if(box)box.innerHTML=driver&&other?rl130CompareMarkup(driver,other):'<div class="rl130Empty">Cadastre outro piloto para habilitar a comparação.</div>'}
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.getElementById('rl130DriverModal')?.hidden)rl130CloseDriver()});
-</script>
-
-
-<style id="rl88NewsReaderFullscreenFix">
-/* Leitor de notícias em tela cheia: ocupa toda a área disponível */
-#rl88NewsReader{
-  position:fixed!important;inset:0!important;z-index:2147483000!important;
-  display:block!important;width:100vw!important;height:100vh!important;height:100dvh!important;
-  max-width:none!important;max-height:none!important;margin:0!important;padding:0!important;
-  overflow:hidden!important;background:#07100a!important;box-sizing:border-box!important;
-}
-#rl88NewsReader[hidden]{display:none!important}
-#rl88NewsReader .rl88ReaderPanel{
-  position:relative!important;width:100%!important;height:100%!important;
-  min-width:0!important;min-height:100%!important;max-width:none!important;max-height:none!important;
-  margin:0!important;padding:clamp(26px,5vh,64px) clamp(20px,7vw,110px)!important;
-  overflow-x:hidden!important;overflow-y:auto!important;box-sizing:border-box!important;
-  border:0!important;border-radius:0!important;box-shadow:none!important;
-  background:radial-gradient(ellipse at 50% 0%,#1b3521 0%,#0d1a11 48%,#07100a 100%)!important;
-  scrollbar-gutter:stable;
-}
-#rl88ReaderBody{width:min(100%,1100px)!important;margin:0 auto!important;padding:12px 0 40px!important;box-sizing:border-box!important}
-#rl88NewsReader .rl88ReaderClose{
-  position:sticky!important;top:0!important;float:right!important;margin:0 -54px 12px 18px!important;
-  width:46px!important;height:46px!important;display:grid!important;place-items:center!important;
-  background:#14231a!important;border:1px solid #64883f!important;border-radius:10px!important;
-  color:#eff8ed!important;font-size:22px!important;z-index:5!important;
-}
-#rl88NewsReader .rl88ReaderCategory{margin-top:14px!important;font-size:12px!important}
-#rl88NewsReader .rl88ReaderPanel h2{font-size:clamp(30px,5vw,58px)!important;line-height:1.08!important;max-width:1000px!important;margin:18px 0 22px!important}
-#rl88NewsReader .rl88ReaderByline{font-size:12px!important;padding-bottom:24px!important}
-#rl88NewsReader .rl88ReaderText{font-size:clamp(16px,1.35vw,19px)!important;line-height:1.9!important;margin:32px 0 44px!important;white-space:normal!important;overflow-wrap:anywhere!important}
-#rl88NewsReader .rl88ReaderFooter{padding:22px 0 8px!important}
-body.rl88ReaderOpen{overflow:hidden!important}
-@media(max-width:650px){
- #rl88NewsReader .rl88ReaderPanel{padding:18px 18px 34px!important}
- #rl88ReaderBody{padding-top:8px!important}
- #rl88NewsReader .rl88ReaderClose{margin:0 0 12px 12px!important;width:42px!important;height:42px!important}
- #rl88NewsReader .rl88ReaderPanel h2{font-size:clamp(28px,8vw,40px)!important}
- #rl88NewsReader .rl88ReaderText{font-size:16px!important;line-height:1.8!important;margin:24px 0 34px!important}
 }
 </style>
 </body></html>
