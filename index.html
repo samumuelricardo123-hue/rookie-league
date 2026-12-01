@@ -648,7 +648,7 @@ main,header,footer{position:relative}
 .rl88NewsEmpty{grid-column:1/-1;border:1px dashed #3b563d;border-radius:14px;padding:45px 20px;text-align:center;color:#d7e9d4}
 .rl88NewsEmpty p{color:#9eaf9f}
 .rl88NewsReader[hidden]{display:none!important}
-.rl88NewsReader{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:#020805d9;padding:20px;overflow-y:auto}
+.rl88NewsReader{position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;background:#020805d9;padding:20px;overflow-y:auto}
 .rl88ReaderPanel{position:relative;width:min(820px,100%);max-height:calc(100vh - 40px);overflow:auto;background:linear-gradient(150deg,#1a2b1e,#0b130e);border:1px solid #64883f;border-radius:17px;padding:clamp(20px,5vw,48px);box-shadow:0 30px 100px #0009}
 .rl88ReaderClose{position:sticky;top:0;float:right;cursor:pointer;border:1px solid #4a6b4e;border-radius:9px;background:#14231a;color:#e9f4e7;font-size:17px;padding:9px 13px;z-index:1}
 .rl88ReaderCategory{display:inline-block;color:#a6ff00;font-size:11px;font-weight:900;letter-spacing:.13em;text-transform:uppercase;margin:12px 0}
@@ -2292,12 +2292,15 @@ function rl88OpenNews(id){
  if(!post)return;
  const reader=document.getElementById('rl88NewsReader'),body=document.getElementById('rl88ReaderBody');
  if(!reader||!body)return;
+ // O leitor precisa ficar diretamente no body para não ser limitado pelo
+ // contexto de empilhamento/animação da página de notícias.
+ if(reader.parentElement!==document.body)document.body.appendChild(reader);
  const date=post.createdAt?new Date(post.createdAt).toLocaleDateString('pt-BR',{day:'2-digit',month:'long',year:'numeric'}):'';
  body.innerHTML=`<div class="rl88ReaderCategory">${esc(post.category||'Comunicado')}</div><h2>${esc(post.title||'Sem título')}</h2><div class="rl88ReaderByline">ROOKIE LEAGUE MOTORSPORT · ${esc(post.authorName||'Administração')} · ${esc(date)}</div><div class="rl88ReaderText">${esc(post.body||'').replace(/\n/g,'<br>')}</div><div class="rl88ReaderFooter">COMUNICAÇÃO OFICIAL · ROOKIE LEAGUE MOTORSPORT</div>`;
- reader.hidden=false;document.body.classList.add('rl88ReaderOpen');
+ reader.hidden=false;reader.removeAttribute('hidden');reader.style.display='grid';document.body.classList.add('rl88ReaderOpen');
  reader.querySelector('.rl88ReaderClose')?.focus();
 }
-function rl88CloseNews(){const reader=document.getElementById('rl88NewsReader');if(reader)reader.hidden=true;document.body.classList.remove('rl88ReaderOpen')}
+function rl88CloseNews(){const reader=document.getElementById('rl88NewsReader');if(reader){reader.hidden=true;reader.style.display='none';}document.body.classList.remove('rl88ReaderOpen')}
 document.addEventListener('keydown',e=>{if(e.key==='Escape')rl88CloseNews()});
 document.addEventListener('click',e=>{if(e.target?.id==='rl88NewsReader')rl88CloseNews()});
 function renderNews(){
