@@ -1060,7 +1060,7 @@ body>header #menuToggle{position:relative;z-index:1004}
 <label class="entryField">SENHA
       <input autocomplete="current-password" id="entryPassword" placeholder="Mínimo de 6 caracteres" type="password"/>
 </label>
-<label class="rl117Remember"><input type="checkbox" id="rl117Remember" checked/> <span>Manter conectado neste dispositivo</span></label>
+<label class="rl117Remember"><input type="checkbox" id="rl117Remember" checked/> <span>Login automático neste dispositivo (manter conectado após fechar o navegador)</span></label>
 <button class="btn entrySubmit" id="entrySubmit" onclick="submitEntryAuth()" type="button">ENTRAR</button>
 <div class="rl115LoginTag">● SECURE DRIVER ACCESS · ROOKIE LEAGUE</div>
 <p class="entryMessage" id="entryMessage" role="status">A administração é exclusiva da conta autorizada da liga.</p>
@@ -1394,7 +1394,16 @@ body>header #menuToggle{position:relative;z-index:1004}
 <script>
 const SUPABASE_URL="https://lxformxabgtgafykvhkw.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY="sb_publishable_eRVk8_-1vNP3XyMA_02d4w_OF03caaA";
-const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+// Login automático: localStorage mantém a sessão após fechar o navegador;
+// sessionStorage mantém a sessão apenas nesta aba/sessão do navegador.
+const rl117PreferenceKey='rl117_keep_signed_in';
+function rl117KeepSignedIn(){try{return localStorage.getItem(rl117PreferenceKey)!=='0'}catch(_){return true}}
+const rl117AuthStorage={
+ getItem(key){try{return (rl117KeepSignedIn()?localStorage:sessionStorage).getItem(key)}catch(_){return null}},
+ setItem(key,value){try{(rl117KeepSignedIn()?localStorage:sessionStorage).setItem(key,value)}catch(error){console.warn('[Rookie League] Não foi possível salvar a sessão:',error)}},
+ removeItem(key){try{localStorage.removeItem(key);sessionStorage.removeItem(key)}catch(_){}}
+};
+const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,storage:rl117AuthStorage}});
 let cloudUser=null,cloudIsAdmin=false,cloudReady=false;
 let registrationPollTimer=null,lastPendingRegistrationIds=new Set(),registrationNotificationPrimed=false;
 const seed={
@@ -2738,10 +2747,8 @@ function setEntryMode(mode){
 
 // V117 — preferência local: manter a sessão Supabase neste dispositivo.
 // Nunca armazenamos senha ou token manualmente; o Supabase gerencia a sessão.
-const rl117PreferenceKey='rl117_keep_signed_in';
-function rl117KeepSignedIn(){try{return localStorage.getItem(rl117PreferenceKey)!=='0'}catch(_){return true}}
-function rl117SavePreference(){const input=document.getElementById('rl117Remember');if(input)try{localStorage.setItem(rl117PreferenceKey,input.checked?'1':'0')}catch(_){}}
-(function rl117InitRemember(){const input=document.getElementById('rl117Remember');if(input){input.checked=rl117KeepSignedIn();input.addEventListener('change',rl117SavePreference)}})();
+function rl117SavePreference(){const input=document.getElementById('rl117Remember');if(input)try{localStorage.setItem(rl117PreferenceKey,input.checked?'1':'0')}catch(_){} }
+(function rl117InitRemember(){const input=document.getElementById('rl117Remember');if(input){input.checked=rl117KeepSignedIn();input.addEventListener('change',()=>{rl117SavePreference();if(!input.checked){try{const authKey=Object.keys(localStorage).find(k=>k.startsWith('sb-')&&k.endsWith('-auth-token'));if(authKey){const value=localStorage.getItem(authKey);if(value)sessionStorage.setItem(authKey,value);localStorage.removeItem(authKey)}}catch(e){console.warn('[Rookie League] Não foi possível ajustar a persistência da sessão:',e)}}else{try{const authKey=Object.keys(sessionStorage).find(k=>k.startsWith('sb-')&&k.endsWith('-auth-token'));if(authKey){const value=sessionStorage.getItem(authKey);if(value)localStorage.setItem(authKey,value);sessionStorage.removeItem(authKey)}}catch(e){console.warn('[Rookie League] Não foi possível manter a sessão:',e)}}})}})();
 // V115 — executar somente após login interativo bem-sucedido, nunca em falha ou restauração de sessão.
 // V118: a tela de boas-vindas permanece até o portal terminar de preparar a sessão.
 let rl118WelcomeStarted=0;
@@ -2772,6 +2779,7 @@ async function submitEntryAuth(){
  const name=document.getElementById('entryName').value.trim(),email=document.getElementById('entryEmail').value.trim(),pass=document.getElementById('entryPassword').value;
  if(!email||pass.length<6||(authMode==='register'&&!name)){document.getElementById('entryMessage').textContent='Informe os dados. A senha deve ter pelo menos 6 caracteres.';return}
  const btn=document.getElementById('entrySubmit');btn.disabled=true;btn.textContent='AGUARDE...';
+ rl117SavePreference();
  try{
   let result;
   if(authMode==='register') result=await supabaseClient.auth.signUp({email,password:pass,options:{data:{name,display_name:name}}});
@@ -2785,7 +2793,7 @@ async function submitEntryAuth(){
 async function submitAuth(){
  const name=document.getElementById('authName').value.trim(),email=document.getElementById('authEmail').value.trim(),pass=document.getElementById('authPassword').value;
  if(!email||pass.length<6||(authMode==='register'&&!name))return alert('Informe os dados solicitados. A senha deve ter pelo menos 6 caracteres.');
- try{let result;if(authMode==='register')result=await supabaseClient.auth.signUp({email,password:pass,options:{data:{name,display_name:name}}});else result=await supabaseClient.auth.signInWithPassword({email,password:pass});if(result.error)throw result.error;if(authMode==='login')rl117SavePreference();cloudUser=result.data.user;if(authMode==='register'&&!result.data.session){alert('Cadastro de piloto criado! Seu perfil e carteira R (SR 2,50) já foram provisionados. Confirme seu e-mail antes de entrar.');return}rl115PlayWelcome();await refreshCloudRole();await loadCloudData();await afterCloudLogin();await rl118FinishWelcome()}catch(e){rl118WelcomeError();alert('Não foi possível autenticar: '+(e.message||e))}
+ try{if(authMode==='login')rl117SavePreference();let result;if(authMode==='register')result=await supabaseClient.auth.signUp({email,password:pass,options:{data:{name,display_name:name}}});else result=await supabaseClient.auth.signInWithPassword({email,password:pass});if(result.error)throw result.error;if(authMode==='login')rl117SavePreference();cloudUser=result.data.user;if(authMode==='register'&&!result.data.session){alert('Cadastro de piloto criado! Seu perfil e carteira R (SR 2,50) já foram provisionados. Confirme seu e-mail antes de entrar.');return}rl115PlayWelcome();await refreshCloudRole();await loadCloudData();await afterCloudLogin();await rl118FinishWelcome()}catch(e){rl118WelcomeError();alert('Não foi possível autenticar: '+(e.message||e))}
 }
 async function refreshCloudRole(){
  cloudIsAdmin=false;if(!cloudUser)return;
