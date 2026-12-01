@@ -2213,11 +2213,13 @@ function rl102UpdateRaceInfo(data){
 
 async function refreshLiveTiming(manual=false){
  const status=document.getElementById('apiTimingStatus'),dot=document.querySelector('.apiLiveDot');
- if(!status||liveTimingInFlight)return;
+ if(!status)return false;
+ if(liveTimingInFlight)return false;
  liveTimingInFlight=true;
+ let succeeded=false;
  try{
    const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),12000);
-   let response;try{response=await fetch(LIVE_TIMING_API_URL,{method:'GET',cache:'no-store',headers:{'Accept':'application/json'},signal:controller.signal});}finally{clearTimeout(timeout)}
+   let response;try{response=await fetch(LIVE_TIMING_API_URL+'?t='+Date.now(),{method:'GET',cache:'no-store',headers:{'Accept':'application/json','Cache-Control':'no-cache'},signal:controller.signal});}finally{clearTimeout(timeout)}
    if(!response.ok)throw new Error(response.status===429?'Limite de requisições atingido.':'HTTP '+response.status);
    const data=await response.json();
    if(!data||typeof data!=='object'||Array.isArray(data))throw new Error('Resposta inválida da API Emperor Servers.');
@@ -2226,21 +2228,28 @@ async function refreshLiveTiming(manual=false){
    const hasSession=!!(data.Name||data.SessionName||data.Track||data.TrackName||rl99Drivers(data).length);
    status.textContent=hasSession?'Conectado via Supabase · Emperor Servers':'API acessível, mas sem sessão ativa ou pilotos retornados pela Emperor Servers.';document.getElementById('rl97Session').textContent=String(data?.Name||data?.SessionName||'SESSÃO').slice(0,50);
    dot?.classList.add('connected');
-   liveTimingLastSuccess=Date.now();liveTimingRetryDelay=10000;
+   liveTimingLastSuccess=Date.now();liveTimingRetryDelay=10000;succeeded=true;
    document.getElementById('apiTimingUpdated').textContent=new Date().toLocaleTimeString('pt-BR');
  }catch(error){
    status.textContent=error?.name==='AbortError'?'Tempo esgotado ao consultar o servidor.':error instanceof TypeError?'Não foi possível acessar a ponte Supabase.':'Sem conexão: '+error.message;
    dot?.classList.remove('connected');document.getElementById('rl97Session').textContent='SEM CONEXÃO';
    const rows=document.getElementById('apiTimingRows');if(rows)rows.innerHTML='<tr><td colspan="12" class="empty">Falha ao consultar o Live Timing: '+rl99Escape(error?.message||'erro desconhecido')+'. Verifique a função live-timing-proxy no Supabase.</td></tr>';
- }finally{liveTimingInFlight=false}
+ }finally{
+   liveTimingInFlight=false;
+   if(liveTimingPoll!==null){clearTimeout(liveTimingPoll);liveTimingPoll=setTimeout(()=>{if(!document.hidden)refreshLiveTiming();else scheduleLiveTimingResume()},succeeded?10000:5000)}
+ }
+ return succeeded;
+}
+function scheduleLiveTimingResume(){
+ if(liveTimingPoll!==null)clearTimeout(liveTimingPoll);
+ liveTimingPoll=setTimeout(()=>{if(!document.hidden)refreshLiveTiming();else scheduleLiveTimingResume()},5000);
 }
 function startLiveTimingPolling(){
- if(liveTimingPoll)clearInterval(liveTimingPoll);
+ if(liveTimingPoll!==null){clearTimeout(liveTimingPoll);liveTimingPoll=null;}
  refreshLiveTiming();
- liveTimingPoll=setInterval(()=>{if(!document.hidden)refreshLiveTiming()},10000);
 }
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&(!liveTimingLastSuccess||Date.now()-liveTimingLastSuccess>8000))refreshLiveTiming()});
-window.addEventListener('online',()=>refreshLiveTiming());
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){if(liveTimingPoll!==null){clearTimeout(liveTimingPoll);liveTimingPoll=null;}refreshLiveTiming()}});
+window.addEventListener('online',()=>{if(liveTimingPoll!==null){clearTimeout(liveTimingPoll);liveTimingPoll=null;}refreshLiveTiming()});
 function toggleLiveTiming(){
  const panel=document.getElementById('liveTimingPanel');
  const btn=panel?.querySelector('.liveExpandBtn');
