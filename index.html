@@ -2213,46 +2213,37 @@ function rl102UpdateRaceInfo(data){
 
 async function refreshLiveTiming(manual=false){
  const status=document.getElementById('apiTimingStatus'),dot=document.querySelector('.apiLiveDot');
- if(!status)return false;
- if(liveTimingInFlight)return false;
+ if(!status||liveTimingInFlight)return false;
  liveTimingInFlight=true;
- let succeeded=false;
  try{
    const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),12000);
    let response;try{response=await fetch(LIVE_TIMING_API_URL+'?t='+Date.now(),{method:'GET',cache:'no-store',headers:{'Accept':'application/json','apikey':SUPABASE_PUBLISHABLE_KEY},signal:controller.signal});}finally{clearTimeout(timeout)}
    if(!response.ok)throw new Error(response.status===429?'Limite de requisições atingido.':'HTTP '+response.status);
    const data=await response.json();
    if(!data||typeof data!=='object'||Array.isArray(data))throw new Error('Resposta inválida da API Emperor Servers.');
-   renderLiveTimingRows(data);
-   rl102UpdateRaceInfo(data);
+   renderLiveTimingRows(data);rl102UpdateRaceInfo(data);
    const hasSession=!!(data.Name||data.SessionName||data.Track||data.TrackName||rl99Drivers(data).length);
-   status.textContent=hasSession?'Conectado via Supabase · Emperor Servers':'API acessível, mas sem sessão ativa ou pilotos retornados pela Emperor Servers.';document.getElementById('rl97Session').textContent=String(data?.Name||data?.SessionName||'SESSÃO').slice(0,50);
-   dot?.classList.add('connected');
-   liveTimingLastSuccess=Date.now();liveTimingRetryDelay=10000;succeeded=true;
+   status.textContent=hasSession?'Conectado via Supabase · Emperor Servers':'API acessível, mas sem sessão ativa ou pilotos retornados pela Emperor Servers.';
+   document.getElementById('rl97Session').textContent=String(data?.Name||data?.SessionName||'SESSÃO').slice(0,50);
+   dot?.classList.add('connected');liveTimingLastSuccess=Date.now();
    document.getElementById('apiTimingUpdated').textContent=new Date().toLocaleTimeString('pt-BR');
+   return true;
  }catch(error){
    status.textContent=error?.name==='AbortError'?'Tempo esgotado ao consultar o servidor.':error instanceof TypeError?'Não foi possível acessar a ponte Supabase.':'Sem conexão: '+error.message;
    dot?.classList.remove('connected');document.getElementById('rl97Session').textContent='SEM CONEXÃO';
    const rows=document.getElementById('apiTimingRows');if(rows)rows.innerHTML='<tr><td colspan="12" class="empty">Falha ao consultar o Live Timing: '+rl99Escape(error?.message||'erro desconhecido')+'. Verifique a função live-timing-proxy no Supabase.</td></tr>';
- }finally{
-   liveTimingInFlight=false;
-   // Sempre agenda a próxima consulta, inclusive após a primeira chamada do carregamento.
-   // Antes, o agendamento dependia de liveTimingPoll já existir, mas ele começa como null.
-   if(liveTimingPoll!==null)clearTimeout(liveTimingPoll);
-   liveTimingPoll=setTimeout(()=>{if(!document.hidden)refreshLiveTiming();else scheduleLiveTimingResume()},succeeded?10000:5000);
- }
- return succeeded;
-}
-function scheduleLiveTimingResume(){
- if(liveTimingPoll!==null)clearTimeout(liveTimingPoll);
- liveTimingPoll=setTimeout(()=>{if(!document.hidden)refreshLiveTiming();else scheduleLiveTimingResume()},5000);
+   return false;
+ }finally{liveTimingInFlight=false;}
 }
 function startLiveTimingPolling(){
- if(liveTimingPoll!==null){clearTimeout(liveTimingPoll);liveTimingPoll=null;}
+ if(liveTimingPoll!==null)clearInterval(liveTimingPoll);
  refreshLiveTiming();
+ // Temporizador independente da resposta da API: a falha ou demora de uma chamada
+ // nunca impede que as próximas tentativas sejam disparadas.
+ liveTimingPoll=setInterval(()=>{if(!document.hidden&&!liveTimingInFlight)refreshLiveTiming();},10000);
 }
-document.addEventListener('visibilitychange',()=>{if(!document.hidden){if(liveTimingPoll!==null){clearTimeout(liveTimingPoll);liveTimingPoll=null;}refreshLiveTiming()}});
-window.addEventListener('online',()=>{if(liveTimingPoll!==null){clearTimeout(liveTimingPoll);liveTimingPoll=null;}refreshLiveTiming()});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!liveTimingInFlight)refreshLiveTiming()});
+window.addEventListener('online',()=>{if(!liveTimingInFlight)refreshLiveTiming()});
 function toggleLiveTiming(){
  const panel=document.getElementById('liveTimingPanel');
  const btn=panel?.querySelector('.liveExpandBtn');
@@ -3025,23 +3016,40 @@ async function syncChangedDataToCloud(){
 }
 async function migrateLocalDataToCloud(){if(!cloudIsAdmin)return alert('Entre com a conta administradora.');if(!confirm('Enviar os registros deste navegador para o Supabase? Os registros existentes serão atualizados por ID; nada será apagado.'))return;try{await syncChangedDataToCloud();alert('Dados enviados ao Supabase. Confira as tabelas no painel antes de ativar a leitura remota.')}catch(e){alert('Falha na migração: '+(e.message||e))}}
 async function initializeCloud(){
+ let session=null;
  try{
   const {data,error}=await supabaseClient.auth.getSession();if(error)throw error;
-  if(data.session){
-   // Restaura qualquer sessão válida salva pelo Supabase. Uma preferência antiga
-   // de navegador não pode encerrar uma sessão válida silenciosamente.
-   rl115PlayWelcome();cloudUser=data.session.user;
-   await refreshCloudRole();await loadCloudData();await afterCloudLogin();await loadGarage();await rl118FinishWelcome();
-  }else{
-   document.getElementById('cloudStatus').textContent='Supabase pronto. Faça login ou crie sua conta de piloto.';
-   document.getElementById('entryGate').classList.remove('hidden');setEntryMode('login');
-  }
+  session=data?.session||null;
  }catch(e){
-  rl118WelcomeError();
-  document.getElementById('cloudStatus').textContent='Falha ao conectar ao Supabase: '+e.message;
-  document.getElementById('entryGate').classList.remove('hidden');
-  document.getElementById('entryMessage').textContent='Erro de conexão: '+e.message;
+  document.getElementById('cloudStatus').textContent='Não foi possível restaurar a sessão: '+(e.message||e);
+  document.getElementById('entryGate').classList.remove('hidden');setEntryMode('login');return;
  }
+ if(!session){
+  document.getElementById('cloudStatus').textContent='Supabase pronto. Faça login ou crie sua conta de piloto.';
+  document.getElementById('entryGate').classList.remove('hidden');setEntryMode('login');return;
+ }
+ // A autenticação é restaurada separadamente do carregamento dos dados.
+ // Uma falha em tabela/perfil não deve expulsar o usuário nem simular logout.
+ cloudUser=session.user;
+ document.getElementById('entryGate').classList.add('hidden');
+ document.getElementById('cloudStatus').textContent='Sessão restaurada. Preparando os dados do portal…';
+ try{
+  await refreshCloudRole();
+ }catch(e){
+  console.warn('[Rookie League] Falha ao consultar perfil após restaurar sessão:',e);
+  cloudIsAdmin=false;cloudReady=true;rl112ApplyVisibility();
+ }
+ try{await loadCloudData();}catch(e){
+  console.error('[Rookie League] Sessão válida, mas houve falha ao carregar dados:',e);
+  document.getElementById('cloudStatus').textContent='Login mantido. Alguns dados não puderam ser carregados: '+(e.message||e);
+ }
+ try{await afterCloudLogin();}catch(e){
+  console.error('[Rookie League] Falha ao concluir preparação da conta:',e);
+  document.getElementById('entryGate').classList.add('hidden');
+  document.getElementById('cloudStatus').textContent='Login restaurado; preparação parcial do portal: '+(e.message||e);
+ }
+ try{await loadGarage();}catch(e){console.warn('[Rookie League] Falha ao carregar garagem:',e)}
+ await rl118FinishWelcome();
 }
 
 function addDriver(){let name=document.getElementById('pilotName').value.trim(),email=document.getElementById('pilotEmail').value.trim().toLowerCase();if(!name)return alert('Informe o nome do piloto.');if(db.drivers.some(d=>d.name.toLowerCase()===name.toLowerCase()))return alert('Este piloto já está cadastrado.');if(email&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email))return alert('Informe um e-mail válido.');db.drivers.push({id:uid(),name,team:document.getElementById('pilotTeam').value.trim(),category:document.getElementById('pilotClass').value,email});document.getElementById('pilotName').value='';document.getElementById('pilotTeam').value='';document.getElementById('pilotEmail').value='';save();alert('Piloto cadastrado!')}
