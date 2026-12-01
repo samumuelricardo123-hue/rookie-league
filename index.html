@@ -2219,7 +2219,7 @@ async function refreshLiveTiming(manual=false){
  let succeeded=false;
  try{
    const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),12000);
-   let response;try{response=await fetch(LIVE_TIMING_API_URL+'?t='+Date.now(),{method:'GET',cache:'no-store',headers:{'Accept':'application/json','Cache-Control':'no-cache','apikey':SUPABASE_PUBLISHABLE_KEY},signal:controller.signal});}finally{clearTimeout(timeout)}
+   let response;try{response=await fetch(LIVE_TIMING_API_URL+'?t='+Date.now(),{method:'GET',cache:'no-store',headers:{'Accept':'application/json','apikey':SUPABASE_PUBLISHABLE_KEY},signal:controller.signal});}finally{clearTimeout(timeout)}
    if(!response.ok)throw new Error(response.status===429?'Limite de requisições atingido.':'HTTP '+response.status);
    const data=await response.json();
    if(!data||typeof data!=='object'||Array.isArray(data))throw new Error('Resposta inválida da API Emperor Servers.');
