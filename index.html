@@ -4781,31 +4781,54 @@ function rl81Load(a,b,msA,msB,nameA,nameB,pilotA=null,pilotB=null){
  if(ca.length<10||cb.length<10){rl81Data=null;rl81El('rl81Status').textContent='Replay indisponível: uma ou ambas as voltas não têm coordenadas position_x / position_z suficientes. Os gráficos de comparação continuam disponíveis.';rl81Render();return}
  const xs=all.map(p=>p.x),ys=all.map(p=>p.y),minX=Math.min(...xs),maxX=Math.max(...xs),minY=Math.min(...ys),maxY=Math.max(...ys);
  if(maxX-minX<5||maxY-minY<5){rl81Data=null;rl81El('rl81Status').textContent='Trajeto insuficiente nas coordenadas gravadas.';rl81Render();return}
- rl81Data={a,b,ca,cb,msA:Number(msA)||a.length*100,msB:Number(msB)||b.length*100,minX,maxX,minY,maxY,nameA,nameB,pilotA,pilotB};
+ rl81TrackCache=null;rl81TrackCacheKey='';rl81Data={a,b,ca,cb,msA:Number(msA)||a.length*100,msB:Number(msB)||b.length*100,minX,maxX,minY,maxY,nameA,nameB,pilotA,pilotB};
  rl82DisplayPilot('A',pilotA,nameA);rl82DisplayPilot('B',pilotB,nameB);
  rl81El('rl81NameA').textContent=nameA.toUpperCase();rl81El('rl81NameB').textContent=nameB.toUpperCase();
  rl81El('rl81Status').textContent='Replay pronto. Arraste o mapa para mover, use a roda do mouse ou os botões para ampliar. Sincronização por progresso relativo da volta; não é comparação por distância percorrida.';rl81Render();
 }
-function rl81Zoom(f){rl81ZoomLevel=Math.max(0.6,Math.min(12,rl81ZoomLevel*f));rl81Render()}
-function rl81ResetView(){rl81ZoomLevel=1;rl81PanX=0;rl81PanY=0;rl81Render()}
+function rl81Zoom(f){rl81TrackCache=null;rl81ZoomLevel=Math.max(0.6,Math.min(12,rl81ZoomLevel*f));rl81Render()}
+function rl81ResetView(){rl81TrackCache=null;rl81ZoomLevel=1;rl81PanX=0;rl81PanY=0;rl81Render()}
 function rl81Pause(){rl81Playing=false;if(rl81Raf)cancelAnimationFrame(rl81Raf);rl81Raf=0;const b=rl81El('rl81Play');if(b)b.textContent='▶ REPRODUZIR'}
 function rl81Seek(v){rl81Progress=Math.max(0,Math.min(1,v));rl81Render()}
 function rl81Toggle(){if(rl81Playing){rl81Pause();return}if(!rl81Data){rl81El('rl81Status').textContent='Carregue duas voltas com coordenadas para iniciar.';return}if(rl81Progress>=1)rl81Progress=0;rl81Playing=true;rl81Last=performance.now();rl81El('rl81Play').textContent='❚❚ PAUSAR';rl81Raf=requestAnimationFrame(rl81Tick)}
 function rl81Tick(now){if(!rl81Playing||!rl81Data)return;const dt=Math.min(150,now-rl81Last);rl81Last=now;const speed=Number(rl81El('rl81Speed').value)||1;const duration=Math.max(1000,rl81Data.msA,rl81Data.msB);rl81Progress=Math.min(1,rl81Progress+dt*speed/duration);rl81Render();if(rl81Progress>=1){rl81Pause();return}rl81Raf=requestAnimationFrame(rl81Tick)}
-function rl81At(arr){return arr[Math.min(arr.length-1,Math.round(rl81Progress*(arr.length-1)))]||{}}
-function rl81Point(coords,arr){const idx=Math.round(rl81Progress*(arr.length-1));let best=coords[0];for(const p of coords){if(Math.abs(p.i-idx)<Math.abs(best.i-idx))best=p}return best}
+
+function rl81At(arr){
+ const position=rl81Progress*Math.max(0,arr.length-1),i=Math.floor(position),j=Math.min(arr.length-1,i+1),t=position-i;
+ const a=arr[i]||{},b=arr[j]||{};
+ const mix=(key)=>{const av=Number(a[key]),bv=Number(b[key]);return Number.isFinite(av)&&Number.isFinite(bv)?av+(bv-av)*t:(Number.isFinite(av)?av:(Number.isFinite(bv)?bv:0))};
+ return {...(t<.5?a:b),speed_kmh:mix('speed_kmh'),rpm:mix('rpm'),throttle:mix('throttle'),brake:mix('brake'),gear:t<.5?a.gear:b.gear};
+}
+function rl81Point(coords,arr){
+ const position=rl81Progress*Math.max(0,arr.length-1),i=Math.floor(position),t=position-i;
+ let a=coords.find(p=>p.i===i),b=coords.find(p=>p.i===Math.min(arr.length-1,i+1));
+ if(!a)return coords[0]||{x:0,y:0};if(!b)return a;
+ return {x:a.x+(b.x-a.x)*t,y:a.y+(b.y-a.y)*t};
+}
+let rl81TrackCache=null,rl81TrackCacheKey='';
 function rl81Render(){
- const c=rl81El('rl81Map');if(!c)return;const ctx=c.getContext('2d'),w=c.width,h=c.height;ctx.fillStyle='#07110e';ctx.fillRect(0,0,w,h);
+ const c=rl81El('rl81Map');if(!c)return;
+ const ctx=c.getContext('2d'),w=c.width,h=c.height;
+ ctx.fillStyle='#07110e';ctx.fillRect(0,0,w,h);
  if(!rl81Data){ctx.fillStyle='#c2d3c8';ctx.font='22px sans-serif';ctx.textAlign='center';ctx.fillText('Aguardando comparação com coordenadas de pista',w/2,h/2);rl81El('rl81MapBadge').textContent='SEM DADOS GPS';return}
  const d=rl81Data,dx=d.maxX-d.minX,dy=d.maxY-d.minY,scale=Math.min((w-100)/dx,(h-100)/dy)*rl81ZoomLevel;
  let cx=(d.minX+d.maxX)/2,cy=(d.minY+d.maxY)/2;
  if(rl81El('rl81Follow')?.checked){const pa=rl81Point(d.ca,d.a),pb=rl81Point(d.cb,d.b);cx=(pa.x+pb.x)/2;cy=(pa.y+pb.y)/2}
+ const key=[w,h,scale,cx,cy,rl81PanX,rl81PanY,rl81Progress===0?'start':'moving',d.ca.length,d.cb.length].join('|');
  const xy=p=>({x:w/2+(p.x-cx)*scale+rl81PanX,y:h/2-(p.y-cy)*scale+rl81PanY});
- ctx.lineJoin='round';ctx.lineCap='round';
+ if(!rl81TrackCache||rl81TrackCacheKey!==key){
+  const layer=document.createElement('canvas');layer.width=w;layer.height=h;const lctx=layer.getContext('2d');
+  lctx.lineJoin='round';lctx.lineCap='round';
+  for(const [coords,samples,color] of [[d.ca,d.a,'#a6ff00'],[d.cb,d.b,'#42b8ff']]){
+   lctx.strokeStyle='#2a4035';lctx.lineWidth=10;lctx.beginPath();coords.forEach((p,i)=>{const q=xy(p);i?lctx.lineTo(q.x,q.y):lctx.moveTo(q.x,q.y)});lctx.stroke();
+   for(let i=1;i<coords.length;i++){const p=xy(coords[i-1]),q=xy(coords[i]),s=samples[coords[i].i]||{},br=rl78Percent(s.brake);lctx.strokeStyle=br>15?'#ff665e':color;lctx.lineWidth=4;lctx.beginPath();lctx.moveTo(p.x,p.y);lctx.lineTo(q.x,q.y);lctx.stroke()}
+  }
+  rl81TrackCache=layer;rl81TrackCacheKey=key;
+ }
+ ctx.drawImage(rl81TrackCache,0,0);
  for(const [coords,samples,color] of [[d.ca,d.a,'#a6ff00'],[d.cb,d.b,'#42b8ff']]){
-  ctx.strokeStyle='#2a4035';ctx.lineWidth=10;ctx.beginPath();coords.forEach((p,i)=>{const q=xy(p);i?ctx.lineTo(q.x,q.y):ctx.moveTo(q.x,q.y)});ctx.stroke();
-  for(let i=1;i<coords.length;i++){const p=xy(coords[i-1]),q=xy(coords[i]),s=samples[coords[i].i]||{},br=rl78Percent(s.brake);ctx.strokeStyle=br>15?'#ff665e':color;ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.stroke()}
-  const pos=xy(rl81Point(coords,samples));ctx.shadowColor=color;ctx.shadowBlur=20;ctx.fillStyle=color;ctx.beginPath();ctx.arc(pos.x,pos.y,9,0,Math.PI*2);ctx.fill();ctx.shadowBlur=0;
+  const pos=xy(rl81Point(coords,samples));
+  ctx.save();ctx.shadowColor=color;ctx.shadowBlur=17;ctx.fillStyle=color;ctx.beginPath();ctx.arc(pos.x,pos.y,8,0,Math.PI*2);ctx.fill();ctx.restore();
  }
  for(const [letter,samples,ms] of [['A',d.a,d.msA],['B',d.b,d.msB]]){
   const sample=rl81At(samples),speed=Math.round(rl78Num(sample.speed_kmh)),th=Math.round(rl78Percent(sample.throttle)),br=Math.round(rl78Percent(sample.brake)),gear=Number(sample.gear)===0?'N':Number(sample.gear)<0?'R':String(sample.gear??'—');
@@ -4814,7 +4837,7 @@ function rl81Render(){
  }
  rl81El('rl81Seek').value=Math.round(rl81Progress*1000);rl81El('rl81MapBadge').textContent='PROGRESSO '+(rl81Progress*100).toFixed(1)+'% · ZOOM '+rl81ZoomLevel.toFixed(1)+'×';
 }
-(function(){const canvas=rl81El('rl81Map');if(!canvas)return;let drag=null;canvas.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY};canvas.setPointerCapture(e.pointerId)});canvas.addEventListener('pointermove',e=>{if(!drag)return;const rect=canvas.getBoundingClientRect();rl81PanX+=(e.clientX-drag.x)*canvas.width/rect.width;rl81PanY+=(e.clientY-drag.y)*canvas.height/rect.height;drag={x:e.clientX,y:e.clientY};rl81Render()});canvas.addEventListener('pointerup',()=>drag=null);canvas.addEventListener('pointercancel',()=>drag=null);canvas.addEventListener('wheel',e=>{e.preventDefault();rl81Zoom(e.deltaY<0?1.15:1/1.15)},{passive:false});rl81Render()})();
+(function(){const canvas=rl81El('rl81Map');if(!canvas)return;let drag=null;canvas.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY};canvas.setPointerCapture(e.pointerId)});canvas.addEventListener('pointermove',e=>{if(!drag)return;const rect=canvas.getBoundingClientRect();rl81TrackCache=null;rl81PanX+=(e.clientX-drag.x)*canvas.width/rect.width;rl81PanY+=(e.clientY-drag.y)*canvas.height/rect.height;drag={x:e.clientX,y:e.clientY};rl81Render()});canvas.addEventListener('pointerup',()=>drag=null);canvas.addEventListener('pointercancel',()=>drag=null);canvas.addEventListener('wheel',e=>{e.preventDefault();rl81Zoom(e.deltaY<0?1.15:1/1.15)},{passive:false});rl81Render()})();
 
 document.getElementById('telemetrySessionSelect')?.addEventListener('change',loadTelemetryLaps);
 document.getElementById('telemetryLapSelect')?.addEventListener('change',()=>{const l=telemetryLapsCache.find(x=>x.id===document.getElementById('telemetryLapSelect').value);document.getElementById('telemetryLoadLap').disabled=!l?.sample_file_path});
