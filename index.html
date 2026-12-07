@@ -1852,6 +1852,33 @@ header .nav .rlAnimatedLogo img{display:block!important;width:100%!important;hei
 }
 </style>
 
+
+<style id="rl-top-profile-online-style">
+.rlTopProfile{display:grid;place-items:center;margin-left:auto;padding:3px;width:48px;height:48px;border:1px solid #38543b;border-radius:50%;background:#0b120e;cursor:pointer;flex:none}
+.rlTopProfile:hover{border-color:#a6ff00;box-shadow:0 0 16px #a6ff0030}
+.rlTopAvatar{width:42px;height:42px;display:grid;place-items:center;overflow:hidden;border-radius:50%;border:2px solid #a6ff00;background:#1b2b20;color:#a6ff00;font-size:17px;font-weight:900}
+.rlTopAvatar img{display:block;width:100%;height:100%;object-fit:cover;border-radius:50%}
+.rlOnlineWrap{position:relative;flex:none}
+.rlOnlinePill{display:flex;align-items:center;gap:6px;padding:9px 11px;border:1px solid #315039;border-radius:999px;background:#0c1710;color:#c8d9cc;white-space:nowrap;cursor:pointer}
+.rlOnlinePill:hover,.rlOnlinePill[aria-expanded="true"]{border-color:#a6ff00}
+.rlOnlinePill i{width:7px;height:7px;border-radius:50%;background:#a6ff00;box-shadow:0 0 9px #a6ff00;animation:rlOnlinePulse 1.8s infinite}
+.rlOnlinePill b{color:#a6ff00;font-size:13px;font-variant-numeric:tabular-nums}
+.rlOnlinePill span{font-size:9px;font-weight:900;letter-spacing:.65px}
+.rlOnlineChevron{font-size:13px!important;color:#8ca58f}
+.rlOnlineRoster{position:absolute;z-index:10000;right:0;top:calc(100% + 10px);width:260px;max-width:min(260px,calc(100vw - 24px));padding:13px;border:1px solid #38543b;border-radius:14px;background:#0a110d;box-shadow:0 14px 38px #000b;color:#edf6ee}
+.rlOnlineRoster[hidden]{display:none}
+.rlOnlineRosterHead{display:flex;justify-content:space-between;align-items:center;gap:8px;padding-bottom:10px;border-bottom:1px solid #26372b}
+.rlOnlineRosterHead b{font-size:10px;letter-spacing:1px;color:#a6ff00}
+.rlOnlineRosterHead span{font-size:10px;color:#8da091}
+.rlOnlineRosterList{display:grid;gap:8px;padding-top:10px;max-height:260px;overflow:auto}
+.rlOnlinePilot{display:flex;align-items:center;gap:9px;font-size:12px;color:#e3eee5}
+.rlOnlinePilotDot{width:7px;height:7px;border-radius:50%;background:#a6ff00;box-shadow:0 0 7px #a6ff00;flex:none}
+.rlOnlineEmpty{font-size:11px;color:#8da091;padding:7px 0}
+@keyframes rlOnlinePulse{50%{opacity:.45;box-shadow:0 0 2px #a6ff00}}
+@media(max-width:900px){.rlTopProfile{margin-left:0}.rlOnlinePill{padding:8px}.rlOnlinePill span:not(.rlOnlineChevron){display:none}}
+@media(max-width:560px){.rlTopProfile{width:42px;height:42px}.rlTopAvatar{width:36px;height:36px}.rlOnlinePill{gap:4px;padding:7px 8px}}
+</style>
+
 </head>
 <body>
 <div class="entryGate" id="entryGate">
@@ -1883,7 +1910,19 @@ header .nav .rlAnimatedLogo img{display:block!important;width:100%!important;hei
 <div aria-hidden="true" class="rl107Transition" id="rl107Transition"><div class="rl107TransitionInner"><div class="rl107TransitionMark">◩</div><div class="rl107TransitionName">ROOKIE <b>LEAGUE</b></div><div class="rl107TransitionSub">MOTORSPORT · RACE CENTER</div><div class="rl107TransitionLine"></div></div></div>
 <header><div class="shell nav">
 <div class="logo"><span class="flag">◩</span> ROOKIE <b>LEAGUE</b><br/><small style="font-size:10px;letter-spacing:4px;color:#a9b7ac;margin-left:34px">MOTORSPORT</small></div>
-<button aria-controls="mainNav" aria-expanded="false" class="menuToggle" id="menuToggle" type="button">☰ MENU</button><nav hidden="" id="mainNav"><button class="active" data-page="home">⌂ Início</button><button data-page="championships">▤ Campeonatos</button><button data-page="fun">★ 4FUN</button><button data-page="results">▥ Resultados</button><button data-page="calendar">▦ Calendário</button><button data-page="news">▤ Notícias</button><button data-page="modding">🧩 Central de Modding</button><button data-page="racecenter">🏁 Race Center</button><button data-page="rookievoice">🏁 Race Chat</button><button data-page="awards">🏆 Premiações</button><button data-page="racecontrol">⚑ Direção de Prova</button><button data-page="drivers">♙ Pilotos</button><button data-page="hall">♛ Hall da Fama</button><button data-page="trophies" hidden="" id="rl112TrophyNav">🏆 Sala de Troféus</button><button data-page="admin" hidden="" id="adminNav">⚙ Administração <span class="adminNoticeBadge redDotBadge" hidden="" id="adminRegistrationBadge">0</span></button><button data-page="telemetry">📈 Telemetria</button><button data-page="superlicense" id="superLicenseNav">🛡 Super Licença</button><button data-page="account" id="accountNav">⚙ Configurações <span class="redDotBadge" hidden="" id="pilotAccountBadge"></span></button></nav><button aria-label="Abrir notificações" class="rlNoticeBell" id="rlNoticeBell" title="Notificações" type="button">🔔 <span hidden="" id="rlNoticeBadge">0</span></button><button aria-pressed="false" class="rlSoundToggle" id="rlSoundToggle" title="Ativar ou desativar sons de navegação" type="button"><span aria-hidden="true" class="rlSoundLed"></span><span id="rlSoundLabel">SOM OFF</span></button><span aria-label="Plataforma oficial" class="rl77-utility"><i aria-hidden="true"></i> RACING EXPERIENCE</span><span class="status">VERSION • A1.0.9</span>
+<button aria-controls="mainNav" aria-expanded="false" class="menuToggle" id="menuToggle" type="button">☰ MENU</button><nav hidden="" id="mainNav"><button class="active" data-page="home">⌂ Início</button><button data-page="championships">▤ Campeonatos</button><button data-page="fun">★ 4FUN</button><button data-page="results">▥ Resultados</button><button data-page="calendar">▦ Calendário</button><button data-page="news">▤ Notícias</button><button data-page="modding">🧩 Central de Modding</button><button data-page="racecenter">🏁 Race Center</button><button data-page="rookievoice">🏁 Race Chat</button><button data-page="awards">🏆 Premiações</button><button data-page="racecontrol">⚑ Direção de Prova</button><button data-page="drivers">♙ Pilotos</button><button data-page="hall">♛ Hall da Fama</button><button data-page="trophies" hidden="" id="rl112TrophyNav">🏆 Sala de Troféus</button><button data-page="admin" hidden="" id="adminNav">⚙ Administração <span class="adminNoticeBadge redDotBadge" hidden="" id="adminRegistrationBadge">0</span></button><button data-page="telemetry">📈 Telemetria</button><button data-page="superlicense" id="superLicenseNav">🛡 Super Licença</button></nav><button aria-label="Abrir notificações" class="rlNoticeBell" id="rlNoticeBell" title="Notificações" type="button">🔔 <span hidden="" id="rlNoticeBadge">0</span></button><button aria-pressed="false" class="rlSoundToggle" id="rlSoundToggle" title="Ativar ou desativar sons de navegação" type="button"><span aria-hidden="true" class="rlSoundLed"></span><span id="rlSoundLabel">SOM OFF</span></button><span aria-label="Plataforma oficial" class="rl77-utility"><i aria-hidden="true"></i> RACING EXPERIENCE</span><span class="status">VERSION • A1.0.9</span>
+<button class="rlTopProfile" id="rlTopProfile" type="button" aria-label="Abrir minha conta" title="Minha conta" onclick="showPage('account')">
+  <span class="rlTopAvatar" id="rlTopAvatar">🏎️</span>
+</button>
+<div class="rlOnlineWrap">
+  <button class="rlOnlinePill" id="rlOnlinePill" type="button" aria-expanded="false" aria-controls="rlOnlineRoster" title="Ver pilotos conectados">
+    <i></i><b id="rlOnlineCount">0</b><span>ONLINE</span><span class="rlOnlineChevron">⌄</span>
+  </button>
+  <div class="rlOnlineRoster" id="rlOnlineRoster" hidden>
+    <div class="rlOnlineRosterHead"><b>PILOTOS ONLINE</b><span id="rlOnlineRosterTotal">0 conectados</span></div>
+    <div class="rlOnlineRosterList" id="rlOnlineRosterList"><div class="rlOnlineEmpty">Aguardando conexão…</div></div>
+  </div>
+</div>
 </div></header>
 <main class="shell">
 <section class="page active" id="home"><div class="rl105Intro"><div><span class="rl105Eyebrow">● ROOKIE LEAGUE MOTORSPORT</span><h1>RACE <em>CENTER.</em></h1><p>Próxima corrida, tempo real e acesso rápido à liga. Tudo em um só lugar.</p></div><span class="rl105IntroBadge">TEMPORADA OFICIAL</span></div><div class="rl105RaceHero"><div class="heroAside nextRaceAside" id="homeNextRace"><div class="asideTop"><span>AGENDA DA LIGA</span><span>RL MOTORSPORT</span></div><div><div class="nextRaceKicker">PRÓXIMA CORRIDA</div><div class="bigNum nextRaceDate" id="homeNextRaceDate">--/--</div><h3 id="homeNextRaceName">Nenhuma corrida agendada</h3><p id="homeNextRaceInfo">Cadastre uma etapa com data para ela aparecer aqui.</p></div><button class="btn secondary small" onclick="showPage('calendar')">VER CALENDÁRIO →</button></div><section class="rl86CountdownPanel"><span class="rl86Eyebrow">LIGHTS OUT</span><h2>Contagem regressiva</h2><div class="rl86Countdown" id="rl86Countdown"><span>--<small>DIAS</small></span><span>--<small>HORAS</small></span><span>--<small>MIN</small></span><span>--<small>SEG</small></span></div><p id="rl86CountdownInfo">Aguardando próxima etapa</p><button class="btn secondary small" onclick="showPage('calendar')" type="button">VER PRÓXIMA CORRIDA →</button></section></div><div aria-label="Acesso rápido" class="rl105Quick"><button onclick="showPage('championships')" type="button">🏆 <span>Campeonatos</span></button><button onclick="showPage('calendar')" type="button">📅 <span>Calendário</span></button><button onclick="showPage('results')" type="button">🏁 <span>Classificação</span></button><button onclick="showPage('account')" type="button">👤 <span>Minha conta</span></button></div><section aria-label="Live Timing Rookie League" class="rl97Timing rl105Timing" id="rl97HomeTiming"><div class="rl97Top"><div><span class="rl97Eyebrow">ROOKIE LEAGUE · RACE DATA</span><h2><span class="apiLiveDot"></span> LIVE TIMING PRO</h2><p id="apiTimingStatus" role="status">Aguardando dados do servidor…</p></div><div class="rl97TopActions"><span>ATUALIZADO: <b id="apiTimingUpdated">—</b></span><button class="btn secondary small" onclick="refreshLiveTiming(true)" type="button">↻ ATUALIZAR</button><button class="btn secondary small" onclick="showPage('racecenter')" type="button">RACE CENTER ↗</button></div></div><div class="rl97Summary"><div><small>PILOTOS REGISTRADOS</small><strong id="rl97DriverCount">—</strong></div><div><small>SESSÃO</small><strong id="rl97Session">AGUARDANDO</strong></div><div><small>ORIGEM</small><strong>EMPEROR SERVERS</strong></div></div><div class="rl102RaceGrid"><section class="rl102Card"><div class="rl102CardTitle">◈ CIRCUITO <span id="rl102TrackName">Aguardando pista</span></div><div class="rl102Tags" style="margin-top:14px"><span id="rl102OnTrack">0 carros conectados</span><span id="rl102TrackId">—</span></div><p class="rl102Hint" id="rl102MapInfo">Informações do circuito fornecidas pelo servidor.</p></section><section class="rl102Card"><div class="rl102CardTitle">☁ CONDIÇÕES DA PISTA <span>EMPEROR SERVERS</span></div><div class="rl102WeatherGrid"><div><small>AR</small><strong id="rl102Air">—</strong></div><div><small>ASFALTO</small><strong id="rl102Road">—</strong></div><div><small>CLIMA</small><strong id="rl102Condition">—</strong></div><div><small>TEMPO RESTANTE</small><strong id="rl102Remaining">—</strong></div></div><div class="rl102Forecast"><strong>INFORMAÇÕES METEOROLÓGICAS DO SERVIDOR</strong><p id="rl102Forecast">Aguardando condições do servidor…</p><small id="rl102ForecastSource">Fonte: Emperor Servers.</small></div></section></div><section aria-live="polite" class="rl110P1" id="rl110P1Highlight"><div class="rl110P1Label"><span>🏆</span><div><small>NA PONTA</small><strong>P1 · LÍDER ATUAL</strong></div></div><div class="rl110P1Content"><div class="rl110P1Photo" id="rl110P1Photo"><span>🏁</span></div><div class="rl110P1Info"><small>PILOTO EM PRIMEIRO</small><h3 id="rl110P1Name">Aguardando piloto</h3><p id="rl110P1Team">A liderança será destacada quando os dados chegarem.</p></div><div class="rl110P1Stats"><div><small>MELHOR VOLTA</small><strong id="rl110P1Best">—</strong></div><div><small>VOLTAS</small><strong id="rl110P1Laps">—</strong></div></div></div></section><div class="rl97TableScroll"><table class="rl97Table"><thead><tr><th>POS</th><th>PILOTO / EQUIPE</th><th>CARRO</th><th>VOLTA</th><th>ÚLTIMA</th><th>MELHOR</th><th>GAP</th><th>S1</th><th>S2</th><th>S3</th><th>PIT</th><th>VMÁX</th></tr></thead><tbody id="apiTimingRows"><tr><td class="empty" colspan="12">Aguardando a primeira consulta…</td></tr></tbody></table></div><div class="rl97Footer"><span>Dados sujeitos à disponibilidade da API do servidor. Atualização automática a cada 30 segundos.</span></div></section><div class="rl105Bottom"><div><strong>MAIS DA ROOKIE LEAGUE</strong><p>Notícias, pilotos, telemetria e conquistas continuam disponíveis no menu.</p></div><button class="btn secondary small" onclick="showPage('news')" type="button">NOTÍCIAS DO PADDOCK ↗</button></div><div aria-hidden="true" id="rl105LegacyHome" style="display:none!important">
@@ -2458,7 +2497,9 @@ async function loadSuperLicense(){
  box.innerHTML='<div class="rlsl-empty">Carregando sua carteira…</div>';
  try{
   const {data:drivers,error}=await supabaseClient.from('drivers').select('*').ilike('email',(cloudUser.email||'').toLowerCase()).limit(1);if(error)throw error;
-  const d=drivers?.[0];if(!d){box.innerHTML='<div class="rlsl-empty">Seu acesso ainda não está vinculado a um cadastro de piloto. Solicite o vínculo à administração.</div>';return}
+  const d=drivers?.[0];if(!d){rlUpdateTopPilot(null);box.innerHTML='<div class="rlsl-empty">Seu acesso ainda não está vinculado a um cadastro de piloto. Solicite o vínculo à administração.</div>';return}
+  rlUpdateTopPilot(d);
+  if(rlPilotPresenceChannel){try{await rlPilotPresenceChannel.track({user_id:String(cloudUser.id),pilot_name:rlCurrentPilotName,online_at:new Date().toISOString()})}catch(_e){}}
   const license=await ensureDriverLicense(d.id);const cls=license.license_class||'R';const licenseNumber=rlslLicenseNumber(d.id,license);const next=nextLicenseClass(cls);const registered=!!license.id;const expiry=license.valid_until?new Date(license.valid_until):null;const expired=!!expiry&&expiry.getTime()<Date.now();const renewalPending=license.renewal_status==='pending';const licenseState=expired?'EXPIRADA':renewalPending?'RENOVAÇÃO PENDENTE':'VÁLIDA';const publicUrl=new URL(window.location.href);publicUrl.searchParams.set('publicPilot',String(d.id));publicUrl.hash='';
   const renewalInfo=document.getElementById('superLicenseRenewalStatus');const renewalBtn=document.getElementById('requestLicenseRenewalBtn');if(renewalInfo)renewalInfo.textContent=expired?(renewalPending?'Sua renovação está aguardando análise da administração.':'Sua licença venceu. Solicite a renovação para voltar a ficar regular.'):(renewalPending?'Sua solicitação de renovação está aguardando análise.':`Sua licença está válida até ${expiry?expiry.toLocaleDateString('pt-BR'):'data não informada'}. A renovação poderá ser solicitada após o vencimento.`);if(renewalBtn){renewalBtn.hidden=!expired||renewalPending;renewalBtn.dataset.driverId=String(d.id)}
   const photo=d.profile_photo_url?`<img src="${esc(d.profile_photo_url)}" alt="Foto do piloto" style="width:100%;height:100%;object-fit:cover;border-radius:12px">`:'🏎';
@@ -4024,7 +4065,7 @@ async function afterCloudLogin(){await rl112LoadVisibility();
  document.getElementById('admin').querySelectorAll('[data-tab],#pilotForm,#champForm,#funForm,#trackForm,#raceForm,#resultForm,#titleForm,#trophyAdmin,#newsForm,#dlcAdmin').forEach(el=>el.style.display=cloudIsAdmin?'':'none');
  document.getElementById('registrationAdmin').style.display=cloudIsAdmin?'':'none';const pc=document.getElementById('profileChangeAdmin');if(pc)pc.style.display=cloudIsAdmin?'':'none';if(cloudIsAdmin)loadProfileChangeRequests();loadRaceControl();loadCommunityAwards();document.getElementById('licenseAdmin').style.display=cloudIsAdmin?'':'none';
  if(cloudIsAdmin){startRegistrationPolling();loadLicenseAdmin();refreshDlcAdminChampionships();}
- loggedPilotId=null;await renderProfile();showPage('home');await refreshPilotChampionshipActions();
+ loggedPilotId=null;await renderProfile();rlStartPilotPresence();showPage('home');await refreshPilotChampionshipActions();
 }
 
 const LICENSE_CLASSES=['R','D','C','B','A'];
@@ -4097,7 +4138,8 @@ async function renderProfile(){
  box.innerHTML='<p class="hint">Carregando perfil…</p>';
  try{
   const {data:drivers,error}=await supabaseClient.from('drivers').select('id,name,email,team,profile_photo_url,car_number').ilike('email',(cloudUser.email||'').toLowerCase());if(error)throw error;
-  const d=drivers?.[0];if(!d){box.innerHTML='<div class="license-card"><h3>Perfil do piloto</h3><p>Seu login ainda não está vinculado a um piloto. Peça ao administrador para cadastrar seu e-mail.</p></div>';return}
+  const d=drivers?.[0];if(!d){rlUpdateTopPilot(null);box.innerHTML='<div class="license-card"><h3>Perfil do piloto</h3><p>Seu login ainda não está vinculado a um piloto. Peça ao administrador para cadastrar seu e-mail.</p></div>';return}
+  rlUpdateTopPilot(d);
   const license=await ensureDriverLicense(d.id);
   const {data:evals,error:ee}=await supabaseClient.from('license_evaluations').select('id,score,sr_change,created_at,race_id,championship_id').eq('driver_id',String(d.id)).order('created_at',{ascending:false}).limit(50);if(ee)throw ee;
   const {data:srHistory}=await supabaseClient.from('rookie_sr_history').select('race_id,championship_id,position,points,cumulative_points,delta,updated_at').eq('driver_id',String(d.id));
@@ -4208,7 +4250,7 @@ async function decideProfileChange(id,status){
  }catch(e){alert('Falha ao analisar solicitação: '+(e.message||e))}
 }
 async function logoutPilot(){
- await supabaseClient.auth.signOut();if(registrationPollTimer)clearInterval(registrationPollTimer);registrationPollTimer=null;lastPendingRegistrationIds=new Set();registrationNotificationPrimed=false;cloudUser=null;cloudIsAdmin=false;cloudReady=false;loggedPilotId=null;
+ await supabaseClient.auth.signOut();if(registrationPollTimer)clearInterval(registrationPollTimer);registrationPollTimer=null;lastPendingRegistrationIds=new Set();registrationNotificationPrimed=false;rlStopPilotPresence();rlUpdateTopPilot(null);cloudUser=null;cloudIsAdmin=false;cloudReady=false;loggedPilotId=null;
  document.getElementById('pilotProfile').innerHTML='';document.getElementById('logoutBtn').style.display='none';document.getElementById('authSubmit').style.display='inline-flex';
  document.querySelector('.authswitch').style.display='flex';
  document.getElementById('authNameField').style.display='';
@@ -5463,6 +5505,72 @@ body::before {
 .rlChampStandings tbody tr.rlChampStandardRank .rlChampPosition{background:#ffffff0a;color:#b8c4b9;font-weight:750}
 
 </style>
+
+<script id="rl-top-profile-online-logic">
+let rlPilotPresenceChannel=null,rlCurrentPilotName='Piloto';
+function rlUpdateTopPilot(driver){
+ const avatar=document.getElementById('rlTopAvatar');if(!avatar)return;
+ if(!driver){avatar.textContent='🏎️';rlCurrentPilotName='Piloto';return}
+ const pilotName=String(driver.name||'Piloto').trim();rlCurrentPilotName=pilotName;
+ const photo=String(driver.profile_photo_url||'').trim();
+ avatar.innerHTML='';
+ if(photo){
+  const img=document.createElement('img');img.src=photo;img.alt='Foto do piloto';img.loading='eager';img.referrerPolicy='no-referrer';
+  img.onerror=()=>{avatar.textContent=pilotName.split(/\s+/).slice(0,2).map(x=>x[0]).join('').toUpperCase()||'🏎️'};
+  avatar.appendChild(img);
+ }else avatar.textContent=pilotName.split(/\s+/).slice(0,2).map(x=>x[0]).join('').toUpperCase()||'🏎️';
+}
+function rlRenderOnlineRoster(channel){
+ const target=document.getElementById('rlOnlineCount'),list=document.getElementById('rlOnlineRosterList'),total=document.getElementById('rlOnlineRosterTotal');
+ if(!target||!list)return;
+ try{
+  const state=channel?.presenceState?.()||{},pilots=new Map();
+  Object.values(state).forEach(entries=>(entries||[]).forEach(entry=>{
+   const id=entry?.user_id||entry?.userId||entry?.pilot_id;
+   if(id)pilots.set(String(id),String(entry?.pilot_name||entry?.name||'Piloto'));
+  }));
+  target.textContent=String(pilots.size);
+  if(total)total.textContent=pilots.size+' conectado'+(pilots.size===1?'':'s');
+  list.innerHTML='';
+  if(!pilots.size){list.innerHTML='<div class="rlOnlineEmpty">Nenhum piloto online no momento.</div>';return}
+  [...pilots.values()].sort((a,b)=>a.localeCompare(b,'pt-BR')).forEach(name=>{
+   const row=document.createElement('div');row.className='rlOnlinePilot';
+   const dot=document.createElement('i');dot.className='rlOnlinePilotDot';
+   const label=document.createElement('span');label.textContent=name;
+   row.append(dot,label);list.appendChild(row);
+  });
+ }catch(_e){target.textContent='—';list.innerHTML='<div class="rlOnlineEmpty">Não foi possível carregar a lista.</div>'}
+}
+async function rlStartPilotPresence(){
+ if(!cloudUser||!supabaseClient)return;
+ if(rlPilotPresenceChannel){try{await supabaseClient.removeChannel(rlPilotPresenceChannel)}catch(_e){}rlPilotPresenceChannel=null}
+ const channel=supabaseClient.channel('rookie-league-pilots-online',{config:{presence:{key:String(cloudUser.id)}}});
+ rlPilotPresenceChannel=channel;
+ channel.on('presence',{event:'sync'},()=>rlRenderOnlineRoster(channel));
+ channel.subscribe(async status=>{
+  if(status==='SUBSCRIBED'){
+   try{await channel.track({user_id:String(cloudUser.id),pilot_name:rlCurrentPilotName,online_at:new Date().toISOString()})}
+   catch(e){console.warn('Presença online indisponível:',e)}
+   rlRenderOnlineRoster(channel);
+  }
+ });
+}
+async function rlStopPilotPresence(){
+ const channel=rlPilotPresenceChannel;rlPilotPresenceChannel=null;
+ if(channel){try{await channel.untrack();await supabaseClient.removeChannel(channel)}catch(_e){}}
+ const count=document.getElementById('rlOnlineCount'),list=document.getElementById('rlOnlineRosterList'),total=document.getElementById('rlOnlineRosterTotal');
+ if(count)count.textContent='0';if(total)total.textContent='0 conectados';if(list)list.innerHTML='<div class="rlOnlineEmpty">Entre no portal para aparecer na lista.</div>';
+}
+function rlToggleOnlineRoster(){
+ const panel=document.getElementById('rlOnlineRoster'),button=document.getElementById('rlOnlinePill');if(!panel||!button)return;
+ const open=panel.hidden;panel.hidden=!open;button.setAttribute('aria-expanded',String(open));
+}
+document.addEventListener('DOMContentLoaded',()=>{
+ const button=document.getElementById('rlOnlinePill');if(button)button.addEventListener('click',rlToggleOnlineRoster);
+ document.addEventListener('click',e=>{const wrap=document.querySelector('.rlOnlineWrap'),panel=document.getElementById('rlOnlineRoster'),button=document.getElementById('rlOnlinePill');if(wrap&&panel&&!wrap.contains(e.target)){panel.hidden=true;button?.setAttribute('aria-expanded','false')}});
+});
+</script>
+
 </body></html>
 <style>/* Perfil sem cabeçalho duplicado: a foto do piloto aparece apenas na carteira Super Licença. */
 #superLicenseProfileContent .rl84DriverTop{display:none!important}
