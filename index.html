@@ -5268,8 +5268,8 @@ function createUI(){
  <label for="rlUpdateUrl">Link direto do instalador (.exe)</label><input id="rlUpdateUrl" type="url" placeholder="https://...">
  <label for="rlUpdateNotes">Novidades (opcional)</label><textarea id="rlUpdateNotes" placeholder="O que mudou nesta versão?"></textarea>
  <button id="rlUpdatePublish">PUBLICAR ATUALIZAÇÃO</button><button class="secondary" id="rlUpdateStats">VER QUEM BAIXOU</button><button class="secondary" id="rlUpdateClose">FECHAR</button>
- <div id="rlUpdateStatus"></div><div id="rlUpdateDownloadStats" style="font-size:12px;margin-top:10px;max-height:180px;overflow:auto"></div>`;document.getElementById('admin').appendChild(p);
- $('rlUpdateClose').onclick=()=>{p.style.display='none';};
+ <div id="rlUpdateStatus"></div><div id="rlUpdateDownloadStats" style="font-size:12px;margin-top:10px;max-height:180px;overflow:auto"></div>`;p.dataset.adminTab='rlAdminUpdatePanel';p.hidden=true;document.querySelector('#admin .adminContent').appendChild(p);
+ $('rlUpdateClose').onclick=()=>{switchAdminTab('adminOverview',document.querySelector('#admin [data-tab="adminOverview"]'));};
  $('rlUpdatePublish').onclick=publish;
  $('rlUpdateStats').onclick=showDownloadStats;
  }
