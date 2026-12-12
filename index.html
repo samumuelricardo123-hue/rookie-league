@@ -2205,7 +2205,12 @@ header .nav .rlAnimatedLogo img{display:block!important;width:100%!important;hei
 <button class="rl119-flag vsc" data-rl119-mode="VSC" onclick="rl119SendFlag('VSC')" type="button">🟡 VSC<span>Virtual Safety Car</span></button>
 <button class="rl119-flag red" data-rl119-mode="RED" onclick="rl119SendFlag('RED')" type="button">🔴 RED FLAG<span>Corrida interrompida</span></button>
 </div><p class="hint" id="rl119FlagNotice">A função segura atual aceita GREEN, VSC e RED. Para comandar YELLOW manualmente, é necessária a atualização do serviço no Supabase.</p>
-</div><p class="mutednote" id="rl119FlagFeedback" role="status"></p>
+</div>
+<div class="rl119-penalty-control" id="rl119PenaltyControl">
+ <div><strong>⚖️ CONTROLE DE PUNIÇÕES</strong><p class="hint">Ative para permitir a aplicação automática de punições durante a corrida. As bandeiras continuam funcionando independentemente desta opção.</p></div>
+ <div class="rl119-penalty-actions"><span id="rl119PenaltyState" aria-live="polite">Consultando punições...</span><button class="btn secondary" id="rl119PenaltyToggle" onclick="rl119TogglePenalties()" type="button" disabled>CARREGANDO...</button></div>
+</div>
+<p class="mutednote" id="rl119FlagFeedback" role="status"></p>
 </div>
 <div class="subhead"><div class="kicker">FAIR PLAY • COMPETIÇÃO</div><h1>Direção de Prova</h1><p>Envie protestos sobre incidentes e acompanhe as decisões oficiais da organização.</p></div>
 <div class="panel" style="margin-top:13px">
@@ -5131,11 +5136,57 @@ window.addEventListener('load',()=>{
  // Atualiza o pódio após o carregamento assíncrono de resultados.
  let signature='';setInterval(()=>{const next=(db.races||[]).map(r=>r.id).join('|')+'#'+(db.results||[]).map(r=>r.id+':'+r.position).join('|');if(next!==signature){signature=next;rl112RenderPodiumOptions()}},2500);
 });
-</script><script>
+</script><style id="rl119-penalty-style">
+.rl119-penalty-control{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-top:16px;padding:17px;border:1px solid #526b3c;border-radius:13px;background:linear-gradient(120deg,#17251a,#0d1711)}
+.rl119-penalty-control strong{color:#c6ff70;letter-spacing:.07em}.rl119-penalty-control p{margin:6px 0 0;max-width:700px;line-height:1.5}
+.rl119-penalty-actions{display:flex;align-items:center;justify-content:flex-end;gap:12px;flex-wrap:wrap}.rl119-penalty-actions span{font-weight:900;color:#e9f5e9;white-space:nowrap}.rl119-penalty-actions span[data-enabled="true"]{color:#b9ff4b}.rl119-penalty-actions span[data-enabled="false"]{color:#ffbd75}
+@media(max-width:650px){.rl119-penalty-control{align-items:flex-start;flex-direction:column}.rl119-penalty-actions{justify-content:flex-start}}
+</style>
+<script>
 /* V119 — Rookie Flags: interface da função Edge já existente. */
 const rl119FlagEndpoint=SUPABASE_URL+'/functions/v1/race-control-flags';
 let rl119FlagVersion=null,rl119FlagBusy=false;
+let rl119PenaltyVersion=null,rl119PenaltyEnabled=false,rl119PenaltyBusy=false;
+async function rl119LoadPenalties(){
+ const state=document.getElementById('rl119PenaltyState'),button=document.getElementById('rl119PenaltyToggle');
+ if(button)button.disabled=true;
+ try{
+  const {data,error}=await supabaseClient.rpc('rookie_get_penalties');
+  if(error)throw error;
+  const row=Array.isArray(data)?data[0]:data;
+  if(!row||typeof row.penalties_enabled!=='boolean')throw Error('Resposta inválida da função rookie_get_penalties.');
+  rl119PenaltyEnabled=row.penalties_enabled;
+  rl119PenaltyVersion=Number.isSafeInteger(Number(row.version))?Number(row.version):null;
+  if(rl119PenaltyVersion===null)throw Error('Versão de punições indisponível.');
+  if(state){state.textContent=rl119PenaltyEnabled?'PUNIÇÕES ATIVADAS':'PUNIÇÕES DESATIVADAS';state.dataset.enabled=String(rl119PenaltyEnabled);}
+  if(button){button.textContent=rl119PenaltyEnabled?'DESATIVAR PUNIÇÕES':'ATIVAR PUNIÇÕES';button.classList.toggle('danger',rl119PenaltyEnabled);button.disabled=!cloudIsAdmin;}
+ }catch(error){
+  if(state){state.textContent='Não foi possível consultar as punições: '+(error.message||error);state.dataset.enabled='unknown';}
+  if(button){button.textContent='INDISPONÍVEL';button.disabled=true;}
+ }
+}
+async function rl119TogglePenalties(){
+ if(!cloudIsAdmin)return alert('Apenas administradores podem alterar as punições.');
+ if(rl119PenaltyBusy)return;
+ const next=!rl119PenaltyEnabled;
+ if(!confirm((next?'ATIVAR':'DESATIVAR')+' as punições automáticas?'))return;
+ const button=document.getElementById('rl119PenaltyToggle'),feedback=document.getElementById('rl119FlagFeedback');
+ rl119PenaltyBusy=true;if(button)button.disabled=true;
+ try{
+  await rl119LoadPenalties();
+  if(rl119PenaltyVersion===null)throw Error('Não foi possível obter a versão atual.');
+  const {data,error}=await supabaseClient.rpc('rookie_set_penalties',{p_enabled:next,p_expected_version:rl119PenaltyVersion});
+  if(error)throw error;
+  if(data&&data.penalties_enabled!==next)throw Error('O Supabase não confirmou o novo estado.');
+  if(feedback)feedback.textContent='Punições '+(next?'ativadas':'desativadas')+' com sucesso.';
+  await rl119LoadPenalties();
+ }catch(error){
+  if(feedback)feedback.textContent='Falha ao alterar punições: '+(error.message||error);
+  await rl119LoadPenalties();
+ }finally{rl119PenaltyBusy=false;if(button)button.disabled=!cloudIsAdmin;}
+}
 async function rl119LoadFlags(){
+ rl119LoadPenalties();
  const status=document.getElementById('rl119Current'), controls=document.getElementById('rl119AdminControls');
  if(controls)controls.hidden=!cloudIsAdmin;
  const yellow=document.querySelector('[data-rl119-mode="YELLOW"]');
@@ -5186,7 +5237,7 @@ document.addEventListener('DOMContentLoaded',()=>{
  const obs=new MutationObserver(()=>{const panel=document.getElementById('racecontrol');if(panel?.classList.contains('active'))rl119LoadFlags();});
  const admin=document.getElementById('adminNav');
  if(admin)obs.observe(admin,{attributes:true,attributeFilter:['hidden']});
- setInterval(()=>{if(document.getElementById('racecontrol')?.classList.contains('active')&&!rl119FlagBusy)rl119LoadFlags()},12000);
+ setInterval(()=>{if(document.getElementById('racecontrol')?.classList.contains('active')&&!rl119FlagBusy){rl119LoadFlags();if(!rl119PenaltyBusy)rl119LoadPenalties()}},12000);
 });
 </script>
 
