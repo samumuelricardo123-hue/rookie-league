@@ -3147,15 +3147,21 @@ async function loadSuperLicenseAdmin(){
  try{const {data,error}=await supabaseClient.from('driver_licenses').select('driver_id,license_class,valid_until,renewal_status');if(error)throw error;body.innerHTML=(db.drivers||[]).map(d=>{const l=(data||[]).find(x=>String(x.driver_id)===String(d.id));const exp=l?.valid_until?new Date(l.valid_until):null;const expired=!!exp&&exp.getTime()<Date.now();const pending=l?.renewal_status==='pending';return `<tr><td>${esc(d.name)}<div class="mutednote">${esc(d.email||'')}</div></td><td>${esc(l?.license_class||'R')}</td><td>${expired?'EXPIRADA':pending?'RENOVAÇÃO PENDENTE':'VÁLIDA'} · ${exp?exp.toLocaleDateString('pt-BR'):'sem validade'} ${pending?`<button class="btn small" onclick="approveSuperLicenseRenewal('${String(d.id)}')">APROVAR +6 MESES</button> <button class="btn danger small" onclick="rejectSuperLicenseRenewal('${String(d.id)}')">RECUSAR</button>`:''}</td></tr>`}).join('')||'<tr><td colspan="3">Nenhum piloto cadastrado.</td></tr>';}catch(e){body.innerHTML=`<tr><td colspan="3">Falha ao carregar: ${esc(e.message||e)}</td></tr>`}
 }
 async function requestSuperLicenseRenewal(){
- const btn=document.getElementById('requestLicenseRenewalBtn');const driverId=btn?.dataset.driverId;if(!cloudUser||!driverId)return alert('Não foi possível identificar seu cadastro de piloto.');if(!supabaseClient)return alert('Conexão com o Supabase indisponível.');
+ const btn=document.getElementById('requestLicenseRenewalBtn');
+ if(!cloudUser||!btn?.dataset.driverId)return alert('Não foi possível identificar seu cadastro de piloto.');
+ if(!supabaseClient)return alert('Conexão com o Supabase indisponível.');
  const originalText=btn.textContent;btn.disabled=true;btn.textContent='ENVIANDO…';
  try{
-  const {data:current,error:readError}=await supabaseClient.from('driver_licenses').select('driver_id,license_class,safety_rating').eq('driver_id',String(driverId)).maybeSingle();if(readError)throw readError;
-  const payload={driver_id:String(driverId),license_class:current?.license_class||'R',safety_rating:current?.safety_rating??2.50,renewal_status:'pending',renewal_requested_at:new Date().toISOString()};
-  const {error}=await supabaseClient.from('driver_licenses').upsert(payload,{onConflict:'driver_id'});if(error)throw error;
-  alert('Solicitação registrada! Ela ficará como PENDENTE para análise da administração.');await loadSuperLicense();if(cloudIsAdmin)await loadSuperLicenseAdmin();
- }catch(e){alert('Não foi possível enviar a solicitação: '+(e.message||e)+'\nConfira as permissões INSERT/UPDATE da tabela driver_licenses no Supabase e a chave única de driver_id.');}
- finally{if(btn){btn.disabled=false;btn.textContent=originalText;}}
+  const {data,error}=await supabaseClient.rpc('request_super_license');
+  if(error)throw error;
+  if(data?.success===false)throw new Error(data.message||'A solicitação não foi registrada.');
+  alert('Solicitação registrada! Ela ficará como PENDENTE para análise da administração.');
+  await loadSuperLicense();
+  if(cloudIsAdmin)await loadSuperLicenseAdmin();
+ }catch(e){
+  console.error('request_super_license:',e);
+  alert('Não foi possível enviar a solicitação: '+(e.message||e)+'\\nConfirme se a função request_super_license foi criada no Supabase e se o piloto está vinculado pelo campo drivers.user_id.');
+ }finally{btn.disabled=false;btn.textContent=originalText;}
 }
 async function approveSuperLicenseRenewal(driverId){if(!cloudIsAdmin||!confirm('Aprovar a renovação por mais 6 meses?'))return;const validUntil=new Date();validUntil.setMonth(validUntil.getMonth()+6);try{const {error}=await supabaseClient.from('driver_licenses').update({valid_until:validUntil.toISOString(),renewal_status:'none',renewal_requested_at:null}).eq('driver_id',String(driverId));if(error)throw error;alert('Renovação aprovada. Nova validade: '+validUntil.toLocaleDateString('pt-BR'));loadSuperLicenseAdmin();}catch(e){alert('Falha ao aprovar: '+(e.message||e));}}
 async function rejectSuperLicenseRenewal(driverId){if(!cloudIsAdmin||!confirm('Recusar esta solicitação de renovação?'))return;try{const {error}=await supabaseClient.from('driver_licenses').update({renewal_status:'rejected'}).eq('driver_id',String(driverId));if(error)throw error;alert('Solicitação recusada.');loadSuperLicenseAdmin();}catch(e){alert('Falha ao recusar: '+(e.message||e));}}
