@@ -5476,7 +5476,39 @@ async function updateResultDriverOptions(){
 }
 function updateResultRaceOptions(){const champId=document.getElementById('resultChampSelect')?.value,trackId=document.getElementById('resultTrackSelect')?.value,el=document.getElementById('resultRace');if(!el)return;const races=db.races.filter(r=>(!champId||r.champId===champId)&&(!trackId||r.trackId===trackId));const current=el.value;el.innerHTML='<option value="">Selecione a etapa</option>'+races.map(r=>`<option value="${esc(r.id)}">${esc(r.name)}${r.date?' — '+esc(r.date):''}</option>`).join('');if(races.some(r=>r.id===current))el.value=current}
 function renderResultSlots(drivers=[]){const box=document.getElementById('resultSlots');if(!box)return;box.innerHTML=Array.from({length:20},(_,i)=>`<div class="resultSlot"><span class="slotPosition">${String(i+1).padStart(2,'0')}</span><select id="resultPilot${i+1}" ${drivers.length?'':'disabled'}><option value="">${i+1}º lugar — ${drivers.length?'selecionar piloto':'selecione campeonato'}</option>${drivers.map(d=>`<option value="${esc(d.id)}">${esc(d.name)}</option>`).join('')}</select><input id="resultPoints${i+1}" type="number" min="0" step="0.5" placeholder="Pontos" aria-label="Pontos da posição ${i+1}"></div>`).join('')}
-function addResult(){const champId=document.getElementById('resultChampSelect').value,raceId=document.getElementById('resultRace').value;if(!champId||!raceId)return alert('Selecione campeonato, pista e etapa.');const race=db.races.find(r=>String(r.id)===String(raceId));if(!race||String(race.champId)!==String(champId))return alert('A etapa selecionada não pertence ao campeonato escolhido.');const allowed=new Set(approvedResultDriversByChamp[String(champId)]||[]);const selected=[];for(let pos=1;pos<=20;pos++){const driverId=document.getElementById('resultPilot'+pos).value;if(!driverId)continue;if(!allowed.has(String(driverId)))return alert('Somente pilotos com inscrição aprovada neste campeonato podem receber resultados.');const raw=document.getElementById('resultPoints'+pos).value;const points=raw===''?0:Number(raw);if(!Number.isFinite(points)||points<0)return alert('Confira os pontos da posição '+pos+'.');if(selected.some(x=>x.driverId===driverId))return alert('O mesmo piloto foi selecionado mais de uma vez.');if(db.results.some(r=>r.raceId===raceId&&r.driverId===driverId))return alert(driverName(driverId)+' já possui resultado nesta etapa.');selected.push({driverId,position:pos,points})}if(!selected.length)return alert('Selecione pelo menos um piloto aprovado.');selected.forEach(x=>db.results.push({id:uid(),raceId,driverId:x.driverId,position:x.position,points:x.points}));for(let pos=1;pos<=20;pos++){document.getElementById('resultPilot'+pos).value='';document.getElementById('resultPoints'+pos).value=''}save();alert(selected.length+' resultado(s) lançado(s)! A classificação foi atualizada.')}
+async function addResult(){
+ if(!cloudReady||!cloudIsAdmin){alert('Conecte-se com a conta administradora antes de lançar resultados.');return}
+ const champId=document.getElementById('resultChampSelect').value,raceId=document.getElementById('resultRace').value;
+ if(!champId||!raceId)return alert('Selecione campeonato, pista e etapa.');
+ const race=db.races.find(r=>String(r.id)===String(raceId));
+ if(!race||String(race.champId)!==String(champId))return alert('A etapa selecionada não pertence ao campeonato escolhido.');
+ const allowed=new Set(approvedResultDriversByChamp[String(champId)]||[]),selected=[];
+ for(let pos=1;pos<=20;pos++){
+  const driverId=document.getElementById('resultPilot'+pos).value;if(!driverId)continue;
+  if(!allowed.has(String(driverId)))return alert('Somente pilotos com inscrição aprovada neste campeonato podem receber resultados.');
+  const raw=document.getElementById('resultPoints'+pos).value,points=raw===''?0:Number(raw);
+  if(!Number.isFinite(points)||points<0)return alert('Confira os pontos da posição '+pos+'.');
+  if(selected.some(x=>x.driverId===driverId))return alert('O mesmo piloto foi selecionado mais de uma vez.');
+  if(db.results.some(r=>String(r.raceId)===String(raceId)&&String(r.driverId)===String(driverId)))return alert(driverName(driverId)+' já possui resultado nesta etapa.');
+  selected.push({driverId,position:pos,points});
+ }
+ if(!selected.length)return alert('Selecione pelo menos um piloto aprovado.');
+ const inserted=selected.map(x=>({id:uid(),raceId,driverId:x.driverId,position:x.position,points:x.points}));
+ db.results.push(...inserted);
+ const button=document.querySelector('button[onclick="addResult()"]');if(button){button.disabled=true;button.textContent='ENVIANDO…'}
+ try{
+  const payload=inserted.map(x=>({id:String(x.id),race_id:String(x.raceId),driver_id:String(x.driverId),position:Number(x.position),points:Number(x.points||0)}));
+  const {error}=await supabaseClient.from('results').upsert(payload,{onConflict:'id'});
+  if(error)throw error;
+  localStorage.setItem('rlm_portal_v2',JSON.stringify(db));renderAll();
+  for(let pos=1;pos<=20;pos++){document.getElementById('resultPilot'+pos).value='';document.getElementById('resultPoints'+pos).value=''}
+  alert(selected.length+' resultado(s) enviado(s) e confirmado(s) no Supabase.');
+ }catch(e){
+  db.results=db.results.filter(r=>!inserted.some(x=>String(x.id)===String(r.id)));
+  localStorage.setItem('rlm_portal_v2',JSON.stringify(db));renderAll();
+  alert('Falha ao enviar os resultados ao Supabase. Nada foi confirmado como lançado. Erro: '+(e.message||e));
+ }finally{if(button){button.disabled=false;button.textContent='LANÇAR RESULTADOS'}}
+}
 function addTitle(){let driverId=document.getElementById('titleDriver').value,champId=document.getElementById('titleChamp').value,season=document.getElementById('titleSeason').value.trim();if(!driverId||!champId)return alert('Selecione piloto e campeonato.');db.titles.push({driverId,champId,season});document.getElementById('titleSeason').value='';save();alert('Título registrado no Hall da Fama!')}
 function exportData(){let blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='rookie-league-backup.json';a.click();URL.revokeObjectURL(a.href)}
 function resetData(){if(!confirm('Isso apagará todos os cadastros e resultados adicionados neste navegador. Continuar?'))return;db=JSON.parse(JSON.stringify(seed));save()}
