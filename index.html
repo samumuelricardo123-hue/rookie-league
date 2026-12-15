@@ -5500,14 +5500,25 @@ async function addResult(){
   const payload=inserted.map(x=>({id:String(x.id),race_id:String(x.raceId),driver_id:String(x.driverId),position:Number(x.position),points:Number(x.points||0)}));
   const {error}=await supabaseClient.from('results').upsert(payload,{onConflict:'id'});
   if(error)throw error;
-  localStorage.setItem('rlm_portal_v2',JSON.stringify(db));renderAll();
-  for(let pos=1;pos<=20;pos++){document.getElementById('resultPilot'+pos).value='';document.getElementById('resultPoints'+pos).value=''}
-  alert(selected.length+' resultado(s) enviado(s) e confirmado(s) no Supabase.');
  }catch(e){
   db.results=db.results.filter(r=>!inserted.some(x=>String(x.id)===String(r.id)));
-  localStorage.setItem('rlm_portal_v2',JSON.stringify(db));renderAll();
+  localStorage.setItem('rlm_portal_v2',JSON.stringify(db));
+  try{renderAll()}catch(renderError){console.error('Falha ao atualizar a tela após erro no Supabase:',renderError)}
   alert('Falha ao enviar os resultados ao Supabase. Nada foi confirmado como lançado. Erro: '+(e.message||e));
- }finally{if(button){button.disabled=false;button.textContent='LANÇAR RESULTADOS'}}
+  if(button){button.disabled=false;button.textContent='LANÇAR RESULTADOS'}
+  return;
+ }
+ // O envio foi confirmado pelo Supabase. Limpa os campos antes de renderizar novamente,
+ // pois renderAll() pode recriar a área e remover os elementos antigos do formulário.
+ for(let pos=1;pos<=20;pos++){
+  const pilot=document.getElementById('resultPilot'+pos),points=document.getElementById('resultPoints'+pos);
+  if(pilot)pilot.value='';
+  if(points)points.value='';
+ }
+ localStorage.setItem('rlm_portal_v2',JSON.stringify(db));
+ try{renderAll()}catch(renderError){console.error('Resultados enviados, mas houve falha ao atualizar a tela:',renderError)}
+ if(button){button.disabled=false;button.textContent='LANÇAR RESULTADOS'}
+ alert(selected.length+' resultado(s) enviado(s) e confirmado(s) no Supabase.');
 }
 function addTitle(){let driverId=document.getElementById('titleDriver').value,champId=document.getElementById('titleChamp').value,season=document.getElementById('titleSeason').value.trim();if(!driverId||!champId)return alert('Selecione piloto e campeonato.');db.titles.push({driverId,champId,season});document.getElementById('titleSeason').value='';save();alert('Título registrado no Hall da Fama!')}
 function exportData(){let blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='rookie-league-backup.json';a.click();URL.revokeObjectURL(a.href)}
