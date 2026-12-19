@@ -3047,14 +3047,15 @@ const RL_APP_VERSION='A1.0.9';
 const RL_APP_VERSION_ID='rookie-league-racing-experience';
 async function rlCheckAppVersion(){
  const btn=document.getElementById('rlVersionStatus'), badge=document.getElementById('rlVersionBadge'); if(!btn||!badge)return;
- btn.title='Versão instalada: '+RL_APP_VERSION+' — consultar versão publicada';
+ btn.title='Versão instalada: '+RL_APP_VERSION+' — consultar atualização publicada';
  try{
-  const {data,error}=await supabaseClient.from('rookie_app_versions').select('version,download_url,notes,updated_at').eq('app_id',RL_APP_VERSION_ID).maybeSingle();
-  if(error){console.warn('[Rookie Version] Consulta Supabase falhou:',error.message,error.code);badge.textContent='• ERRO DE CONSULTA';badge.style.color='#ff8b75';btn.title='Falha ao consultar rookie_app_versions: '+(error.message||error.code||'erro Supabase');return;}
-  if(!data){badge.textContent='• VERSÃO NÃO CADASTRADA';badge.style.color='#ffd34d';btn.title='Conexão com Supabase OK, mas não existe registro para app_id '+RL_APP_VERSION_ID;btn.onclick=()=>alert('Supabase conectado, mas não há versão publicada para este app.\nApp ID: '+RL_APP_VERSION_ID+'\nVersão instalada: '+RL_APP_VERSION);return;}
+  // Fonte oficial: mesma tabela usada pela Central ADM ao publicar atualizações.
+  const {data,error}=await supabaseClient.from('app_updates').select('version,download_url,notes,created_at').eq('is_active',true).order('created_at',{ascending:false}).limit(1).maybeSingle();
+  if(error){console.warn('[Rookie Version] Consulta app_updates falhou:',error.message,error.code);badge.textContent='• ERRO DE CONSULTA';badge.style.color='#ff8b75';btn.title='Falha ao consultar app_updates: '+(error.message||error.code||'erro Supabase');return;}
+  if(!data){badge.textContent='• SEM ATUALIZAÇÃO PUBLICADA';badge.style.color='#aab3ad';btn.onclick=()=>alert('Supabase conectado, mas não há atualização ativa publicada pela Central de Administração.');return;}
   const current=String(data.version||'').trim();
-  if(current===RL_APP_VERSION){badge.textContent='• ATUALIZADO';badge.style.color='#9cff00';btn.onclick=()=>alert('Seu app está atualizado.\nVersão instalada: '+RL_APP_VERSION+'\nVersão atual: '+current);}
-  else{badge.textContent='• NOVA '+current;badge.style.color='#ffd34d';btn.onclick=()=>{const msg='Atualização disponível!\nInstalada: '+RL_APP_VERSION+'\nAtual: '+current+'\n\n'+(data.notes||'Há uma nova versão do aplicativo.')+'\n\n';if(data.download_url){if(confirm(msg+'Deseja abrir o link de atualização?'))window.open(data.download_url,'_blank');}else alert(msg+'O link de atualização ainda não foi publicado.');};}
+  if(current===RL_APP_VERSION){badge.textContent='• ATUALIZADO';badge.style.color='#9cff00';btn.onclick=()=>alert('Seu app está atualizado.\\nVersão instalada: '+RL_APP_VERSION+'\\nVersão publicada: '+current);}
+  else{badge.textContent='• NOVA '+current;badge.style.color='#ffd34d';btn.onclick=()=>{const msg='Atualização disponível!\\nInstalada: '+RL_APP_VERSION+'\\nAtual: '+current+'\\n\\n'+(data.notes||'Há uma nova versão do aplicativo.')+'\\n\\n';if(data.download_url){if(confirm(msg+'Deseja abrir o link de atualização?'))window.open(data.download_url,'_blank','noopener');}else alert(msg+'O link de atualização ainda não foi publicado.');};}
  }catch(e){console.warn('[Rookie Version] Erro inesperado:',e);badge.textContent='• OFFLINE';badge.style.color='#aab3ad';btn.title='Falha de rede ou erro inesperado: '+(e.message||e);}
 }
 setTimeout(rlCheckAppVersion,1600);setInterval(rlCheckAppVersion,300000);
@@ -4781,26 +4782,16 @@ function rl118WelcomeError(){
 
 async function submitEntryAuth(){
  const name=document.getElementById('entryName').value.trim(),email=document.getElementById('entryEmail').value.trim(),pass=document.getElementById('entryPassword').value;
- const msg=document.getElementById('entryMessage');
- if(!email||pass.length<6||(authMode==='register'&&!name)){msg.textContent='Informe os dados. A senha deve ter pelo menos 6 caracteres.';return}
- const btn=document.getElementById('entrySubmit');btn.disabled=true;btn.textContent='AGUARDE...';msg.textContent='';
+ if(!email||pass.length<6||(authMode==='register'&&!name)){document.getElementById('entryMessage').textContent='Informe os dados. A senha deve ter pelo menos 6 caracteres.';return}
+ const btn=document.getElementById('entrySubmit');btn.disabled=true;btn.textContent='AGUARDE...';
  try{
   let result;
   if(authMode==='register') result=await supabaseClient.auth.signUp({email,password:pass,options:{data:{name,display_name:name}}});
   else result=await supabaseClient.auth.signInWithPassword({email,password:pass});
   if(result.error)throw result.error;
-  if(authMode==='register'&&!result.data.session){msg.textContent='Cadastro criado! Confirme seu e-mail pelo link enviado e depois entre.';return}
-  // Login confirmado: liberar a interface antes de carregar tabelas opcionais.
-  rl117SavePreference();cloudUser=result.data.user;cloudReady=true;
-  const gate=document.getElementById('entryGate');if(gate)gate.classList.add('hidden');
-  const status=document.getElementById('cloudStatus');if(status)status.textContent='Login concluído. Carregando dados do portal…';
-  rl115PlayWelcome();showPage('home');
-  try{await refreshCloudRole()}catch(e){console.warn('[Login] Perfil/role não carregou:',e);cloudIsAdmin=false;cloudReady=true;}
-  try{await loadCloudData()}catch(e){console.warn('[Login] Algumas tabelas não carregaram:',e);if(status)status.textContent='Login OK; dados parciais. Falha ao carregar tabelas: '+(e.message||e);}
-  try{await afterCloudLogin()}catch(e){console.warn('[Login] Rotinas pós-login falharam:',e);}
-  try{await loadGarage()}catch(e){console.warn('[Login] Garagem não carregou:',e);}
-  await rl118FinishWelcome();if(status&&status.textContent==='Login concluído. Carregando dados do portal…')status.textContent='Conectado ao Supabase.';
- }catch(e){rl118WelcomeError();msg.textContent='Falha no login: '+(e.message||e);}
+  if(authMode==='register'&&!result.data.session){document.getElementById('entryMessage').textContent='Cadastro de piloto criado! Seu perfil de piloto e carteira R (SR 2,50) já foram provisionados. Confirme seu e-mail pelo link enviado e depois entre.';return}
+  rl117SavePreference();cloudUser=result.data.user;rl115PlayWelcome();await refreshCloudRole();await loadCloudData();await afterCloudLogin();await loadGarage();await rl118FinishWelcome();
+ }catch(e){rl118WelcomeError();document.getElementById('entryMessage').textContent='Não foi possível autenticar: '+(e.message||e)}
  finally{btn.disabled=false;btn.textContent=authMode==='register'?'CRIAR CONTA':'ENTRAR'}
 }
 async function submitAuth(){
