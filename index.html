@@ -2477,7 +2477,7 @@ header .nav .rlAnimatedLogo img{display:block!important;width:100%!important;hei
 #contracts .rlcMateCard .rl90Avatar>span{font-size:28px}
 @media(max-width:480px){#contracts .rlcMateCard .rl90Avatar{height:112px!important}}
 </style>
-</head>
+<style>.rlVersionStatus{cursor:pointer;border:1px solid #526c31!important;background:rgba(20,35,16,.72)!important;color:#b8ff54!important;border-radius:22px;padding:10px 13px;font-weight:800;font-size:11px;letter-spacing:.3px;white-space:nowrap}.rlVersionStatus:hover{border-color:#9cff00!important;box-shadow:0 0 12px #9cff0030}.rlVersionStatus #rlVersionBadge{margin-left:5px}</style>\n</head>
 <body>
 <div class="entryGate" id="entryGate">
 <div class="entryCard">
@@ -2508,7 +2508,7 @@ header .nav .rlAnimatedLogo img{display:block!important;width:100%!important;hei
 <div aria-hidden="true" class="rl107Transition" id="rl107Transition"><div class="rl107TransitionInner"><div class="rl107TransitionMark">◩</div><div class="rl107TransitionName">ROOKIE <b>LEAGUE</b></div><div class="rl107TransitionSub">MOTORSPORT · RACE CENTER</div><div class="rl107TransitionLine"></div></div></div>
 <header><div class="shell nav">
 <div class="logo"><span class="flag">◩</span> ROOKIE <b>LEAGUE</b><br/><small style="font-size:10px;letter-spacing:4px;color:#a9b7ac;margin-left:34px">MOTORSPORT</small></div>
-<button aria-controls="mainNav" aria-expanded="false" class="menuToggle" id="menuToggle" type="button">☰ MENU</button><nav hidden="" id="mainNav"><button class="active" data-page="home">⌂ Início</button><button data-page="championships">▤ Campeonatos</button><button data-page="fun">★ 4FUN</button><button data-page="results">▥ Resultados</button><button data-page="calendar">▦ Calendário</button><button data-page="news">▤ Notícias</button><button data-page="modding">🧩 Central de Modding</button><button data-page="racecenter">🏁 Race Center</button><button data-page="rookievoice">🏁 Race Chat</button><button data-page="awards">🏆 Premiações</button><button data-page="racecontrol">⚑ Direção de Prova</button><button data-page="drivers">♙ Pilotos</button><button data-page="hall">♛ Hall da Fama</button><button data-page="trophies" hidden="" id="rl112TrophyNav">🏆 Sala de Troféus</button><button data-page="admin" hidden="" id="adminNav">⚙ Administração <span class="adminNoticeBadge redDotBadge" hidden="" id="adminRegistrationBadge">0</span></button><button data-page="contracts">📑 Contratos e Objetivos</button><button data-page="telemetry">📈 Telemetria</button><button data-page="superlicense" id="superLicenseNav">🛡 Super Licença</button><button data-page="account" id="accountNav">⚙ Configurações <span class="redDotBadge" hidden="" id="pilotAccountBadge"></span></button></nav><button aria-label="Abrir notificações" class="rlNoticeBell" id="rlNoticeBell" title="Notificações" type="button">🔔 <span hidden="" id="rlNoticeBadge">0</span></button><button aria-pressed="false" class="rlSoundToggle" id="rlSoundToggle" title="Ativar ou desativar sons de navegação" type="button"><span aria-hidden="true" class="rlSoundLed"></span><span id="rlSoundLabel">SOM OFF</span></button><span aria-label="Plataforma oficial" class="rl77-utility"><i aria-hidden="true"></i> RACING EXPERIENCE</span><span class="status">VERSION • A1.0.9</span>
+<button aria-controls="mainNav" aria-expanded="false" class="menuToggle" id="menuToggle" type="button">☰ MENU</button><nav hidden="" id="mainNav"><button class="active" data-page="home">⌂ Início</button><button data-page="championships">▤ Campeonatos</button><button data-page="fun">★ 4FUN</button><button data-page="results">▥ Resultados</button><button data-page="calendar">▦ Calendário</button><button data-page="news">▤ Notícias</button><button data-page="modding">🧩 Central de Modding</button><button data-page="racecenter">🏁 Race Center</button><button data-page="rookievoice">🏁 Race Chat</button><button data-page="awards">🏆 Premiações</button><button data-page="racecontrol">⚑ Direção de Prova</button><button data-page="drivers">♙ Pilotos</button><button data-page="hall">♛ Hall da Fama</button><button data-page="trophies" hidden="" id="rl112TrophyNav">🏆 Sala de Troféus</button><button data-page="admin" hidden="" id="adminNav">⚙ Administração <span class="adminNoticeBadge redDotBadge" hidden="" id="adminRegistrationBadge">0</span></button><button data-page="contracts">📑 Contratos e Objetivos</button><button data-page="telemetry">📈 Telemetria</button><button data-page="superlicense" id="superLicenseNav">🛡 Super Licença</button><button data-page="account" id="accountNav">⚙ Configurações <span class="redDotBadge" hidden="" id="pilotAccountBadge"></span></button></nav><button aria-label="Abrir notificações" class="rlNoticeBell" id="rlNoticeBell" title="Notificações" type="button">🔔 <span hidden="" id="rlNoticeBadge">0</span></button><button aria-pressed="false" class="rlSoundToggle" id="rlSoundToggle" title="Ativar ou desativar sons de navegação" type="button"><span aria-hidden="true" class="rlSoundLed"></span><span id="rlSoundLabel">SOM OFF</span></button><span aria-label="Plataforma oficial" class="rl77-utility"><i aria-hidden="true"></i> RACING EXPERIENCE</span><button class="status rlVersionStatus" id="rlVersionStatus" type="button" title="Verificar versão">VERSION • A1.0.9 <span id="rlVersionBadge">• VERIFICANDO</span></button>
 <button class="rlTopProfile" id="rlTopProfile" type="button" aria-label="Abrir minha conta" title="Minha conta" onclick="showPage('account')">
   <span class="rlTopAvatar" id="rlTopAvatar">🏎️</span>
 </button>
@@ -3042,6 +3042,21 @@ header .nav .rlAnimatedLogo img{display:block!important;width:100%!important;hei
 const SUPABASE_URL="https://lxformxabgtgafykvhkw.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY="sb_publishable_eRVk8_-1vNP3XyMA_02d4w_OF03caaA";
 const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
+// Verificador de versão do Rookie League Racing Experience (topbar)
+const RL_APP_VERSION='A1.0.9';
+const RL_APP_VERSION_ID='rookie-league-racing-experience';
+async function rlCheckAppVersion(){
+ const btn=document.getElementById('rlVersionStatus'), badge=document.getElementById('rlVersionBadge'); if(!btn||!badge)return;
+ btn.title='Versão instalada: '+RL_APP_VERSION+' — consultar versão publicada';
+ try{
+  const {data,error}=await supabaseClient.from('rookie_app_versions').select('version,download_url,notes,updated_at').eq('app_id',RL_APP_VERSION_ID).maybeSingle();
+  if(error||!data){badge.textContent='• SEM CONEXÃO';badge.style.color='#aab3ad';return;}
+  const current=String(data.version||'').trim();
+  if(current===RL_APP_VERSION){badge.textContent='• ATUALIZADO';badge.style.color='#9cff00';btn.onclick=()=>alert('Seu app está atualizado.\nVersão instalada: '+RL_APP_VERSION+'\nVersão atual: '+current);}
+  else{badge.textContent='• NOVA '+current;badge.style.color='#ffd34d';btn.onclick=()=>{const msg='Atualização disponível!\nInstalada: '+RL_APP_VERSION+'\nAtual: '+current+'\n\n'+(data.notes||'Há uma nova versão do aplicativo.')+'\n\n';if(data.download_url){if(confirm(msg+'Deseja abrir o link de atualização?'))window.open(data.download_url,'_blank');}else alert(msg+'O link de atualização ainda não foi publicado.');};}
+ }catch(e){badge.textContent='• OFFLINE';badge.style.color='#aab3ad';}
+}
+setTimeout(rlCheckAppVersion,1600);setInterval(rlCheckAppVersion,300000);
 let cloudUser=null,cloudIsAdmin=false,cloudReady=false;
 let registrationPollTimer=null,lastPendingRegistrationIds=new Set(),registrationNotificationPrimed=false;
 const seed={
