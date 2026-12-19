@@ -3050,11 +3050,14 @@ async function rlCheckAppVersion(){
  btn.title='Versão instalada: '+RL_APP_VERSION+' — consultar versão publicada';
  try{
   const {data,error}=await supabaseClient.from('rookie_app_versions').select('version,download_url,notes,updated_at').eq('app_id',RL_APP_VERSION_ID).maybeSingle();
-  if(error||!data){badge.textContent='• SEM CONEXÃO';badge.style.color='#aab3ad';return;}
+  if(error){console.warn('[Rookie Version] Consulta Supabase falhou:',error.message,error.code);badge.textContent='• ERRO DE CONSULTA';badge.style.color='#ff8b75';btn.title='Falha ao consultar rookie_app_versions: '+(error.message||error.code||'erro Supabase');return;}
+  if(!data){badge.textContent='• VERSÃO NÃO CADASTRADA';badge.style.color='#ffd34d';btn.title='Conexão com Supabase OK, mas não existe registro para app_id '+RL_APP_VERSION_ID;btn.onclick=()=>alert('O servidor respondeu, mas a versão do Rookie League ainda não foi cadastrada na tabela rookie_app_versions.
+
+Cadastre app_id: '+RL_APP_VERSION_ID+' e version: '+RL_APP_VERSION);return;}
   const current=String(data.version||'').trim();
   if(current===RL_APP_VERSION){badge.textContent='• ATUALIZADO';badge.style.color='#9cff00';btn.onclick=()=>alert('Seu app está atualizado.\nVersão instalada: '+RL_APP_VERSION+'\nVersão atual: '+current);}
   else{badge.textContent='• NOVA '+current;badge.style.color='#ffd34d';btn.onclick=()=>{const msg='Atualização disponível!\nInstalada: '+RL_APP_VERSION+'\nAtual: '+current+'\n\n'+(data.notes||'Há uma nova versão do aplicativo.')+'\n\n';if(data.download_url){if(confirm(msg+'Deseja abrir o link de atualização?'))window.open(data.download_url,'_blank');}else alert(msg+'O link de atualização ainda não foi publicado.');};}
- }catch(e){badge.textContent='• OFFLINE';badge.style.color='#aab3ad';}
+ }catch(e){console.warn('[Rookie Version] Erro inesperado:',e);badge.textContent='• OFFLINE';badge.style.color='#aab3ad';btn.title='Falha de rede ou erro inesperado: '+(e.message||e);}
 }
 setTimeout(rlCheckAppVersion,1600);setInterval(rlCheckAppVersion,300000);
 let cloudUser=null,cloudIsAdmin=false,cloudReady=false;
