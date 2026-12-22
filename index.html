@@ -2477,7 +2477,8 @@ header .nav .rlAnimatedLogo img{display:block!important;width:100%!important;hei
 #contracts .rlcMateCard .rl90Avatar>span{font-size:28px}
 @media(max-width:480px){#contracts .rlcMateCard .rl90Avatar{height:112px!important}}
 </style>
-<style>.rlVersionStatus{cursor:pointer;border:1px solid #526c31!important;background:rgba(20,35,16,.72)!important;color:#b8ff54!important;border-radius:22px;padding:10px 13px;font-weight:800;font-size:11px;letter-spacing:.3px;white-space:nowrap}.rlVersionStatus:hover{border-color:#9cff00!important;box-shadow:0 0 12px #9cff0030}.rlVersionStatus #rlVersionBadge{margin-left:5px}</style>\n</head>
+<style>.rlVersionStatus{cursor:pointer;border:1px solid #526c31!important;background:rgba(20,35,16,.72)!important;color:#b8ff54!important;border-radius:22px;padding:10px 13px;font-weight:800;font-size:11px;letter-spacing:.3px;white-space:nowrap}.rlVersionStatus:hover{border-color:#9cff00!important;box-shadow:0 0 12px #9cff0030}.rlVersionStatus #rlVersionBadge{margin-left:5px}</style>
+</head>
 <body>
 <div class="entryGate" id="entryGate">
 <div class="entryCard">
@@ -2910,7 +2911,7 @@ header .nav .rlAnimatedLogo img{display:block!important;width:100%!important;hei
 <div class="sectionHead"><div><h2>Carteiras e Safety Rating</h2><p>O Safety Rating é calculado no Supabase pelas posições finais e pontos acumulados em cada campeonato.</p></div><button class="btn secondary small" onclick="loadLicenseAdmin()">↻ ATUALIZAR</button></div>
 <p class="hint">Após lançar resultados oficiais, atualize para visualizar o SR. A avaliação manual foi desativada para evitar cálculos duplicados.</p>
 <div class="hint" id="licenseAdminStatus">O piloto precisa ter e-mail cadastrado e vinculado à conta para consultar sua carteira.</div>
-<div class="tableWrap" style="margin-top:12px"><table><thead><tr><th>Piloto</th><th>Carteira</th><th>SR</th><th>Participação no campeonato</th><th>Próxima classe</th></tr></thead><tbody id="licenseAdminRows"></tbody></table></div>
+<div class="tableWrap" style="margin-top:12px"><table><thead><tr><th>Piloto</th><th>Carteira</th><th>SR</th><th>Participação no campeonato</th><th>Próxima classe</th><th>Ajuste manual (ADM)</th></tr></thead><tbody id="licenseAdminRows"></tbody></table></div>
 </div>
 </div><div class="panel" hidden="" id="profileChangeAdmin" style="display:none;margin-top:13px"><div class="sectionHead"><div><h2>Alterações de perfil dos pilotos <span class="adminNoticeBadge" hidden="" id="profileChangeBadge">0</span></h2><p>Revise e aprove as alterações solicitadas.</p></div><button class="btn secondary small" onclick="loadProfileChangeRequests()">↻ ATUALIZAR</button></div><div id="profileChangeRows"><p class="hint">Carregando…</p></div></div>
 </main></div>
@@ -5252,9 +5253,19 @@ async function loadLicenseAdmin(){
  try{
   const {data,error}=await supabaseClient.from('driver_licenses').select('driver_id,license_class,safety_rating');
   if(error)throw error;
-  body.innerHTML=db.drivers.map(d=>{const l=(data||[]).find(x=>String(x.driver_id)===String(d.id)),champ=db.championships[0],p=champ?completionFor(d.id,champ.id):{pct:0,completed:0,total:0};return `<tr><td>${esc(d.name)}<div class="mutednote">${esc(d.email||'E-mail não vinculado')}</div></td><td>${esc(l?.license_class||'R')}</td><td>${Number(l?.safety_rating??2.5).toFixed(2)}</td><td>${p.completed}/${p.total} (${p.pct}%) — ${esc(champ?.name||'Sem campeonato')}</td><td>${esc(nextLicenseClass(l?.license_class||'R'))}</td></tr>`}).join('');
+  body.innerHTML=db.drivers.map(d=>{const l=(data||[]).find(x=>String(x.driver_id)===String(d.id)),cls=l?.license_class||'R',champ=db.championships[0],p=champ?completionFor(d.id,champ.id):{pct:0,completed:0,total:0};return `<tr><td>${esc(d.name)}<div class="mutednote">${esc(d.email||'E-mail não vinculado')}</div></td><td>${esc(cls)}</td><td>${Number(l?.safety_rating??2.5).toFixed(2)}</td><td>${p.completed}/${p.total} (${p.pct}%) — ${esc(champ?.name||'Sem campeonato')}</td><td>${esc(nextLicenseClass(cls))}</td><td><select id="licenseClass-${esc(d.id)}" aria-label="Classe manual">${LICENSE_CLASSES.map(c=>`<option value="${c}" ${c===cls?'selected':''}>${c}</option>`).join('')}</select> <button class="btn small" type="button" onclick="adminSetPilotLicenseClass('${esc(d.id)}')">SALVAR</button></td></tr>`}).join('');
   document.getElementById('licenseAdminStatus').textContent='SR atualizado automaticamente pelo Supabase ao registrar ou corrigir resultados. Promoções de classe seguem regras próprias.';
  }catch(e){body.innerHTML=`<tr><td colspan="5">Erro ao carregar carteiras: ${esc(e.message||e)}. Execute o SQL de configuração no Supabase.</td></tr>`}
+}
+async function adminSetPilotLicenseClass(driverId){
+ if(!cloudIsAdmin){alert('Apenas administradores podem ajustar a classe.');return}
+ const select=document.getElementById('licenseClass-'+driverId),cls=String(select?.value||'');
+ if(!LICENSE_CLASSES.includes(cls)){alert('Classe inválida.');return}
+ const driver=db.drivers.find(d=>String(d.id)===String(driverId));if(!driver)return;
+ if(!confirm('Ajustar manualmente a carteira de '+driver.name+' para classe '+cls+'?'))return;
+ const status=document.getElementById('licenseAdminStatus');
+ try{const {error}=await supabaseClient.from('driver_licenses').upsert({driver_id:driverId,license_class:cls},{onConflict:'driver_id'});if(error)throw error;if(status)status.textContent='Classe de '+driver.name+' ajustada para '+cls+' com sucesso.';await loadLicenseAdmin();}
+ catch(e){if(status)status.textContent='Falha ao ajustar classe: '+(e.message||e)+'. Verifique as permissões da tabela driver_licenses no Supabase.';}
 }
 async function submitLicenseEvaluation(){alert('Avaliações manuais desativadas: o Safety Rating é calculado a partir dos resultados oficiais.');}
 
