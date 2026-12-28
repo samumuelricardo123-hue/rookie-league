@@ -2541,7 +2541,18 @@ header .nav .rlAnimatedLogo img{display:block!important;width:100%!important;hei
 <section class="page" id="dlcCenter"><div class="subhead"><div class="kicker">DOWNLOADS OFICIAIS</div><h1>Central de DLCs</h1><p id="dlcChampSubtitle">Arquivos disponibilizados para este campeonato.</p></div><div class="detailActions"><button class="btn secondary small" onclick="showPage('championships')" type="button">← VOLTAR AOS CAMPEONATOS</button></div><div class="panel" id="dlcFilesList" style="padding:16px"><p class="empty">Selecione um campeonato para consultar os downloads.</p></div></section>
 <section class="page" id="results"><div class="subhead"><div class="kicker">CLASSIFICAÇÃO OFICIAL</div><h1>Resultados</h1><p>Resultados por etapa e classificação acumulada.</p></div><div class="sectionHead"><div><h2>Classificação oficial importada</h2><p>Tabela de pilotos e pontuação dos campeonatos recebidos do Emperor Servers.</p></div><div class="tools"><select id="officialResultChamp" onchange="renderOfficialResults()"></select></div></div>
 <div class="rl89StandingsHero"><div><span class="rl89Overline">ROOKIE LEAGUE MOTORSPORT</span><h2>Disputa pelo título</h2><p>Consulte as tabelas oficiais importadas e compare a pontuação dos competidores.</p></div><div class="rl89StandingsSummary" id="rl89StandingsSummary"></div></div><div class="rl89Podium" id="rl89Podium"></div><div class="rlSeparatedStandings"><section class="rlSeparatedTable"><h3>🏁 CLASSIFICAÇÃO GERAL</h3><div class="panel tableWrap officialResultsPanel rl89ResultsTable"><table><thead><tr><th>Pos.</th><th>Piloto</th><th>Pontos</th></tr></thead><tbody id="officialStandingsAll"></tbody></table></div></section>
-<section class="page" id="leaderboard"><div class="subhead"><div class="kicker">ROOKIE LEAGUE MOTORSPORT · LIVE TIMING</div><h1>Leaderboard Pro</h1><p>Painel integrado de classificação ao vivo, campeonato e resultados.</p></div><div style="height:calc(100vh - 210px);min-height:700px;border:1px solid #263237;border-radius:12px;overflow:hidden;background:#080b0d"><iframe title="Rookie League Leaderboard" src="RookieLeague-Leaderboard.html" style="width:100%;height:100%;border:0;display:block" loading="lazy"></iframe></div><p style="margin-top:10px;color:#9aa">O painel está aberto dentro do portal. Os dados demonstrativos do leaderboard serão substituídos pela conexão às tabelas e fontes reais do Supabase/servidor.</p></section>
+<section class="page" id="leaderboard">
+<div class="subhead"><div class="kicker">ROOKIE LEAGUE MOTORSPORT · RANKING CENTER</div><h1>Leaderboard Pro</h1><p>Classificação de campeonato e resultados oficiais dentro do portal — sem depender de um arquivo HTML externo.</p></div>
+<div class="rlLbWrap" style="display:grid;gap:18px">
+<div class="rlLbHero" style="background:linear-gradient(120deg,#101719,#182326);border:1px solid #344247;border-radius:16px;padding:22px">
+<div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center"><div><div style="color:#b4ff32;font-size:12px;font-weight:800;letter-spacing:2px">ROOKIE LEAGUE · OFFICIAL RANKING</div><h2 style="margin:8px 0">Leaderboard de pilotos</h2><p style="margin:0;color:#aab8bd">Dados das classificações oficiais já carregadas pelo portal.</p></div><button type="button" onclick="rlLbRefresh()" style="background:#b4ff32;color:#101414;border:0;border-radius:8px;padding:12px 18px;font-weight:800;cursor:pointer">↻ ATUALIZAR</button></div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:18px"><div class="panel" style="padding:14px"><small style="color:#9ba9ad">CLASSIFICAÇÃO GERAL</small><strong id="rlLbCountAll" style="display:block;font-size:25px;margin-top:6px">—</strong><small>Pilotos pontuando</small></div><div class="panel" style="padding:14px"><small style="color:#9ba9ad">ROOKIE</small><strong id="rlLbCountR" style="display:block;font-size:25px;margin-top:6px">—</strong><small>Linhas na tabela</small></div><div class="panel" style="padding:14px"><small style="color:#9ba9ad">PRO</small><strong id="rlLbCountP" style="display:block;font-size:25px;margin-top:6px">—</strong><small>Linhas na tabela</small></div></div></div>
+<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="rlLbTab active" data-lbtab="all" onclick="rlLbTab('all')">🏆 GERAL</button><button class="rlLbTab" data-lbtab="rookie" onclick="rlLbTab('rookie')">🟢 ROOKIE</button><button class="rlLbTab" data-lbtab="pro" onclick="rlLbTab('pro')">🔵 PRO</button></div>
+<div class="panel tableWrap" style="border-radius:12px;overflow:auto"><div style="padding:16px 16px 0"><h3 id="rlLbTableTitle">🏆 Classificação geral</h3><p id="rlLbTableNote" style="color:#9aa;margin-top:4px">Atualizada a partir dos resultados oficiais registrados no portal.</p></div><table><thead><tr><th>Pos.</th><th>Piloto</th><th>Etapas</th><th>Pontos</th><th>Resultados</th></tr></thead><tbody id="rlLbRows"><tr><td colspan="5" style="text-align:center;padding:24px;color:#9aa">Carregando classificação do portal…</td></tr></tbody></table></div>
+<div style="border:1px solid #344247;background:#101719;border-radius:12px;padding:16px"><strong style="color:#b4ff32">LIVE TIMING</strong><p style="color:#aab8bd;margin:8px 0">A classificação de corrida ao vivo depende de dados fornecidos pelo servidor/API. Este painel mostra a tabela oficial do campeonato; não inventa posições ou tempos em tempo real.</p><button type="button" onclick="showPage('racecenter')" style="padding:10px 14px;border-radius:8px;border:1px solid #526168;background:#1b2529;color:#fff;cursor:pointer">ABRIR RACE CENTER ↗</button></div>
+</div>
+<style>.rlLbTab{border:1px solid #344247;background:#101719;color:#c5d0d3;border-radius:8px;padding:11px 16px;font-weight:800;cursor:pointer}.rlLbTab.active{background:#b4ff32;color:#101414;border-color:#b4ff32}#rlLbRows td{padding:12px 14px}#rlLbRows tr:nth-child(even){background:rgba(255,255,255,.025)}</style>
+</section>
 <section class="rlSeparatedTable"><h3>🟢 CLASSIFICAÇÃO ROOKIE</h3><div class="panel tableWrap officialResultsPanel rl89ResultsTable"><table><thead><tr><th>Pos.</th><th>Piloto</th><th>Pontos</th></tr></thead><tbody id="officialStandingsR"></tbody></table></div></section><section class="rlSeparatedTable"><h3>🔵 CLASSIFICAÇÃO PRO</h3><div class="panel tableWrap officialResultsPanel rl89ResultsTable"><table><thead><tr><th>Pos.</th><th>Piloto</th><th>Pontos</th></tr></thead><tbody id="officialStandingsD"></tbody></table></div></section></div>
 <p class="hint" style="margin-top:9px">Os resultados são exibidos diretamente nesta página. A tabela é uma cópia importada e precisa ser atualizada quando houver novas pontuações no servidor.</p>
 <div class="sectionHead"><div><h2>Resultados registrados no portal</h2><p>Classificação calculada automaticamente a partir das etapas lançadas aqui.</p></div><div class="tools"><select id="resultChamp" onchange="renderAll()"></select></div></div><div class="rlSeparatedStandings"><section class="rlSeparatedTable"><h3>🏁 CLASSIFICAÇÃO GERAL</h3><div class="panel tableWrap rl89ResultsTable"><table><thead><tr><th>Pos.</th><th>Piloto</th><th>Etapas</th><th>Pontos</th><th>Resultados</th></tr></thead><tbody id="standingsAll"></tbody></table></div></section><section class="rlSeparatedTable"><h3>🟢 CLASSIFICAÇÃO ROOKIE</h3><div class="panel tableWrap rl89ResultsTable"><table><thead><tr><th>Pos.</th><th>Piloto</th><th>Etapas</th><th>Pontos</th><th>Resultados</th></tr></thead><tbody id="standingsR"></tbody></table></div></section><section class="rlSeparatedTable"><h3>🔵 CLASSIFICAÇÃO PRO</h3><div class="panel tableWrap rl89ResultsTable"><table><thead><tr><th>Pos.</th><th>Piloto</th><th>Etapas</th><th>Pontos</th><th>Resultados</th></tr></thead><tbody id="standingsD"></tbody></table></div></section></div><div class="panel rl112PodiumPanel" style="margin:20px 0;padding:20px"><div class="sectionHead"><div><h2>🏆 Pódio da etapa</h2><p>Cerimônia 3D com avatares estilizados levantando troféus, conforme os resultados da etapa.</p></div><select aria-label="Escolher etapa" id="rl112PodiumRace" onchange="rl112RenderPodium()"></select></div><div aria-live="polite" id="rl112PodiumStage"><p class="hint">Selecione uma etapa com resultados para ver o pódio.</p></div></div>
@@ -6841,6 +6852,58 @@ async function rlmCreateOffer(){
  catch(e){if(status)status.textContent=e.message||String(e);}
 }
 </script>
+
+<script>
+(function(){
+let rlLbCurrent='all';
+function rlLbSource(id){return document.getElementById(id)}
+function rlLbCopy(sourceId){
+ const src=rlLbSource(sourceId), dest=rlLbSource('rlLbRows');
+ if(!dest)return 0;
+ dest.innerHTML='';
+ if(!src||!src.rows||src.rows.length===0){dest.innerHTML='<tr><td colspan="5" style="text-align:center;padding:24px;color:#9aa">Ainda não há classificação publicada nesta categoria. Registre resultados oficiais para preencher.</td></tr>';return 0;}
+ let count=0;
+ Array.from(src.rows).forEach((row,i)=>{
+  if(row.closest('thead'))return;
+  const cells=Array.from(row.cells).map(c=>c.innerText.trim());
+  if(!cells.length||cells.every(v=>!v))return;
+  const tr=document.createElement('tr');
+  const pos=cells[0]||String(++count);
+  const pilot=cells[1]||'—';
+  const points=cells[cells.length-1]||'—';
+  const stages=cells.length>3?cells[2]:'—';
+  const results=cells.length>4?cells.slice(3,-1).join(' · '):'—';
+  [pos,pilot,stages,points,results].forEach(v=>{const td=document.createElement('td');td.textContent=v;tr.appendChild(td)});
+  dest.appendChild(tr);count++;
+ });
+ if(!count)dest.innerHTML='<tr><td colspan="5" style="text-align:center;padding:24px;color:#9aa">Nenhum piloto pontuando ainda.</td></tr>';
+ return count;
+}
+window.rlLbTab=function(tab){
+ rlLbCurrent=tab;
+ document.querySelectorAll('.rlLbTab').forEach(b=>b.classList.toggle('active',b.dataset.lbtab===tab));
+ const cfg=tab==='rookie'?['officialStandingsR','🟢 Classificação Rookie']:tab==='pro'?['officialStandingsP','🔵 Classificação Pro']:['officialStandingsAll','🏆 Classificação geral'];
+ document.getElementById('rlLbTableTitle').textContent=cfg[1];
+ rlLbCopy(cfg[0]);
+};
+window.rlLbRefresh=function(){
+ const countA=rlLbCopy('officialStandingsAll');
+ const countR=rlLbCopy('officialStandingsR');
+ const countP=rlLbCopy('officialStandingsP');
+ document.getElementById('rlLbCountAll').textContent=countA;
+ document.getElementById('rlLbCountR').textContent=countR;
+ document.getElementById('rlLbCountP').textContent=countP;
+ rlLbTab(rlLbCurrent);
+};
+document.addEventListener('DOMContentLoaded',()=>{
+ window.rlLbRefresh();
+ ['officialStandingsAll','officialStandingsR','officialStandingsP'].forEach(id=>{
+  const el=document.getElementById(id);if(el)new MutationObserver(()=>window.rlLbRefresh()).observe(el,{childList:true,subtree:true,characterData:true});
+ });
+});
+})();
+</script>
+
 </body></html>
 <style>/* Perfil sem cabeçalho duplicado: a foto do piloto aparece apenas na carteira Super Licença. */
 #superLicenseProfileContent .rl84DriverTop{display:none!important}
