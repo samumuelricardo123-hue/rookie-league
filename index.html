@@ -2479,232 +2479,90 @@ header .nav .rlAnimatedLogo img{display:block!important;width:100%!important;hei
 </style>
 <style>.rlVersionStatus{cursor:pointer;border:1px solid #526c31!important;background:rgba(20,35,16,.72)!important;color:#b8ff54!important;border-radius:22px;padding:10px 13px;font-weight:800;font-size:11px;letter-spacing:.3px;white-space:nowrap}.rlVersionStatus:hover{border-color:#9cff00!important;box-shadow:0 0 12px #9cff0030}.rlVersionStatus #rlVersionBadge{margin-left:5px}</style>
 
-<style id="rl-live-timing-digital-skin">
-/* ROOKIE LEAGUE — DIGITAL BROADCAST LIVE TIMING */
-.rl97Timing, .rl105Timing{
-  --rl-neon:#b7ff32; --rl-cyan:#55e7ff; --rl-panel:#0b1118;
-  --rl-line:rgba(183,255,50,.19); --rl-muted:#8a9aa8;
-  position:relative; isolation:isolate; overflow:hidden;
-  background:radial-gradient(ellipse at 92% 0%,rgba(85,231,255,.09),transparent 32%),
-             radial-gradient(ellipse at 0% 12%,rgba(183,255,50,.08),transparent 30%),
-             linear-gradient(145deg,#070b10 0%,#0b121a 55%,#070a0e 100%) !important;
-  border:1px solid rgba(183,255,50,.27)!important; border-radius:18px!important;
-  box-shadow:0 20px 70px rgba(0,0,0,.38),inset 0 1px rgba(255,255,255,.035)!important;
-  color:#edf5fa!important;
+<style id="rl-live-timing-total-redesign">
+#rl97HomeTiming{
+ --rlx-bg:#080d12;--rlx-panel:#101820;--rlx-line:#26343e;--rlx-text:#e8f0f4;
+ --rlx-muted:#82939d;--rlx-lime:#c5ff36;--rlx-blue:#4edbff;
+ display:block!important;background:var(--rlx-bg)!important;color:var(--rlx-text)!important;
+ border:1px solid #283b43!important;border-radius:12px!important;overflow:hidden!important;
+ box-shadow:0 25px 75px #0008!important;font-family:Inter,Arial,sans-serif!important;
 }
-.rl97Timing:before,.rl105Timing:before{
-  content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;opacity:.22;
-  background-image:linear-gradient(rgba(85,231,255,.055) 1px,transparent 1px),
-                   linear-gradient(90deg,rgba(85,231,255,.055) 1px,transparent 1px);
-  background-size:28px 28px;mask-image:linear-gradient(to bottom,black,transparent 78%);
-}
-.rl97Timing .rl97Top,.rl105Timing .rl97Top{
-  padding:22px 24px!important;border-bottom:1px solid var(--rl-line)!important;
-  background:linear-gradient(90deg,rgba(183,255,50,.055),transparent 60%)!important;
-}
-.rl97Timing .rl97Eyebrow,.rl105Timing .rl97Eyebrow{
-  color:var(--rl-neon)!important;letter-spacing:.2em!important;font-size:10px!important;font-weight:800!important;
-}
-.rl97Timing h2,.rl105Timing h2{
-  color:#f5fbff!important;font-weight:900!important;letter-spacing:.045em!important;
-  text-shadow:0 0 22px rgba(85,231,255,.14);
-}
-.rl97Timing #apiTimingStatus,.rl105Timing #apiTimingStatus{color:#a6b7c5!important;font-size:12px!important}
-.rl97Timing .apiLiveDot,.rl105Timing .apiLiveDot{
-  box-shadow:0 0 0 4px rgba(183,255,50,.12),0 0 12px var(--rl-neon)!important;
-}
-.rl97Timing .rl97TopActions,.rl105Timing .rl97TopActions{gap:9px!important}
-.rl97Timing .rl97TopActions button,.rl105Timing .rl97TopActions button{
-  border:1px solid rgba(183,255,50,.3)!important;background:#111c24!important;color:var(--rl-neon)!important;
-  border-radius:8px!important;font-weight:800!important;letter-spacing:.06em!important;
-}
-.rl97Timing .rl97Summary,.rl105Timing .rl97Summary{
-  gap:1px!important;background:var(--rl-line)!important;border:1px solid var(--rl-line)!important;
-  border-radius:12px!important;overflow:hidden!important;margin:18px 22px!important;
-}
-.rl97Timing .rl97Summary>div,.rl105Timing .rl97Summary>div{
-  background:linear-gradient(145deg,#101923,#0a1016)!important;padding:15px 18px!important;
-}
-.rl97Timing .rl97Summary small,.rl105Timing .rl97Summary small{
-  color:#8295a4!important;font-size:9px!important;letter-spacing:.14em!important;font-weight:800!important;
-}
-.rl97Timing .rl97Summary strong,.rl105Timing .rl97Summary strong{
-  color:var(--rl-neon)!important;font-size:20px!important;text-shadow:0 0 15px rgba(183,255,50,.12);
-}
-.rl97Timing .rl102Card,.rl105Timing .rl102Card{
-  background:linear-gradient(145deg,rgba(16,26,36,.96),rgba(8,13,19,.98))!important;
-  border:1px solid rgba(85,231,255,.15)!important;border-radius:12px!important;
-  box-shadow:inset 0 1px rgba(255,255,255,.025)!important;
-}
-.rl97Timing .rl102CardTitle,.rl105Timing .rl102CardTitle{
-  color:#dceaf3!important;font-size:11px!important;letter-spacing:.12em!important;font-weight:900!important;
-}
-.rl97Timing .rl102CardTitle span,.rl105Timing .rl102CardTitle span{color:var(--rl-cyan)!important}
-.rl97Timing .rl102Tags span,.rl105Timing .rl102Tags span{
-  background:rgba(183,255,50,.07)!important;border:1px solid rgba(183,255,50,.2)!important;
-  color:var(--rl-neon)!important;border-radius:6px!important;font-size:10px!important;
-}
-.rl97Timing .rl102WeatherGrid>div,.rl105Timing .rl102WeatherGrid>div{
-  background:#080e14!important;border:1px solid rgba(85,231,255,.1)!important;border-radius:8px!important;
-}
-.rl97Timing .rl102WeatherGrid small,.rl105Timing .rl102WeatherGrid small{color:#8093a2!important;letter-spacing:.1em!important}
-.rl97Timing .rl102WeatherGrid strong,.rl105Timing .rl102WeatherGrid strong{color:#f0f7fb!important}
-.rl97Timing .rl102Forecast,.rl105Timing .rl102Forecast{
-  border-top:1px solid rgba(85,231,255,.12)!important;color:#9aabba!important;
-}
-.rl97Timing .rl110P1,.rl105Timing .rl110P1{
-  border:1px solid rgba(183,255,50,.3)!important;border-radius:12px!important;
-  background:radial-gradient(ellipse at 10% 50%,rgba(183,255,50,.1),transparent 45%),
-             linear-gradient(120deg,#101a20,#080d12)!important;
-  box-shadow:0 0 30px rgba(183,255,50,.045),inset 0 1px rgba(255,255,255,.03)!important;
-}
-.rl97Timing .rl110P1Label,.rl105Timing .rl110P1Label{color:var(--rl-neon)!important}
-.rl97Timing .rl110P1Info h3,.rl105Timing .rl110P1Info h3{
-  color:#f7fbff!important;font-weight:900!important;text-shadow:0 0 18px rgba(85,231,255,.15);
-}
-.rl97Timing .rl110P1Info small,.rl105Timing .rl110P1Info small{color:#8ca0af!important;letter-spacing:.13em!important}
-.rl97Timing .rl110P1Photo,.rl105Timing .rl110P1Photo{
-  border:1px solid rgba(183,255,50,.35)!important;background:#0a1118!important;
-  box-shadow:0 0 24px rgba(183,255,50,.08)!important;
-}
-.rl97Timing table,.rl105Timing table{border-collapse:separate!important;border-spacing:0 4px!important}
-.rl97Timing thead th,.rl105Timing thead th{
-  background:#101a23!important;color:#8499a8!important;font-size:9px!important;
-  letter-spacing:.12em!important;text-transform:uppercase!important;border-bottom:1px solid var(--rl-line)!important;
-}
-.rl97Timing tbody tr,.rl105Timing tbody tr{background:rgba(13,21,29,.92)!important;transition:background .18s,transform .18s}
-.rl97Timing tbody tr:hover,.rl105Timing tbody tr:hover{background:rgba(183,255,50,.075)!important}
-.rl97Timing tbody td,.rl105Timing tbody td{
-  color:#dbe7ee!important;border-top:1px solid rgba(255,255,255,.025)!important;
-  border-bottom:1px solid rgba(255,255,255,.025)!important;font-variant-numeric:tabular-nums;
-}
-.rl97Timing tbody tr:first-child td,.rl105Timing tbody tr:first-child td{
-  color:#f5fbff!important;background:rgba(183,255,50,.035)!important;
-}
-.rl97Timing tbody tr:first-child td:first-child,.rl105Timing tbody tr:first-child td:first-child{
-  color:var(--rl-neon)!important;font-weight:900!important;
-}
-.rl97Timing .rl97Hint,.rl105Timing .rl97Hint{color:#7f93a2!important}
-@media(max-width:700px){
- .rl97Timing .rl97Top,.rl105Timing .rl97Top{padding:16px!important}
- .rl97Timing .rl97Summary,.rl105Timing .rl97Summary{margin:12px!important}
- .rl97Timing .rl97Summary strong,.rl105Timing .rl97Summary strong{font-size:16px!important}
-}
-</style>
-
-
-<style id="rl-live-timing-true-digital">
-/* TRUE DIGITAL BROADCAST HUD — visual-only, existing API/data bindings retained */
-.rl97Timing.rl105Timing{
-  --hud-green:#c7ff39;--hud-lime:#83ff00;--hud-cyan:#42f4ff;--hud-ink:#07100b;
-  background:
-    linear-gradient(115deg,rgba(3,12,8,.97),rgba(7,20,13,.94) 52%,rgba(2,9,7,.98)),
-    #050a07!important;
-  border:1px solid rgba(199,255,57,.52)!important;
-  border-radius:5px 18px 5px 18px!important;
-  box-shadow:0 0 0 1px rgba(66,244,255,.08),0 0 35px rgba(131,255,0,.09),
-    inset 0 0 45px rgba(66,244,255,.035)!important;
-  overflow:hidden!important;isolation:isolate;
-}
-.rl97Timing.rl105Timing:before{
-  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
-  background:
-   repeating-linear-gradient(0deg,transparent 0 3px,rgba(170,255,180,.025) 4px),
-   linear-gradient(90deg,rgba(131,255,0,.04) 1px,transparent 1px),
-   linear-gradient(rgba(131,255,0,.035) 1px,transparent 1px);
-  background-size:auto,34px 34px,34px 34px;
-  opacity:.85;
-}
-.rl97Timing.rl105Timing:after{
-  content:"RL // LIVE DATA  •  TELEMETRY INTERFACE";position:absolute;right:20px;top:8px;
-  color:rgba(66,244,255,.42);font:700 8px/1.4 monospace;letter-spacing:.22em;
-  pointer-events:none;
-}
-.rl97Timing .rl97Top{
-  position:relative;border:0!important;border-bottom:1px solid rgba(199,255,57,.22)!important;
-  background:linear-gradient(100deg,rgba(131,255,0,.11),rgba(66,244,255,.035) 55%,transparent)!important;
-  padding:25px 26px 20px!important;
-}
-.rl97Timing .rl97Top:before{
-  content:"";position:absolute;left:0;top:0;bottom:0;width:4px;
-  background:linear-gradient(var(--hud-cyan),var(--hud-green));
-  box-shadow:0 0 18px var(--hud-green);
-}
-.rl97Timing .rl97Eyebrow{font:800 10px monospace!important;letter-spacing:.28em!important;color:var(--hud-cyan)!important}
-.rl97Timing h2{font-weight:950!important;letter-spacing:.08em!important;color:#f4ffe9!important;
-  text-shadow:0 0 12px rgba(199,255,57,.28),0 0 26px rgba(66,244,255,.12)}
-.rl97Timing #apiTimingStatus{font:11px monospace!important;color:#91aa98!important}
-.rl97Timing .rl97TopActions button{background:rgba(6,20,12,.8)!important;border:1px solid rgba(199,255,57,.4)!important;
-  border-radius:3px!important;color:var(--hud-green)!important;font:800 10px monospace!important;
-  box-shadow:inset 0 0 12px rgba(131,255,0,.035)}
-.rl97Timing .rl97Summary{margin:16px 22px!important;gap:1px!important;border:1px solid rgba(66,244,255,.17)!important;
-  background:rgba(66,244,255,.12)!important;border-radius:4px!important}
-.rl97Timing .rl97Summary>div{background:linear-gradient(140deg,#0c1b11,#08110c)!important;
-  position:relative;padding:15px 18px!important}
-.rl97Timing .rl97Summary>div:after{content:"";position:absolute;right:0;top:10px;bottom:10px;width:1px;background:rgba(66,244,255,.2)}
-.rl97Timing .rl97Summary small{font:800 9px monospace!important;letter-spacing:.18em!important;color:#789985!important}
-.rl97Timing .rl97Summary strong{font:900 22px monospace!important;color:var(--hud-green)!important;text-shadow:0 0 14px rgba(199,255,57,.22)}
-.rl97Timing .rl102Card{background:linear-gradient(145deg,rgba(10,25,15,.96),rgba(4,12,8,.98))!important;
-  border:1px solid rgba(66,244,255,.19)!important;border-radius:4px!important;
-  box-shadow:inset 0 0 22px rgba(66,244,255,.025)}
-.rl97Timing .rl102CardTitle{font:900 10px monospace!important;letter-spacing:.16em!important;color:#d8f7d8!important}
-.rl97Timing .rl102CardTitle span{color:var(--hud-cyan)!important;font:700 9px monospace!important}
-.rl97Timing .rl102Tags span{border:1px solid rgba(199,255,57,.32)!important;background:rgba(131,255,0,.07)!important;
-  border-radius:2px!important;color:var(--hud-green)!important;font:800 10px monospace!important}
-.rl97Timing .rl102WeatherGrid>div{background:#07120b!important;border:1px solid rgba(66,244,255,.13)!important;border-radius:3px!important}
-.rl97Timing .rl102WeatherGrid small{color:#6f9680!important;font:800 9px monospace!important;letter-spacing:.16em}
-.rl97Timing .rl102WeatherGrid strong{color:#e8ffe8!important;font:800 17px monospace!important}
-.rl97Timing .rl102Forecast{border-top:1px solid rgba(66,244,255,.15)!important;color:#8cae95!important}
-.rl97Timing .rl110P1{
-  display:grid!important;grid-template-columns:minmax(135px, .7fr) minmax(0,2.5fr)!important;
-  position:relative;overflow:hidden!important;margin:18px 22px!important;padding:0!important;
-  border:1px solid rgba(199,255,57,.52)!important;border-radius:5px!important;
-  background:linear-gradient(100deg,rgba(131,255,0,.14),rgba(7,20,11,.96) 35%,rgba(5,14,9,.98))!important;
-  box-shadow:0 0 26px rgba(131,255,0,.08),inset 0 0 30px rgba(66,244,255,.035)!important;
-}
-.rl97Timing .rl110P1:after{content:"";position:absolute;right:-30px;top:-55px;width:220px;height:220px;
-  border:1px solid rgba(66,244,255,.12);transform:rotate(45deg);pointer-events:none}
-.rl97Timing .rl110P1Label{display:flex!important;flex-direction:column!important;justify-content:center!important;
-  gap:10px!important;padding:22px!important;border-right:1px solid rgba(199,255,57,.22)!important;
-  background:rgba(131,255,0,.055)!important;color:var(--hud-green)!important}
-.rl97Timing .rl110P1Label>span{font-size:26px!important;filter:drop-shadow(0 0 10px rgba(199,255,57,.3))}
-.rl97Timing .rl110P1Label small,.rl97Timing .rl110P1Info small{font:800 9px monospace!important;letter-spacing:.19em!important;color:#7da28a!important}
-.rl97Timing .rl110P1Label strong{font:900 12px monospace!important;letter-spacing:.08em!important;color:var(--hud-green)!important}
-.rl97Timing .rl110P1Content{display:grid!important;grid-template-columns:100px minmax(0,1fr) auto!important;
-  align-items:center!important;gap:18px!important;padding:20px!important}
-.rl97Timing .rl110P1Photo{height:100px!important;width:100px!important;border:1px solid rgba(66,244,255,.3)!important;
-  border-radius:4px!important;background:linear-gradient(145deg,#12251a,#07110b)!important;
-  box-shadow:inset 0 0 24px rgba(66,244,255,.08),0 0 14px rgba(131,255,0,.06)}
-.rl97Timing .rl110P1Info h3{font-weight:950!important;color:#f1fff1!important;letter-spacing:.02em!important;
-  text-shadow:0 0 15px rgba(199,255,57,.15)}
-.rl97Timing .rl110P1Info p{color:#9bb4a1!important;font:11px monospace!important}
-.rl97Timing .rl110P1Stats{display:flex!important;gap:25px!important}
-.rl97Timing .rl110P1Stats>div{padding-left:14px;border-left:1px solid rgba(66,244,255,.2)}
-.rl97Timing .rl110P1Stats small{font:800 9px monospace!important;color:#789985!important;letter-spacing:.15em}
-.rl97Timing .rl110P1Stats strong{font:900 20px monospace!important;color:var(--hud-green)!important;text-shadow:0 0 12px rgba(199,255,57,.2)}
-.rl97Timing .rl97TableScroll{margin:0 22px!important;border:1px solid rgba(66,244,255,.2)!important;border-radius:4px!important;
-  background:rgba(4,12,8,.72)!important;box-shadow:inset 0 0 25px rgba(66,244,255,.025)}
-.rl97Timing .rl97Table{border-spacing:0!important;border-collapse:separate!important}
-.rl97Timing .rl97Table thead th{background:linear-gradient(90deg,#102719,#0b1b12)!important;
-  color:var(--hud-green)!important;font:900 9px monospace!important;letter-spacing:.12em!important;
-  border-bottom:1px solid rgba(199,255,57,.4)!important;padding:14px 12px!important}
-.rl97Timing .rl97Table tbody tr{background:rgba(7,17,11,.9)!important;transition:background .2s,box-shadow .2s}
-.rl97Timing .rl97Table tbody tr:nth-child(even){background:rgba(12,25,16,.94)!important}
-.rl97Timing .rl97Table tbody tr:hover{background:rgba(131,255,0,.09)!important;box-shadow:inset 3px 0 var(--hud-green)}
-.rl97Timing .rl97Table tbody td{color:#a6b8aa!important;font:11px monospace!important;
-  border-bottom:1px solid rgba(66,244,255,.075)!important;padding:15px 12px!important}
-.rl97Timing .rl97Table tbody td:first-child{color:var(--hud-green)!important;font-weight:900!important}
-.rl97Timing .rl97Table tbody tr:first-child td{background:rgba(131,255,0,.045)!important}
-.rl97Timing .rl97Table tbody tr:first-child td:nth-child(6){color:#eaffb4!important;text-shadow:0 0 10px rgba(199,255,57,.18)}
-.rl97Timing .rl97Footer{font:10px monospace!important;color:#718b79!important;padding:15px 22px 22px!important}
-@media(max-width:760px){
- .rl97Timing .rl110P1{grid-template-columns:1fr!important;margin:12px!important}
- .rl97Timing .rl110P1Label{flex-direction:row!important;align-items:center!important;border-right:0!important;border-bottom:1px solid rgba(199,255,57,.22)!important}
- .rl97Timing .rl110P1Content{grid-template-columns:65px minmax(0,1fr)!important;padding:12px!important;gap:12px!important}
- .rl97Timing .rl110P1Photo{width:65px!important;height:65px!important}
- .rl97Timing .rl110P1Stats{grid-column:1/-1;justify-content:flex-end}
- .rl97Timing .rl97TableScroll{margin:0 12px!important}
-}
+#rl97HomeTiming *{box-sizing:border-box}
+#rl97HomeTiming .rlx-header{display:grid;grid-template-columns:1fr 1fr 1fr;align-items:center;gap:20px;padding:20px 26px;
+ background:#0b1218;border-bottom:1px solid var(--rlx-line)}
+#rl97HomeTiming .rlx-brand{display:flex;align-items:center;gap:12px}
+#rl97HomeTiming .rlx-brand-mark{font:900 24px/1 monospace;color:var(--rlx-lime);letter-spacing:-.1em;border:1px solid #c5ff3650;padding:10px 12px}
+#rl97HomeTiming .rlx-brand-mark span{color:var(--rlx-blue)}
+#rl97HomeTiming .rlx-brand b{display:block;font-size:12px;letter-spacing:.14em}
+#rl97HomeTiming .rlx-brand small{display:block;margin-top:5px;color:var(--rlx-muted);font:9px monospace;letter-spacing:.12em}
+#rl97HomeTiming .rlx-live{text-align:center}
+#rl97HomeTiming .rlx-live span{font-size:13px;font-weight:900;letter-spacing:.16em}
+#rl97HomeTiming .rlx-live small{display:block;color:var(--rlx-muted);font:10px monospace;margin-top:6px}
+#rl97HomeTiming .rlx-head-actions{display:flex;justify-content:flex-end;align-items:center;gap:8px}
+#rl97HomeTiming .rlx-head-actions small{color:var(--rlx-muted);font:9px monospace;margin-right:6px}
+#rl97HomeTiming .rlx-head-actions button{background:#16232c;border:1px solid #344852;color:#d9e7ed;padding:10px 12px;border-radius:4px;font:800 9px monospace;cursor:pointer}
+#rl97HomeTiming .rlx-head-actions button:first-of-type{color:var(--rlx-lime);border-color:#c5ff3650}
+#rl97HomeTiming .rlx-session-strip{display:grid;grid-template-columns:1.1fr 1.5fr 1fr 1fr;background:#111c24;border-bottom:1px solid var(--rlx-line)}
+#rl97HomeTiming .rlx-session-strip>div{padding:15px 22px;border-right:1px solid #273640}
+#rl97HomeTiming .rlx-session-strip label,#rl97HomeTiming .rlx-leader-metrics label,#rl97HomeTiming .rlx-track-meta label,#rl97HomeTiming .rlx-weather label{display:block;color:var(--rlx-muted);font:800 9px monospace;letter-spacing:.14em;margin-bottom:7px}
+#rl97HomeTiming .rlx-session-strip strong{font:800 13px monospace;color:#e8f0f4}
+#rl97HomeTiming .rlx-session-strip em{font-style:normal;color:var(--rlx-lime);font-size:10px}
+#rl97HomeTiming .rlx-main-grid{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(240px,.9fr);gap:14px;padding:18px}
+#rl97HomeTiming .rlx-leader{background:linear-gradient(120deg,#17242b,#101820 58%,#0d151c);border:1px solid #3a515b;border-radius:8px;overflow:hidden;position:relative}
+#rl97HomeTiming .rlx-leader:after{content:"";position:absolute;right:-80px;top:60px;width:340px;height:340px;border:1px solid #4edbff15;border-radius:50%;box-shadow:0 0 0 30px #4edbff08,0 0 0 60px #4edbff05;pointer-events:none}
+#rl97HomeTiming .rlx-leader-top,#rl97HomeTiming .rlx-leader-bottom{display:flex;justify-content:space-between;gap:12px;padding:12px 18px;border-bottom:1px solid #30434d;color:#8fa2ac;font:800 9px monospace;letter-spacing:.13em}
+#rl97HomeTiming .rlx-leader-top b{color:var(--rlx-lime);margin-left:10px}
+#rl97HomeTiming .rlx-leader-core{display:grid;grid-template-columns:70px 100px minmax(0,1fr) auto;align-items:center;gap:17px;padding:26px 20px}
+#rl97HomeTiming .rlx-position{font:900 20px monospace;color:var(--rlx-lime);text-align:center}
+#rl97HomeTiming .rlx-position span{display:block;font-size:52px;line-height:1;text-shadow:0 0 20px #c5ff3620}
+#rl97HomeTiming .rlx-position small{display:block;color:#80929b;font-size:9px;margin-top:8px}
+#rl97HomeTiming .rlx-driver-photo{width:100px;height:100px;border-radius:6px;background:#0a1117;border:1px solid #4edbff45;display:grid;place-items:center;font-size:28px;overflow:hidden}
+#rl97HomeTiming .rlx-driver-info small{color:var(--rlx-blue);font:800 9px monospace;letter-spacing:.15em}
+#rl97HomeTiming .rlx-driver-info h3{font-size:clamp(21px,2.7vw,34px);font-weight:950;line-height:1.1;margin:8px 0;color:#f4f8fa}
+#rl97HomeTiming .rlx-driver-info p{font:11px monospace;color:#9aaeb8;margin:0}
+#rl97HomeTiming .rlx-driver-tags{display:flex;gap:6px;margin-top:13px}
+#rl97HomeTiming .rlx-driver-tags span{font:800 8px monospace;color:#a8bbc4;border:1px solid #354852;padding:5px 7px;border-radius:2px}
+#rl97HomeTiming .rlx-leader-metrics{display:flex;gap:18px;position:relative;z-index:1}
+#rl97HomeTiming .rlx-leader-metrics>div{padding-left:13px;border-left:1px solid #40535e}
+#rl97HomeTiming .rlx-leader-metrics strong{display:block;color:var(--rlx-lime);font:900 21px monospace;white-space:nowrap}
+#rl97HomeTiming .rlx-leader-metrics small{display:block;color:#71848e;font:8px monospace;margin-top:6px}
+#rl97HomeTiming .rlx-leader-bottom{border:0;border-top:1px solid #30434d;color:#70848e}
+#rl97HomeTiming .rlx-track-panel{background:#101820;border:1px solid #293a44;border-radius:8px;padding:16px}
+#rl97HomeTiming .rlx-panel-label{display:flex;justify-content:space-between;color:#9fb0b9;font:900 10px monospace;letter-spacing:.14em}
+#rl97HomeTiming .rlx-panel-label span{color:var(--rlx-blue)}
+#rl97HomeTiming .rlx-track-graphic{height:130px;position:relative;overflow:hidden;margin:10px 0;background:radial-gradient(ellipse,#17252e,#0c141b)}
+#rl97HomeTiming .rlx-track-orbit{position:absolute;width:160px;height:80px;border:1px solid #4edbff22;border-radius:50%;transform:rotate(-25deg);left:22%;top:22px}
+#rl97HomeTiming .rlx-track-orbit.two{width:230px;height:115px;left:8%;top:7px;border-color:#c5ff361b}
+#rl97HomeTiming .rlx-track-line{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font:900 24px monospace;color:#c5ff36;text-shadow:0 0 18px #c5ff3640}
+#rl97HomeTiming .rlx-track-line span{color:var(--rlx-blue)}
+#rl97HomeTiming .rlx-track-glow{position:absolute;width:6px;height:6px;background:var(--rlx-lime);border-radius:50%;left:70%;top:25%;box-shadow:0 0 15px 4px #c5ff3650}
+#rl97HomeTiming .rlx-track-meta{display:flex;justify-content:space-between;gap:12px}
+#rl97HomeTiming .rlx-track-meta strong{font:800 11px monospace;color:#dce8ed}
+#rl97HomeTiming .rlx-weather{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:15px}
+#rl97HomeTiming .rlx-weather>div{background:#0a1117;border:1px solid #263640;padding:9px}
+#rl97HomeTiming .rlx-weather strong{font:900 15px monospace;color:#e9f2f5}
+#rl97HomeTiming .rlx-weather-foot{border-top:1px solid #293a44;margin-top:12px;padding-top:10px}
+#rl97HomeTiming .rlx-weather-foot span{display:block;color:var(--rlx-blue);font:800 8px monospace;letter-spacing:.12em}
+#rl97HomeTiming .rlx-weather-foot small{display:block;color:#82949e;font:9px monospace;margin-top:6px}
+#rl97HomeTiming .rlx-table-heading{display:flex;justify-content:space-between;align-items:end;padding:6px 20px 14px}
+#rl97HomeTiming .rlx-table-heading span{color:var(--rlx-blue);font:800 9px monospace;letter-spacing:.16em}
+#rl97HomeTiming .rlx-table-heading h3{margin:6px 0 0;font-size:22px;font-weight:950;letter-spacing:-.02em}
+#rl97HomeTiming .rlx-table-heading h3 i{font-size:10px;color:var(--rlx-lime);font-style:normal}
+#rl97HomeTiming .rlx-table-legend{display:flex;gap:15px;color:#72848e;font:8px monospace}
+#rl97HomeTiming .rlx-table-legend b{color:var(--rlx-lime)}
+#rl97HomeTiming .rl97TableScroll{margin:0 18px;border:1px solid #2b3d47;border-radius:6px;overflow-x:auto;background:#0b1218}
+#rl97HomeTiming .rl97Table{width:100%;min-width:900px;border-collapse:collapse}
+#rl97HomeTiming .rl97Table thead th{background:#17232b;color:#8da2ad;border-bottom:1px solid #3a4d57;padding:13px 11px;text-align:left;font:900 9px monospace;letter-spacing:.1em}
+#rl97HomeTiming .rl97Table tbody tr{background:#0d151b;transition:background .15s}
+#rl97HomeTiming .rl97Table tbody tr:nth-child(even){background:#111b22}
+#rl97HomeTiming .rl97Table tbody tr:hover{background:#1a2a32}
+#rl97HomeTiming .rl97Table tbody td{padding:14px 11px;border-bottom:1px solid #202f38;color:#aebdc5;font:11px monospace;font-variant-numeric:tabular-nums}
+#rl97HomeTiming .rl97Table tbody td:first-child{color:var(--rlx-lime);font-weight:900}
+#rl97HomeTiming .rl97Table tbody tr:first-child td:nth-child(6){color:#e7ff9e;font-weight:900}
+#rl97HomeTiming .rlx-footer{display:flex;justify-content:space-between;gap:15px;padding:15px 20px;color:#6e818b;font:9px monospace}
+#rl97HomeTiming .rlx-footer b{color:var(--rlx-blue)}
+@media(max-width:1000px){#rl97HomeTiming .rlx-header{grid-template-columns:1fr 1fr}#rl97HomeTiming .rlx-live{display:none}#rl97HomeTiming .rlx-main-grid{grid-template-columns:1fr}#rl97HomeTiming .rlx-leader-core{grid-template-columns:55px 75px minmax(0,1fr)}#rl97HomeTiming .rlx-driver-photo{width:75px;height:75px}#rl97HomeTiming .rlx-leader-metrics{grid-column:2/-1;justify-content:flex-end}}
+@media(max-width:620px){#rl97HomeTiming .rlx-header{grid-template-columns:1fr;padding:15px}#rl97HomeTiming .rlx-head-actions{justify-content:flex-start;flex-wrap:wrap}#rl97HomeTiming .rlx-session-strip{grid-template-columns:1fr 1fr}#rl97HomeTiming .rlx-session-strip>div{padding:11px}#rl97HomeTiming .rlx-main-grid{padding:10px}#rl97HomeTiming .rlx-leader-core{grid-template-columns:45px 58px minmax(0,1fr);gap:10px;padding:15px 10px}#rl97HomeTiming .rlx-position span{font-size:38px}#rl97HomeTiming .rlx-driver-photo{width:58px;height:58px}#rl97HomeTiming .rlx-driver-info h3{font-size:20px}#rl97HomeTiming .rlx-leader-metrics{grid-column:1/-1;justify-content:flex-end}#rl97HomeTiming .rlx-leader-bottom span:last-child{display:none}#rl97HomeTiming .rlx-table-heading{padding:8px 12px}#rl97HomeTiming .rlx-table-legend{display:none}#rl97HomeTiming .rl97TableScroll{margin:0 10px}#rl97HomeTiming .rlx-footer{flex-direction:column;padding:12px}}
 </style>
 
 </head>
@@ -2754,7 +2612,46 @@ header .nav .rlAnimatedLogo img{display:block!important;width:100%!important;hei
 </div></header>
 <main class="shell">
 <section class="page" id="teamSelect"><div class="rl130TeamGate"><div class="rl130TeamGateHead"><span class="kicker">ROOKIE LEAGUE · GRID OFICIAL</span><h1>ESCOLHA SUA EQUIPE</h1><p>Antes de entrar no portal, escolha sua equipe para a temporada. Cada equipe pode ter no máximo <b>2 pilotos</b>. Quando as duas vagas forem ocupadas, a equipe ficará indisponível.</p></div><div id="rl130ContractEligibility"></div><div class="rl130TeamGrid" id="rl130TeamGrid"></div><div class="rl130TeamStatus" id="rl130TeamStatus" role="status">Carregando vagas disponíveis…</div></div></section>
-<section class="page active" id="home"><div class="rl105Intro"><div><span class="rl105Eyebrow">● ROOKIE LEAGUE MOTORSPORT</span><h1>RACE <em>CENTER.</em></h1><p>Próxima corrida, tempo real e acesso rápido à liga. Tudo em um só lugar.</p></div><span class="rl105IntroBadge">TEMPORADA OFICIAL</span></div><div class="rl105RaceHero"><div class="heroAside nextRaceAside" id="homeNextRace"><div class="asideTop"><span>AGENDA DA LIGA</span><span>RL MOTORSPORT</span></div><div><div class="nextRaceKicker">PRÓXIMA CORRIDA</div><div class="bigNum nextRaceDate" id="homeNextRaceDate">--/--</div><h3 id="homeNextRaceName">Nenhuma corrida agendada</h3><p id="homeNextRaceInfo">Cadastre uma etapa com data para ela aparecer aqui.</p></div><button class="btn secondary small" onclick="showPage('calendar')">VER CALENDÁRIO →</button></div><section class="rl86CountdownPanel"><span class="rl86Eyebrow">LIGHTS OUT</span><h2>Contagem regressiva</h2><div class="rl86Countdown" id="rl86Countdown"><span>--<small>DIAS</small></span><span>--<small>HORAS</small></span><span>--<small>MIN</small></span><span>--<small>SEG</small></span></div><p id="rl86CountdownInfo">Aguardando próxima etapa</p><button class="btn secondary small" onclick="showPage('calendar')" type="button">VER PRÓXIMA CORRIDA →</button></section></div><div aria-label="Acesso rápido" class="rl105Quick"><button onclick="showPage('championships')" type="button">🏆 <span>Campeonatos</span></button><button onclick="showPage('calendar')" type="button">📅 <span>Calendário</span></button><button onclick="showPage('results')" type="button">🏁 <span>Classificação</span></button><button onclick="showPage('account')" type="button">👤 <span>Minha conta</span></button></div><section aria-label="Live Timing Rookie League" class="rl97Timing rl105Timing" id="rl97HomeTiming"><div class="rl97Top"><div><span class="rl97Eyebrow">ROOKIE LEAGUE · RACE DATA</span><h2><span class="apiLiveDot"></span> LIVE TIMING PRO</h2><p id="apiTimingStatus" role="status">Aguardando dados do servidor…</p></div><div class="rl97TopActions"><span>ATUALIZADO: <b id="apiTimingUpdated">—</b></span><button class="btn secondary small" onclick="refreshLiveTiming(true)" type="button">↻ ATUALIZAR</button><button class="btn secondary small" onclick="showPage('racecenter')" type="button">RACE CENTER ↗</button></div></div><div class="rl97Summary"><div><small>PILOTOS REGISTRADOS</small><strong id="rl97DriverCount">—</strong></div><div><small>SESSÃO</small><strong id="rl97Session">AGUARDANDO</strong></div><div><small>ORIGEM</small><strong>EMPEROR SERVERS</strong></div></div><div class="rl102RaceGrid"><section class="rl102Card"><div class="rl102CardTitle">◈ CIRCUITO <span id="rl102TrackName">Aguardando pista</span></div><div class="rl102Tags" style="margin-top:14px"><span id="rl102OnTrack">0 carros conectados</span><span id="rl102TrackId">—</span></div><p class="rl102Hint" id="rl102MapInfo">Informações do circuito fornecidas pelo servidor.</p></section><section class="rl102Card"><div class="rl102CardTitle">☁ CONDIÇÕES DA PISTA <span>EMPEROR SERVERS</span></div><div class="rl102WeatherGrid"><div><small>AR</small><strong id="rl102Air">—</strong></div><div><small>ASFALTO</small><strong id="rl102Road">—</strong></div><div><small>CLIMA</small><strong id="rl102Condition">—</strong></div><div><small>TEMPO RESTANTE</small><strong id="rl102Remaining">—</strong></div></div><div class="rl102Forecast"><strong>INFORMAÇÕES METEOROLÓGICAS DO SERVIDOR</strong><p id="rl102Forecast">Aguardando condições do servidor…</p><small id="rl102ForecastSource">Fonte: Emperor Servers.</small></div></section></div><section aria-live="polite" class="rl110P1" id="rl110P1Highlight"><div class="rl110P1Label"><span>🏆</span><div><small>NA PONTA</small><strong>P1 · LÍDER ATUAL</strong></div></div><div class="rl110P1Content"><div class="rl110P1Photo" id="rl110P1Photo"><span>🏁</span></div><div class="rl110P1Info"><small>PILOTO EM PRIMEIRO</small><h3 id="rl110P1Name">Aguardando piloto</h3><p id="rl110P1Team">A liderança será destacada quando os dados chegarem.</p></div><div class="rl110P1Stats"><div><small>MELHOR VOLTA</small><strong id="rl110P1Best">—</strong></div><div><small>VOLTAS</small><strong id="rl110P1Laps">—</strong></div></div></div></section><div class="rl97TableScroll"><table class="rl97Table"><thead><tr><th>POS</th><th>PILOTO / EQUIPE</th><th>CARRO</th><th>VOLTA</th><th>ÚLTIMA</th><th>MELHOR</th><th>GAP</th><th>S1</th><th>S2</th><th>S3</th><th>PIT</th><th>VMÁX</th></tr></thead><tbody id="apiTimingRows"><tr><td class="empty" colspan="12">Aguardando a primeira consulta…</td></tr></tbody></table></div><div class="rl97Footer"><span>Dados sujeitos à disponibilidade da API do servidor. Atualização automática a cada 30 segundos.</span></div></section><div class="rl105Bottom"><div><strong>MAIS DA ROOKIE LEAGUE</strong><p>Notícias, pilotos, telemetria e conquistas continuam disponíveis no menu.</p></div><button class="btn secondary small" onclick="showPage('news')" type="button">NOTÍCIAS DO PADDOCK ↗</button></div><div aria-hidden="true" id="rl105LegacyHome" style="display:none!important">
+<section class="page active" id="home"><div class="rl105Intro"><div><span class="rl105Eyebrow">● ROOKIE LEAGUE MOTORSPORT</span><h1>RACE <em>CENTER.</em></h1><p>Próxima corrida, tempo real e acesso rápido à liga. Tudo em um só lugar.</p></div><span class="rl105IntroBadge">TEMPORADA OFICIAL</span></div><div class="rl105RaceHero"><div class="heroAside nextRaceAside" id="homeNextRace"><div class="asideTop"><span>AGENDA DA LIGA</span><span>RL MOTORSPORT</span></div><div><div class="nextRaceKicker">PRÓXIMA CORRIDA</div><div class="bigNum nextRaceDate" id="homeNextRaceDate">--/--</div><h3 id="homeNextRaceName">Nenhuma corrida agendada</h3><p id="homeNextRaceInfo">Cadastre uma etapa com data para ela aparecer aqui.</p></div><button class="btn secondary small" onclick="showPage('calendar')">VER CALENDÁRIO →</button></div><section class="rl86CountdownPanel"><span class="rl86Eyebrow">LIGHTS OUT</span><h2>Contagem regressiva</h2><div class="rl86Countdown" id="rl86Countdown"><span>--<small>DIAS</small></span><span>--<small>HORAS</small></span><span>--<small>MIN</small></span><span>--<small>SEG</small></span></div><p id="rl86CountdownInfo">Aguardando próxima etapa</p><button class="btn secondary small" onclick="showPage('calendar')" type="button">VER PRÓXIMA CORRIDA →</button></section></div><div aria-label="Acesso rápido" class="rl105Quick"><button onclick="showPage('championships')" type="button">🏆 <span>Campeonatos</span></button><button onclick="showPage('calendar')" type="button">📅 <span>Calendário</span></button><button onclick="showPage('results')" type="button">🏁 <span>Classificação</span></button><button onclick="showPage('account')" type="button">👤 <span>Minha conta</span></button></div><section aria-label="Live Timing Rookie League" class="rl97Timing rl105Timing" id="rl97HomeTiming">
+  <header class="rlx-header">
+    <div class="rlx-brand"><span class="rlx-brand-mark">RL<span>/</span>77</span><div><b>ROOKIE LEAGUE</b><small>RACE INTELLIGENCE SYSTEM</small></div></div>
+    <div class="rlx-live"><i class="apiLiveDot"></i><span>LIVE TIMING</span><small id="apiTimingStatus" role="status">Aguardando dados do servidor…</small></div>
+    <div class="rlx-head-actions"><small>DATA FEED <b id="apiTimingUpdated">—</b></small><button onclick="refreshLiveTiming(true)" type="button">⟳ REFRESH</button><button onclick="showPage('racecenter')" type="button">RACE CENTER ↗</button></div>
+  </header>
+  <div class="rlx-session-strip">
+    <div><label>SESSION</label><strong id="rl97Session">AGUARDANDO</strong></div>
+    <div><label>TRACK</label><strong id="rl102TrackName">Aguardando pista</strong></div>
+    <div><label>CONNECTED DRIVERS</label><strong id="rl97DriverCount">—</strong></div>
+    <div><label>SERVER</label><strong>EMPEROR <em>● ONLINE</em></strong></div>
+  </div>
+  <div class="rlx-main-grid">
+    <section class="rlx-leader" id="rl110P1Highlight" aria-live="polite">
+      <div class="rlx-leader-top"><span>LIVE CLASSIFICATION <b>01 / LEADER</b></span><span class="rlx-track-status" id="rl102OnTrack">0 carros conectados</span></div>
+      <div class="rlx-leader-core">
+        <div class="rlx-position">P<span>1</span><small>OVERALL</small></div>
+        <div class="rl110P1Photo rlx-driver-photo" id="rl110P1Photo"><span>🏁</span></div>
+        <div class="rl110P1Info rlx-driver-info"><small>RACE LEADER / PILOTO EM PRIMEIRO</small><h3 id="rl110P1Name">Aguardando piloto</h3><p id="rl110P1Team">A liderança será destacada quando os dados chegarem.</p><div class="rlx-driver-tags"><span>ROOKIE LEAGUE</span><span id="rl102TrackId">TRACK DATA —</span></div></div>
+        <div class="rlx-leader-metrics rl110P1Stats">
+          <div><label>BEST LAP</label><strong id="rl110P1Best">—</strong><small>PERSONAL BEST</small></div>
+          <div><label>LAPS</label><strong id="rl110P1Laps">—</strong><small>COMPLETED</small></div>
+        </div>
+      </div>
+      <div class="rlx-leader-bottom"><span>● LIVE PERFORMANCE</span><span>TRACK CONDITIONS / SERVER DATA</span><span>RL TIMING ENGINE</span></div>
+    </section>
+    <aside class="rlx-track-panel">
+      <div class="rlx-panel-label">TRACK MONITOR <span>◈</span></div>
+      <div class="rlx-track-graphic"><div class="rlx-track-orbit"></div><div class="rlx-track-orbit two"></div><div class="rlx-track-line">RL<span>77</span></div><div class="rlx-track-glow"></div></div>
+      <div class="rlx-track-meta"><div><label>CIRCUIT</label><strong id="rl102MapInfo">Dados da pista do servidor</strong></div><div><label>SESSION CLOCK</label><strong id="rl102Remaining">—</strong></div></div>
+      <div class="rlx-weather">
+        <div><label>AIR</label><strong id="rl102Air">—</strong></div><div><label>TRACK</label><strong id="rl102Road">—</strong></div><div><label>CONDITION</label><strong id="rl102Condition">—</strong></div>
+      </div>
+      <div class="rlx-weather-foot"><span>WEATHER DATA</span><small id="rl102Forecast">Aguardando condições do servidor…</small><small id="rl102ForecastSource">Fonte: Emperor Servers.</small></div>
+    </aside>
+  </div>
+  <div class="rlx-table-heading"><div><span>RACE CONTROL / TIMING</span><h3>Live Classification <i>●</i></h3></div><div class="rlx-table-legend"><span><b>■</b> LIVE DATA</span><span>UPDATE INTERVAL 30 SEC</span></div></div>
+  <div class="rl97TableScroll rlx-classification"><table class="rl97Table"><thead><tr><th>POS</th><th>DRIVER / TEAM</th><th>CAR</th><th>LAP</th><th>LAST</th><th>BEST</th><th>GAP</th><th>S1</th><th>S2</th><th>S3</th><th>PIT</th><th>V-MAX</th></tr></thead><tbody id="apiTimingRows"><tr><td class="empty" colspan="12">Aguardando a primeira consulta…</td></tr></tbody></table></div>
+  <footer class="rlx-footer"><span>ROOKIE LEAGUE MOTORSPORT <b>·</b> RACE INTELLIGENCE</span><span>Dados sujeitos à disponibilidade da API. Atualização automática a cada 30 segundos.</span></footer>
+</section><div class="rl105Bottom"><div><strong>MAIS DA ROOKIE LEAGUE</strong><p>Notícias, pilotos, telemetria e conquistas continuam disponíveis no menu.</p></div><button class="btn secondary small" onclick="showPage('news')" type="button">NOTÍCIAS DO PADDOCK ↗</button></div><div aria-hidden="true" id="rl105LegacyHome" style="display:none!important">
 <div class="hero"><div class="heroMain"><div aria-hidden="true" class="rl77-track"><svg viewbox="0 0 330 310"><path class="rl77-track-shadow" d="M63 260 L44 215 Q35 183 73 166 L122 147 Q151 133 140 103 L126 75 Q118 55 140 41 Q167 22 193 47 L232 84 Q248 101 268 95 Q304 86 307 121 Q311 149 273 164 L240 175 Q211 188 217 214 L226 242 Q235 280 197 286 L142 290 Q95 296 63 260Z"></path><path d="M63 260 L44 215 Q35 183 73 166 L122 147 Q151 133 140 103 L126 75 Q118 55 140 41 Q167 22 193 47 L232 84 Q248 101 268 95 Q304 86 307 121 Q311 149 273 164 L240 175 Q211 188 217 214 L226 242 Q235 280 197 286 L142 290 Q95 296 63 260Z"></path></svg></div><div class="kicker">● PORTAL OFICIAL • ROOKIE LEAGUE MOTORSPORT</div><h1>A CORRIDA<br/>COMEÇA <span>AQUI.</span></h1><p>Campeonatos, resultados, pilotos e conquistas. Acompanhe a história da Rookie League Motorsport.</p><div class="actions"><button class="btn" onclick="showPage('championships')">VER CAMPEONATOS ↗</button><button class="btn secondary" onclick="showPage('hall')">HALL DA FAMA</button><a class="btn secondary" href="https://acstuff.ru/s/q:race/online/join?httpPort=9601&amp;ip=172.233.26.106" rel="noopener noreferrer" target="_blank">JUNTAR AO SERVIDOR ↗</a></div><div class="rl77-hero-foot"><b>RL / 77</b><span>PRECISÃO • COMPETIÇÃO • COMUNIDADE</span></div></div>
 </div>
 <div aria-label="Acesso rápido" class="rl86CommandBar"><div class="rl86CommandTitle"><span class="rl86Pulse"></span><div><strong>CENTRAL DE CORRIDA</strong><small>ACESSO RÁPIDO À LIGA</small></div></div><button onclick="showPage('racecenter')" type="button">🏁 RACE CENTER <span>↗</span></button><button onclick="showPage('telemetry')" type="button">📈 TELEMETRIA <span>↗</span></button><button onclick="showPage('results')" type="button">🏆 RESULTADOS <span>↗</span></button><button onclick="showPage('account')" type="button">♙ CONFIGURAÇÕES <span>↗</span></button></div>
