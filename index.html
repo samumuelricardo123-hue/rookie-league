@@ -2659,7 +2659,82 @@ header .nav .rlAnimatedLogo img{display:block!important;width:100%!important;hei
 #rl97HomeTiming .rl99SectorYellow{background:rgba(255,196,45,.14)!important;color:#ffd45c!important;box-shadow:inset 0 0 0 1px rgba(255,196,45,.28)}
 #rl97HomeTiming .rl99SectorRed{background:rgba(255,75,85,.14)!important;color:#ff858b!important;box-shadow:inset 0 0 0 1px rgba(255,75,85,.27)}
 #rl97HomeTiming .rl99SectorNone{background:rgba(150,160,170,.08)!important;color:#87919b!important}
-</style></head>
+</style>
+<style id="rl-live-timing-f1tv-v2">
+/* V2 visual refinements — scoped exclusively to Live Timing */
+#rl97HomeTiming .rlx-classification{
+  border:1px solid #293a32!important;border-radius:12px!important;
+  background:#09110e!important;overflow:auto!important;
+  box-shadow:0 12px 34px rgba(0,0,0,.22)!important
+}
+#rl97HomeTiming .rl97Table{border-collapse:separate!important;border-spacing:0!important;
+  width:100%!important;min-width:940px!important;font-variant-numeric:tabular-nums}
+#rl97HomeTiming .rl97Table thead th{
+  background:#17291e!important;color:#b7ef75!important;
+  border-bottom:1px solid #344b38!important;padding:13px 11px!important;
+  font-size:10px!important;font-weight:900!important;letter-spacing:.09em!important;
+  text-transform:uppercase;white-space:nowrap
+}
+#rl97HomeTiming .rl97Table tbody tr{
+  background:#0b1410!important;transition:background-color .22s ease,box-shadow .22s ease!important
+}
+#rl97HomeTiming .rl97Table tbody tr:nth-child(even){background:#0e1813!important}
+#rl97HomeTiming .rl97Table tbody tr:hover{
+  background:#17271d!important;box-shadow:inset 3px 0 #b5ff27!important
+}
+#rl97HomeTiming .rl97Table tbody td{
+  padding:12px 11px!important;border-bottom:1px solid #1d2b23!important;
+  color:#c4d0c7!important;font-size:12px!important;white-space:nowrap;
+  transition:background-color .2s ease,color .2s ease!important
+}
+#rl97HomeTiming .rl97Table tbody tr:last-child td{border-bottom:0!important}
+#rl97HomeTiming .rl97Table tbody td:first-child{
+  color:#b5ff27!important;font-weight:900!important;font-size:13px!important
+}
+#rl97HomeTiming .rl97Table tbody td:nth-child(2){
+  min-width:175px;color:#e4eee6!important;font-weight:800!important
+}
+#rl97HomeTiming .rl97Table tbody td:nth-child(6){
+  color:#f2f8f2!important;font-weight:900!important
+}
+#rl97HomeTiming .rl97Table tbody td:nth-child(7){
+  color:#aab9ae!important;font-weight:750!important
+}
+#rl97HomeTiming .rl99Sector{border-radius:6px!important;min-width:66px!important;
+  padding:9px 7px!important;line-height:1.25!important}
+#rl97HomeTiming .rl99Sector small{opacity:.82;letter-spacing:.01em}
+#rl97HomeTiming .rl99SectorPurple,#rl97HomeTiming .rl99SectorGreen,
+#rl97HomeTiming .rl99SectorYellow,#rl97HomeTiming .rl99SectorRed{
+  animation:rlSectorFresh .48s ease-out both
+}
+@keyframes rlSectorFresh{
+  0%{filter:brightness(1.65);transform:translateY(-1px)}
+  100%{filter:brightness(1);transform:translateY(0)}
+}
+/* Animate only a changed row/cell; never flash the full classification */
+#rl97HomeTiming .rlTimingCellChanged{animation:rlTimingCellUpdate .55s ease-out}
+@keyframes rlTimingCellUpdate{
+  0%{background-color:rgba(181,255,39,.16)}
+  100%{background-color:transparent}
+}
+#rl97HomeTiming .rlTimingPositionChanged{animation:rlTimingPositionUpdate .7s ease-out}
+@keyframes rlTimingPositionUpdate{
+  0%{box-shadow:inset 3px 0 #b5ff27;background:#203322}
+  100%{box-shadow:inset 0 0 transparent;background:transparent}
+}
+@media(max-width:760px){
+  #rl97HomeTiming .rl97Table thead th{padding:11px 8px!important}
+  #rl97HomeTiming .rl97Table tbody td{padding:10px 8px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  #rl97HomeTiming .rl97Table tbody tr,#rl97HomeTiming .rl97Table tbody td{transition:none!important}
+  #rl97HomeTiming .rl99SectorPurple,#rl97HomeTiming .rl99SectorGreen,
+  #rl97HomeTiming .rl99SectorYellow,#rl97HomeTiming .rl99SectorRed,
+  #rl97HomeTiming .rlTimingCellChanged,#rl97HomeTiming .rlTimingPositionChanged{animation:none!important}
+}
+</style>
+
+</head>
 <body>
 <div class="entryGate" id="entryGate">
 <div class="entryCard">
@@ -7087,6 +7162,45 @@ async function rlmCreateOffer(){
  catch(e){if(status)status.textContent=e.message||String(e);}
 }
 </script>
+
+<script id="rl-live-timing-row-update-v2">
+(()=>{
+  const root=document.getElementById('rl97HomeTiming');
+  const body=document.getElementById('apiTimingRows');
+  if(!root||!body||body.dataset.rlSmoothUpdateInstalled)return;
+  body.dataset.rlSmoothUpdateInstalled='1';
+  const prior=new WeakMap();
+  const rowText=row=>Array.from(row.cells||[]).map(c=>c.textContent.trim()).join('|');
+  const rowPosition=row=>row.cells?.[0]?.textContent.trim()||'';
+  const observer=new MutationObserver(()=>{
+    body.querySelectorAll('tr').forEach(row=>{
+      if(row.querySelector('.empty')){prior.set(row,rowText(row));return;}
+      const now=rowText(row),old=prior.get(row);
+      if(old&&old!==now){
+        const oldPos=old.split('|')[0],newPos=rowPosition(row);
+        if(oldPos!==newPos){
+          row.classList.remove('rlTimingPositionChanged');
+          void row.offsetWidth;
+          row.classList.add('rlTimingPositionChanged');
+        }
+        Array.from(row.cells||[]).forEach((cell,i)=>{
+          const a=old.split('|')[i],b=cell.textContent.trim();
+          if(a!==b){
+            cell.classList.remove('rlTimingCellChanged');
+            void cell.offsetWidth;
+            cell.classList.add('rlTimingCellChanged');
+            window.setTimeout(()=>cell.classList.remove('rlTimingCellChanged'),650);
+          }
+        });
+      }
+      prior.set(row,now);
+    });
+  });
+  observer.observe(body,{subtree:true,childList:true,characterData:true});
+  body.querySelectorAll('tr').forEach(row=>prior.set(row,rowText(row)));
+})();
+</script>
+
 </body></html>
 <style>/* Perfil sem cabeçalho duplicado: a foto do piloto aparece apenas na carteira Super Licença. */
 #superLicenseProfileContent .rl84DriverTop{display:none!important}
@@ -7474,5 +7588,4 @@ async function rlcSignTeamContract(){
  font-size:9px!important;line-height:1.45!important;text-align:center!important;
 }
 </style>
-
 
