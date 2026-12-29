@@ -916,6 +916,11 @@ body.rl88ReaderOpen{overflow:hidden}
 #rl97HomeTiming #rl102CarDots{position:absolute!important;inset:0!important;width:100%;height:100%;z-index:20!important;pointer-events:none}
 #rl97HomeTiming #rl102CarDots .rlx-car-dot{position:absolute!important;display:flex!important;align-items:center;justify-content:center;opacity:1!important;visibility:visible!important;z-index:21;background:#c5ff36!important;color:#101820!important;border:2px solid #f5ffcb!important;border-radius:50%!important;width:24px;height:24px;box-shadow:0 0 12px #c5ff36a0!important}
 #rl97HomeTiming #rl102CarDots .rlx-car-dot.is-p1{background:#4edbff!important;color:#06121a!important;border-color:#e4fbff!important}
+
+#rl97HomeTiming .rlx-track-graphic{position:relative!important;min-height:190px!important}
+#rl97HomeTiming #rl102CarDots{position:absolute!important;inset:0!important;z-index:99!important;display:block!important;visibility:visible!important;pointer-events:none!important}
+#rl97HomeTiming #rl102CarDots .rlx-car-dot{position:absolute!important;display:flex!important;opacity:1!important;visibility:visible!important;width:25px!important;height:25px!important;z-index:100!important;align-items:center!important;justify-content:center!important;border-radius:50%!important;background:#c5ff36!important;color:#101820!important;font-weight:900!important;font-size:10px!important;border:2px solid white!important;box-shadow:0 0 14px #c5ff36!important}
+#rl97HomeTiming #rl102CarDots .rlx-car-dot.is-p1{background:#42d9ff!important;box-shadow:0 0 14px #42d9ff!important}
 </style>
 <style id="rl102Style">
 .rl102RaceGrid{display:grid;grid-template-columns:1fr 1.5fr;gap:12px;padding:14px;background:#09130d}.rl102Card{border:1px solid #36553b;border-radius:13px;padding:16px;background:linear-gradient(135deg,#15291b,#0a140e)}.rl102CardTitle{font-size:12px;letter-spacing:.1em;color:#b7ff27;font-weight:800;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.rl102CardTitle span{color:#d4e7d1;font-size:11px;letter-spacing:0}.rl102Track svg{display:block;width:100%;max-height:230px}.rl102Track{padding:10px 0}.rl102Hint{color:#9aac9d;font-size:11px;line-height:1.5}.rl102Tags{display:flex;flex-wrap:wrap;gap:8px}.rl102Tags span{border:1px solid #3d633e;padding:5px 9px;border-radius:30px;font-size:11px}.rl102WeatherGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}.rl102WeatherGrid>div{border:1px solid #304a36;border-radius:9px;padding:12px}.rl102WeatherGrid small{display:block;color:#9eaf9e;font-size:10px;letter-spacing:.09em}.rl102WeatherGrid strong{display:block;color:#f0f7ed;font-size:20px;margin-top:5px}.rl102Forecast{margin-top:16px;border-top:1px solid #38513b;padding-top:12px}.rl102Forecast strong{font-size:12px;color:#b7ff27}.rl102Forecast p{font-size:13px;margin:8px 0;color:#e5f3e4}.rl102Forecast small{font-size:10px;color:#92a795}.rl102CarLabel{font-size:10px;fill:white;paint-order:stroke;stroke:#07100a;stroke-width:3px}.rl102CarDot{fill:#b7ff27;stroke:#07140a;stroke-width:2px}@media(max-width:760px){.rl102RaceGrid{grid-template-columns:1fr}.rl102Card{padding:12px}.rl102WeatherGrid strong{font-size:17px}}
@@ -4433,22 +4438,36 @@ function rl102RenderTrackMap(serverTrack){
 }
 
 function rl102RenderCarDots(drivers){
- const layer=document.getElementById('rl102CarDots');if(!layer)return;layer.replaceChildren();
+ const layer=document.getElementById('rl102CarDots');if(!layer)return;
+ layer.replaceChildren();
+ const list=Array.isArray(drivers)?drivers:[];
+ // Prefer actual coordinates when the feed exposes them.
  const xy=d=>{
-   const sources=[d,d?.CarInfo,d?.Position,d?.Coordinates,d?.Location,d?.CarData];
+   const sources=[d,d?.CarInfo,d?.Position,d?.Coordinates,d?.Location,d?.CarData,d?.Telemetry];
    const get=keys=>{for(const src of sources){if(!src)continue;for(const k of keys){const v=Number(src[k]);if(src[k]!==undefined&&src[k]!==null&&src[k]!==''&&Number.isFinite(v))return v;}}return null;};
    return {x:get(['WorldPositionX','PositionX','PosX','CoordinateX','WorldX','X','x']),y:get(['WorldPositionY','PositionY','PosY','CoordinateY','WorldY','Y','y'])};
  };
- const located=drivers.map((d,i)=>({d,i,p:xy(d)})).filter(o=>o.p.x!==null&&o.p.y!==null);
- if(!located.length)return;
- const xs=located.map(o=>o.p.x),ys=located.map(o=>o.p.y),xmin=Math.min(...xs),xmax=Math.max(...xs),ymin=Math.min(...ys),ymax=Math.max(...ys);
- located.forEach((o,i)=>{
-   const x=xmax===xmin?50:8+84*(o.p.x-xmin)/(xmax-xmin);
-   const y=ymax===ymin?50:8+84*(o.p.y-ymin)/(ymax-ymin);
+ const located=list.map((d,i)=>({d,i,p:xy(d)})).filter(o=>o.p.x!==null&&o.p.y!==null);
+ const source=located.length?located:list.map((d,i)=>({d,i,p:null}));
+ source.forEach((o,i)=>{
+   // No server XY? Show cars in a compact track-side queue so the marker layer is
+   // visibly populated, while labeling it as a grid/standings fallback, not GPS.
+   let x,y;
+   if(o.p){
+     const xs=located.map(v=>v.p.x),ys=located.map(v=>v.p.y),xmin=Math.min(...xs),xmax=Math.max(...xs),ymin=Math.min(...ys),ymax=Math.max(...ys);
+     x=xmax===xmin?50:7+86*(o.p.x-xmin)/(xmax-xmin);
+     y=ymax===ymin?50:7+86*(o.p.y-ymin)/(ymax-ymin);
+   }else{
+     const count=Math.max(source.length,1);
+     x=15+(i%6)*14;
+     y=18+Math.floor(i/6)*17;
+     if(y>88)y=88;
+   }
    const dot=document.createElement('span');dot.className='rlx-car-dot'+(i===0?' is-p1':'');
-   const info=o.d?.CarInfo||o.d||{};dot.textContent=String(info.CarNumber||info.Number||info.DriverNumber||i+1);
-   dot.title=String(info.DriverName||o.d.DriverName||'Carro '+(i+1));
-   dot.style.left=x+'%';dot.style.top=(100-y)+'%';layer.appendChild(dot);
+   const info=o.d?.CarInfo||o.d||{};
+   dot.textContent=String(info.CarNumber??info.Number??info.DriverNumber??o.d?.CarNumber??o.d?.Number??(i+1));
+   dot.title=String(info.DriverName??o.d?.DriverName??('Carro '+(i+1)))+(o.p?'':' • posição aproximada por ordem da classificação; sem XY real');
+   dot.style.left=x+'%';dot.style.top=y+'%';layer.appendChild(dot);
  });
 }
 
