@@ -2592,6 +2592,121 @@ header .nav .rlAnimatedLogo img{display:block!important;width:100%!important;hei
 }
 </style>
 
+
+<style id="rl-live-timing-true-digital">
+/* TRUE DIGITAL BROADCAST HUD — visual-only, existing API/data bindings retained */
+.rl97Timing.rl105Timing{
+  --hud-green:#c7ff39;--hud-lime:#83ff00;--hud-cyan:#42f4ff;--hud-ink:#07100b;
+  background:
+    linear-gradient(115deg,rgba(3,12,8,.97),rgba(7,20,13,.94) 52%,rgba(2,9,7,.98)),
+    #050a07!important;
+  border:1px solid rgba(199,255,57,.52)!important;
+  border-radius:5px 18px 5px 18px!important;
+  box-shadow:0 0 0 1px rgba(66,244,255,.08),0 0 35px rgba(131,255,0,.09),
+    inset 0 0 45px rgba(66,244,255,.035)!important;
+  overflow:hidden!important;isolation:isolate;
+}
+.rl97Timing.rl105Timing:before{
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:
+   repeating-linear-gradient(0deg,transparent 0 3px,rgba(170,255,180,.025) 4px),
+   linear-gradient(90deg,rgba(131,255,0,.04) 1px,transparent 1px),
+   linear-gradient(rgba(131,255,0,.035) 1px,transparent 1px);
+  background-size:auto,34px 34px,34px 34px;
+  opacity:.85;
+}
+.rl97Timing.rl105Timing:after{
+  content:"RL // LIVE DATA  •  TELEMETRY INTERFACE";position:absolute;right:20px;top:8px;
+  color:rgba(66,244,255,.42);font:700 8px/1.4 monospace;letter-spacing:.22em;
+  pointer-events:none;
+}
+.rl97Timing .rl97Top{
+  position:relative;border:0!important;border-bottom:1px solid rgba(199,255,57,.22)!important;
+  background:linear-gradient(100deg,rgba(131,255,0,.11),rgba(66,244,255,.035) 55%,transparent)!important;
+  padding:25px 26px 20px!important;
+}
+.rl97Timing .rl97Top:before{
+  content:"";position:absolute;left:0;top:0;bottom:0;width:4px;
+  background:linear-gradient(var(--hud-cyan),var(--hud-green));
+  box-shadow:0 0 18px var(--hud-green);
+}
+.rl97Timing .rl97Eyebrow{font:800 10px monospace!important;letter-spacing:.28em!important;color:var(--hud-cyan)!important}
+.rl97Timing h2{font-weight:950!important;letter-spacing:.08em!important;color:#f4ffe9!important;
+  text-shadow:0 0 12px rgba(199,255,57,.28),0 0 26px rgba(66,244,255,.12)}
+.rl97Timing #apiTimingStatus{font:11px monospace!important;color:#91aa98!important}
+.rl97Timing .rl97TopActions button{background:rgba(6,20,12,.8)!important;border:1px solid rgba(199,255,57,.4)!important;
+  border-radius:3px!important;color:var(--hud-green)!important;font:800 10px monospace!important;
+  box-shadow:inset 0 0 12px rgba(131,255,0,.035)}
+.rl97Timing .rl97Summary{margin:16px 22px!important;gap:1px!important;border:1px solid rgba(66,244,255,.17)!important;
+  background:rgba(66,244,255,.12)!important;border-radius:4px!important}
+.rl97Timing .rl97Summary>div{background:linear-gradient(140deg,#0c1b11,#08110c)!important;
+  position:relative;padding:15px 18px!important}
+.rl97Timing .rl97Summary>div:after{content:"";position:absolute;right:0;top:10px;bottom:10px;width:1px;background:rgba(66,244,255,.2)}
+.rl97Timing .rl97Summary small{font:800 9px monospace!important;letter-spacing:.18em!important;color:#789985!important}
+.rl97Timing .rl97Summary strong{font:900 22px monospace!important;color:var(--hud-green)!important;text-shadow:0 0 14px rgba(199,255,57,.22)}
+.rl97Timing .rl102Card{background:linear-gradient(145deg,rgba(10,25,15,.96),rgba(4,12,8,.98))!important;
+  border:1px solid rgba(66,244,255,.19)!important;border-radius:4px!important;
+  box-shadow:inset 0 0 22px rgba(66,244,255,.025)}
+.rl97Timing .rl102CardTitle{font:900 10px monospace!important;letter-spacing:.16em!important;color:#d8f7d8!important}
+.rl97Timing .rl102CardTitle span{color:var(--hud-cyan)!important;font:700 9px monospace!important}
+.rl97Timing .rl102Tags span{border:1px solid rgba(199,255,57,.32)!important;background:rgba(131,255,0,.07)!important;
+  border-radius:2px!important;color:var(--hud-green)!important;font:800 10px monospace!important}
+.rl97Timing .rl102WeatherGrid>div{background:#07120b!important;border:1px solid rgba(66,244,255,.13)!important;border-radius:3px!important}
+.rl97Timing .rl102WeatherGrid small{color:#6f9680!important;font:800 9px monospace!important;letter-spacing:.16em}
+.rl97Timing .rl102WeatherGrid strong{color:#e8ffe8!important;font:800 17px monospace!important}
+.rl97Timing .rl102Forecast{border-top:1px solid rgba(66,244,255,.15)!important;color:#8cae95!important}
+.rl97Timing .rl110P1{
+  display:grid!important;grid-template-columns:minmax(135px, .7fr) minmax(0,2.5fr)!important;
+  position:relative;overflow:hidden!important;margin:18px 22px!important;padding:0!important;
+  border:1px solid rgba(199,255,57,.52)!important;border-radius:5px!important;
+  background:linear-gradient(100deg,rgba(131,255,0,.14),rgba(7,20,11,.96) 35%,rgba(5,14,9,.98))!important;
+  box-shadow:0 0 26px rgba(131,255,0,.08),inset 0 0 30px rgba(66,244,255,.035)!important;
+}
+.rl97Timing .rl110P1:after{content:"";position:absolute;right:-30px;top:-55px;width:220px;height:220px;
+  border:1px solid rgba(66,244,255,.12);transform:rotate(45deg);pointer-events:none}
+.rl97Timing .rl110P1Label{display:flex!important;flex-direction:column!important;justify-content:center!important;
+  gap:10px!important;padding:22px!important;border-right:1px solid rgba(199,255,57,.22)!important;
+  background:rgba(131,255,0,.055)!important;color:var(--hud-green)!important}
+.rl97Timing .rl110P1Label>span{font-size:26px!important;filter:drop-shadow(0 0 10px rgba(199,255,57,.3))}
+.rl97Timing .rl110P1Label small,.rl97Timing .rl110P1Info small{font:800 9px monospace!important;letter-spacing:.19em!important;color:#7da28a!important}
+.rl97Timing .rl110P1Label strong{font:900 12px monospace!important;letter-spacing:.08em!important;color:var(--hud-green)!important}
+.rl97Timing .rl110P1Content{display:grid!important;grid-template-columns:100px minmax(0,1fr) auto!important;
+  align-items:center!important;gap:18px!important;padding:20px!important}
+.rl97Timing .rl110P1Photo{height:100px!important;width:100px!important;border:1px solid rgba(66,244,255,.3)!important;
+  border-radius:4px!important;background:linear-gradient(145deg,#12251a,#07110b)!important;
+  box-shadow:inset 0 0 24px rgba(66,244,255,.08),0 0 14px rgba(131,255,0,.06)}
+.rl97Timing .rl110P1Info h3{font-weight:950!important;color:#f1fff1!important;letter-spacing:.02em!important;
+  text-shadow:0 0 15px rgba(199,255,57,.15)}
+.rl97Timing .rl110P1Info p{color:#9bb4a1!important;font:11px monospace!important}
+.rl97Timing .rl110P1Stats{display:flex!important;gap:25px!important}
+.rl97Timing .rl110P1Stats>div{padding-left:14px;border-left:1px solid rgba(66,244,255,.2)}
+.rl97Timing .rl110P1Stats small{font:800 9px monospace!important;color:#789985!important;letter-spacing:.15em}
+.rl97Timing .rl110P1Stats strong{font:900 20px monospace!important;color:var(--hud-green)!important;text-shadow:0 0 12px rgba(199,255,57,.2)}
+.rl97Timing .rl97TableScroll{margin:0 22px!important;border:1px solid rgba(66,244,255,.2)!important;border-radius:4px!important;
+  background:rgba(4,12,8,.72)!important;box-shadow:inset 0 0 25px rgba(66,244,255,.025)}
+.rl97Timing .rl97Table{border-spacing:0!important;border-collapse:separate!important}
+.rl97Timing .rl97Table thead th{background:linear-gradient(90deg,#102719,#0b1b12)!important;
+  color:var(--hud-green)!important;font:900 9px monospace!important;letter-spacing:.12em!important;
+  border-bottom:1px solid rgba(199,255,57,.4)!important;padding:14px 12px!important}
+.rl97Timing .rl97Table tbody tr{background:rgba(7,17,11,.9)!important;transition:background .2s,box-shadow .2s}
+.rl97Timing .rl97Table tbody tr:nth-child(even){background:rgba(12,25,16,.94)!important}
+.rl97Timing .rl97Table tbody tr:hover{background:rgba(131,255,0,.09)!important;box-shadow:inset 3px 0 var(--hud-green)}
+.rl97Timing .rl97Table tbody td{color:#a6b8aa!important;font:11px monospace!important;
+  border-bottom:1px solid rgba(66,244,255,.075)!important;padding:15px 12px!important}
+.rl97Timing .rl97Table tbody td:first-child{color:var(--hud-green)!important;font-weight:900!important}
+.rl97Timing .rl97Table tbody tr:first-child td{background:rgba(131,255,0,.045)!important}
+.rl97Timing .rl97Table tbody tr:first-child td:nth-child(6){color:#eaffb4!important;text-shadow:0 0 10px rgba(199,255,57,.18)}
+.rl97Timing .rl97Footer{font:10px monospace!important;color:#718b79!important;padding:15px 22px 22px!important}
+@media(max-width:760px){
+ .rl97Timing .rl110P1{grid-template-columns:1fr!important;margin:12px!important}
+ .rl97Timing .rl110P1Label{flex-direction:row!important;align-items:center!important;border-right:0!important;border-bottom:1px solid rgba(199,255,57,.22)!important}
+ .rl97Timing .rl110P1Content{grid-template-columns:65px minmax(0,1fr)!important;padding:12px!important;gap:12px!important}
+ .rl97Timing .rl110P1Photo{width:65px!important;height:65px!important}
+ .rl97Timing .rl110P1Stats{grid-column:1/-1;justify-content:flex-end}
+ .rl97Timing .rl97TableScroll{margin:0 12px!important}
+}
+</style>
+
 </head>
 <body>
 <div class="entryGate" id="entryGate">
