@@ -2478,6 +2478,120 @@ header .nav .rlAnimatedLogo img{display:block!important;width:100%!important;hei
 @media(max-width:480px){#contracts .rlcMateCard .rl90Avatar{height:112px!important}}
 </style>
 <style>.rlVersionStatus{cursor:pointer;border:1px solid #526c31!important;background:rgba(20,35,16,.72)!important;color:#b8ff54!important;border-radius:22px;padding:10px 13px;font-weight:800;font-size:11px;letter-spacing:.3px;white-space:nowrap}.rlVersionStatus:hover{border-color:#9cff00!important;box-shadow:0 0 12px #9cff0030}.rlVersionStatus #rlVersionBadge{margin-left:5px}</style>
+
+<style id="rl-live-timing-digital-skin">
+/* ROOKIE LEAGUE — DIGITAL BROADCAST LIVE TIMING */
+.rl97Timing, .rl105Timing{
+  --rl-neon:#b7ff32; --rl-cyan:#55e7ff; --rl-panel:#0b1118;
+  --rl-line:rgba(183,255,50,.19); --rl-muted:#8a9aa8;
+  position:relative; isolation:isolate; overflow:hidden;
+  background:radial-gradient(ellipse at 92% 0%,rgba(85,231,255,.09),transparent 32%),
+             radial-gradient(ellipse at 0% 12%,rgba(183,255,50,.08),transparent 30%),
+             linear-gradient(145deg,#070b10 0%,#0b121a 55%,#070a0e 100%) !important;
+  border:1px solid rgba(183,255,50,.27)!important; border-radius:18px!important;
+  box-shadow:0 20px 70px rgba(0,0,0,.38),inset 0 1px rgba(255,255,255,.035)!important;
+  color:#edf5fa!important;
+}
+.rl97Timing:before,.rl105Timing:before{
+  content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;opacity:.22;
+  background-image:linear-gradient(rgba(85,231,255,.055) 1px,transparent 1px),
+                   linear-gradient(90deg,rgba(85,231,255,.055) 1px,transparent 1px);
+  background-size:28px 28px;mask-image:linear-gradient(to bottom,black,transparent 78%);
+}
+.rl97Timing .rl97Top,.rl105Timing .rl97Top{
+  padding:22px 24px!important;border-bottom:1px solid var(--rl-line)!important;
+  background:linear-gradient(90deg,rgba(183,255,50,.055),transparent 60%)!important;
+}
+.rl97Timing .rl97Eyebrow,.rl105Timing .rl97Eyebrow{
+  color:var(--rl-neon)!important;letter-spacing:.2em!important;font-size:10px!important;font-weight:800!important;
+}
+.rl97Timing h2,.rl105Timing h2{
+  color:#f5fbff!important;font-weight:900!important;letter-spacing:.045em!important;
+  text-shadow:0 0 22px rgba(85,231,255,.14);
+}
+.rl97Timing #apiTimingStatus,.rl105Timing #apiTimingStatus{color:#a6b7c5!important;font-size:12px!important}
+.rl97Timing .apiLiveDot,.rl105Timing .apiLiveDot{
+  box-shadow:0 0 0 4px rgba(183,255,50,.12),0 0 12px var(--rl-neon)!important;
+}
+.rl97Timing .rl97TopActions,.rl105Timing .rl97TopActions{gap:9px!important}
+.rl97Timing .rl97TopActions button,.rl105Timing .rl97TopActions button{
+  border:1px solid rgba(183,255,50,.3)!important;background:#111c24!important;color:var(--rl-neon)!important;
+  border-radius:8px!important;font-weight:800!important;letter-spacing:.06em!important;
+}
+.rl97Timing .rl97Summary,.rl105Timing .rl97Summary{
+  gap:1px!important;background:var(--rl-line)!important;border:1px solid var(--rl-line)!important;
+  border-radius:12px!important;overflow:hidden!important;margin:18px 22px!important;
+}
+.rl97Timing .rl97Summary>div,.rl105Timing .rl97Summary>div{
+  background:linear-gradient(145deg,#101923,#0a1016)!important;padding:15px 18px!important;
+}
+.rl97Timing .rl97Summary small,.rl105Timing .rl97Summary small{
+  color:#8295a4!important;font-size:9px!important;letter-spacing:.14em!important;font-weight:800!important;
+}
+.rl97Timing .rl97Summary strong,.rl105Timing .rl97Summary strong{
+  color:var(--rl-neon)!important;font-size:20px!important;text-shadow:0 0 15px rgba(183,255,50,.12);
+}
+.rl97Timing .rl102Card,.rl105Timing .rl102Card{
+  background:linear-gradient(145deg,rgba(16,26,36,.96),rgba(8,13,19,.98))!important;
+  border:1px solid rgba(85,231,255,.15)!important;border-radius:12px!important;
+  box-shadow:inset 0 1px rgba(255,255,255,.025)!important;
+}
+.rl97Timing .rl102CardTitle,.rl105Timing .rl102CardTitle{
+  color:#dceaf3!important;font-size:11px!important;letter-spacing:.12em!important;font-weight:900!important;
+}
+.rl97Timing .rl102CardTitle span,.rl105Timing .rl102CardTitle span{color:var(--rl-cyan)!important}
+.rl97Timing .rl102Tags span,.rl105Timing .rl102Tags span{
+  background:rgba(183,255,50,.07)!important;border:1px solid rgba(183,255,50,.2)!important;
+  color:var(--rl-neon)!important;border-radius:6px!important;font-size:10px!important;
+}
+.rl97Timing .rl102WeatherGrid>div,.rl105Timing .rl102WeatherGrid>div{
+  background:#080e14!important;border:1px solid rgba(85,231,255,.1)!important;border-radius:8px!important;
+}
+.rl97Timing .rl102WeatherGrid small,.rl105Timing .rl102WeatherGrid small{color:#8093a2!important;letter-spacing:.1em!important}
+.rl97Timing .rl102WeatherGrid strong,.rl105Timing .rl102WeatherGrid strong{color:#f0f7fb!important}
+.rl97Timing .rl102Forecast,.rl105Timing .rl102Forecast{
+  border-top:1px solid rgba(85,231,255,.12)!important;color:#9aabba!important;
+}
+.rl97Timing .rl110P1,.rl105Timing .rl110P1{
+  border:1px solid rgba(183,255,50,.3)!important;border-radius:12px!important;
+  background:radial-gradient(ellipse at 10% 50%,rgba(183,255,50,.1),transparent 45%),
+             linear-gradient(120deg,#101a20,#080d12)!important;
+  box-shadow:0 0 30px rgba(183,255,50,.045),inset 0 1px rgba(255,255,255,.03)!important;
+}
+.rl97Timing .rl110P1Label,.rl105Timing .rl110P1Label{color:var(--rl-neon)!important}
+.rl97Timing .rl110P1Info h3,.rl105Timing .rl110P1Info h3{
+  color:#f7fbff!important;font-weight:900!important;text-shadow:0 0 18px rgba(85,231,255,.15);
+}
+.rl97Timing .rl110P1Info small,.rl105Timing .rl110P1Info small{color:#8ca0af!important;letter-spacing:.13em!important}
+.rl97Timing .rl110P1Photo,.rl105Timing .rl110P1Photo{
+  border:1px solid rgba(183,255,50,.35)!important;background:#0a1118!important;
+  box-shadow:0 0 24px rgba(183,255,50,.08)!important;
+}
+.rl97Timing table,.rl105Timing table{border-collapse:separate!important;border-spacing:0 4px!important}
+.rl97Timing thead th,.rl105Timing thead th{
+  background:#101a23!important;color:#8499a8!important;font-size:9px!important;
+  letter-spacing:.12em!important;text-transform:uppercase!important;border-bottom:1px solid var(--rl-line)!important;
+}
+.rl97Timing tbody tr,.rl105Timing tbody tr{background:rgba(13,21,29,.92)!important;transition:background .18s,transform .18s}
+.rl97Timing tbody tr:hover,.rl105Timing tbody tr:hover{background:rgba(183,255,50,.075)!important}
+.rl97Timing tbody td,.rl105Timing tbody td{
+  color:#dbe7ee!important;border-top:1px solid rgba(255,255,255,.025)!important;
+  border-bottom:1px solid rgba(255,255,255,.025)!important;font-variant-numeric:tabular-nums;
+}
+.rl97Timing tbody tr:first-child td,.rl105Timing tbody tr:first-child td{
+  color:#f5fbff!important;background:rgba(183,255,50,.035)!important;
+}
+.rl97Timing tbody tr:first-child td:first-child,.rl105Timing tbody tr:first-child td:first-child{
+  color:var(--rl-neon)!important;font-weight:900!important;
+}
+.rl97Timing .rl97Hint,.rl105Timing .rl97Hint{color:#7f93a2!important}
+@media(max-width:700px){
+ .rl97Timing .rl97Top,.rl105Timing .rl97Top{padding:16px!important}
+ .rl97Timing .rl97Summary,.rl105Timing .rl97Summary{margin:12px!important}
+ .rl97Timing .rl97Summary strong,.rl105Timing .rl97Summary strong{font-size:16px!important}
+}
+</style>
+
 </head>
 <body>
 <div class="entryGate" id="entryGate">
@@ -7226,148 +7340,5 @@ async function rlcSignTeamContract(){
  min-height:14px;margin:7px 2px 0!important;color:#9fb4c9!important;
  font-size:9px!important;line-height:1.45!important;text-align:center!important;
 }
-
-/* RL LIVE TIMING BROADCAST REDESIGN — visual skin, original API/JS preserved */
-#rl97HomeTiming.rl97Timing{
-  --rl-broadcast-lime:#baff00; --rl-broadcast-bg:#050705;
-  margin:26px 0 34px!important;border:1px solid #526a2a!important;
-  border-radius:16px!important;background:#050705!important;overflow:hidden;
-  box-shadow:0 18px 55px #0009,0 0 0 1px #baff0010!important;
-}
-#rl97HomeTiming .rl97Top{
-  padding:22px 25px!important;min-height:100px;
-  background:linear-gradient(110deg,#10170d 0%,#080b08 65%,#141d0c 100%)!important;
-  border-bottom:1px solid #34451e;
-}
-#rl97HomeTiming .rl97Eyebrow{color:#baff00!important;letter-spacing:.22em!important;font-size:10px!important}
-#rl97HomeTiming .rl97Top h2{font-size:clamp(24px,3.2vw,34px)!important;letter-spacing:.035em;font-weight:950!important;color:#f3f7ef!important}
-#rl97HomeTiming .rl97Top p{font-size:11px!important;color:#9ca99a!important}
-#rl97HomeTiming .rl97TopActions>span{color:#a6b09f!important;font-size:9px!important;letter-spacing:.13em}
-#rl97HomeTiming .rl97TopActions .btn{border:1px solid #52672b!important;background:#0a1008!important;color:#d9e5d3!important;border-radius:5px!important;font-size:10px!important;letter-spacing:.08em}
-#rl97HomeTiming .rl97TopActions .btn:hover{background:#baff00!important;color:#050705!important}
-#rl97HomeTiming .rl97Summary{background:#080b07!important;border-top:1px solid #29371b!important;border-bottom:1px solid #34451e!important}
-#rl97HomeTiming .rl97Summary>div{padding:14px 20px!important;border-color:#29371b!important}
-#rl97HomeTiming .rl97Summary small{font-size:9px!important;letter-spacing:.16em!important;color:#85917f!important}
-#rl97HomeTiming .rl97Summary strong{font-size:16px!important;font-weight:900!important;color:#eaf1e5!important}
-#rl97HomeTiming .rl102RaceGrid{gap:12px!important;padding:14px 15px 0}
-#rl97HomeTiming .rl102Card{background:#0a0e09!important;border:1px solid #29391d!important;border-radius:8px!important}
-#rl97HomeTiming .rl110P1{margin:14px 15px!important;padding:12px 16px!important;border-radius:9px!important;
-  grid-template-columns:130px minmax(0,1fr)!important;background:linear-gradient(105deg,#11190b,#080b08 72%)!important;
-  border:1px solid #4c6525!important;box-shadow:inset 0 0 0 1px #baff0008!important}
-#rl97HomeTiming .rl110P1Label{border-color:#34451e!important}
-#rl97HomeTiming .rl110P1Label strong{color:#baff00!important;font-size:12px!important}
-#rl97HomeTiming .rl110P1Photo{width:72px!important;height:72px!important;min-width:72px!important;border-radius:6px!important;border:1px solid #baff00!important}
-#rl97HomeTiming .rl110P1Info h3{font-size:23px!important;font-weight:950!important}
-#rl97HomeTiming .rl110P1Stats strong{font-size:17px!important;color:#baff00!important}
-#rl97HomeTiming .rl97TableScroll{padding:0 14px 12px!important;scrollbar-width:thin;scrollbar-color:#8ebd21 #10150c}
-#rl97HomeTiming .rl97Table{min-width:1120px!important;border-collapse:separate!important;border-spacing:0!important;background:#050705!important}
-#rl97HomeTiming .rl97Table thead th{padding:13px 11px!important;background:#11170d!important;color:#9ba693!important;
-  border-bottom:1px solid #52672b!important;font-size:9px!important;letter-spacing:.16em!important;font-weight:900!important}
-#rl97HomeTiming .rl97Table tbody tr{background:#070907!important;transition:background .14s ease}
-#rl97HomeTiming .rl97Table tbody tr:nth-child(even){background:#0b0e0a!important}
-#rl97HomeTiming .rl97Table tbody tr:hover{background:#17200d!important}
-#rl97HomeTiming .rl97Table tbody td{padding:10px 11px!important;border-bottom:1px solid #222d1a!important;
-  color:#e3e9df!important;font-size:11px!important;font-weight:650!important;vertical-align:middle!important}
-#rl97HomeTiming .rl97Table tbody td:first-child{width:48px!important;text-align:center!important;font-size:15px!important;font-weight:1000!important;color:#dbe5d6!important}
-#rl97HomeTiming .rl97Table tbody tr:nth-child(1) td:first-child{background:#baff00!important;color:#061000!important}
-#rl97HomeTiming .rl97Table tbody tr:nth-child(2) td:first-child{background:#cbd2d5!important;color:#111!important}
-#rl97HomeTiming .rl97Table tbody tr:nth-child(3) td:first-child{background:#d38a3a!important;color:#160d04!important}
-#rl97HomeTiming .rl97Table .rl98Driver{gap:9px!important;min-width:195px!important}
-#rl97HomeTiming .rl97Table .rl98Avatar{width:30px!important;height:30px!important;min-width:30px!important;border-radius:4px!important;border:1px solid #3a4c27!important}
-#rl97HomeTiming .rl97Table .rl98Driver strong{font-size:11px!important;font-weight:900!important;color:#f4f8ef!important}
-#rl97HomeTiming .rl97Table .rl98Driver small{font-size:9px!important;color:#8d9a85!important;margin-top:2px}
-#rl97HomeTiming .rl97Table td.count{color:#baff00!important;font-weight:950!important}
-#rl97HomeTiming .rl97Table td:nth-child(7){color:#baff00!important;font-weight:900!important}
-#rl97HomeTiming .rl97Table td.rl99Sector{font-size:10px!important;color:#bfcab8!important}
-#rl97HomeTiming .rl97Table td.rl99Sector b{color:#baff00!important}
-#rl97HomeTiming .rl97Footer{margin:0 14px!important;padding:12px 4px!important;border-top:1px solid #29371b!important;color:#7f8c78!important;font-size:9px!important;letter-spacing:.04em}
-#rl97HomeTiming .apiLiveDot{background:#baff00!important;box-shadow:0 0 12px #baff00!important}
-@media(max-width:680px){
- #rl97HomeTiming .rl97Top{padding:16px!important}
- #rl97HomeTiming .rl97Summary>div{padding:10px!important}
- #rl97HomeTiming .rl110P1{grid-template-columns:1fr!important}
- #rl97HomeTiming .rl110P1Label{flex-direction:row!important;border-right:0!important;border-bottom:1px solid #34451e!important;padding:0 0 9px!important}
-}
-
-
-/* RL LIVE TIMING — PREMIUM BROADCAST POLISH v2 */
-#rl97HomeTiming.rl97Timing{
-  position:relative!important; isolation:isolate;
-  background:#030503!important;
-  border:1px solid rgba(186,255,0,.38)!important;
-  box-shadow:0 24px 70px rgba(0,0,0,.48),inset 0 1px rgba(255,255,255,.025)!important;
-}
-#rl97HomeTiming.rl97Timing:before{
-  content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;
-  background:radial-gradient(ellipse at 0 0,rgba(186,255,0,.09),transparent 36%),
-             linear-gradient(135deg,transparent 65%,rgba(186,255,0,.035));
-}
-#rl97HomeTiming .rl97Top{
-  position:relative!important;display:flex!important;align-items:center!important;
-  gap:24px!important;padding:22px 24px!important;
-}
-#rl97HomeTiming .rl97Top:after{
-  content:"";position:absolute;left:0;bottom:0;width:100%;height:2px;
-  background:linear-gradient(90deg,#baff00 0%,#baff00 24%,#34451e 24%,transparent 100%);
-}
-#rl97HomeTiming .rl97Top h2{line-height:1.05!important;text-transform:uppercase!important}
-#rl97HomeTiming .rl97TopActions{margin-left:auto!important;display:flex!important;align-items:center!important;gap:9px!important}
-#rl97HomeTiming .rl97TopActions>span{
-  display:inline-flex!important;align-items:center!important;gap:7px!important;
-  padding:8px 12px!important;border:1px solid #354522!important;border-radius:30px!important;
-  background:#080c06!important;
-}
-#rl97HomeTiming .rl97Summary{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important}
-#rl97HomeTiming .rl97Summary>div{position:relative!important;min-width:0!important}
-#rl97HomeTiming .rl97Summary>div:after{
-  content:"";position:absolute;right:0;top:22%;height:56%;width:1px;background:#29351e;
-}
-#rl97HomeTiming .rl97Summary>div:last-child:after{display:none}
-#rl97HomeTiming .rl97Summary strong{display:block!important;margin-top:5px!important;white-space:nowrap!important}
-#rl97HomeTiming .rl102RaceGrid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
-#rl97HomeTiming .rl102Card{padding:15px!important;position:relative!important;overflow:hidden!important}
-#rl97HomeTiming .rl102Card:before{
-  content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:#baff00;opacity:.65
-}
-#rl97HomeTiming .rl102Card small{letter-spacing:.12em!important;text-transform:uppercase!important}
-#rl97HomeTiming .rl102Card strong{font-variant-numeric:tabular-nums!important}
-#rl97HomeTiming .rl110P1{
-  position:relative!important;overflow:hidden!important;
-  background:linear-gradient(100deg,#121b0b 0%,#090d07 50%,#060806 100%)!important;
-}
-#rl97HomeTiming .rl110P1:after{
-  content:"P1";position:absolute;right:-9px;top:-24px;font-size:105px;font-weight:1000;
-  line-height:1;color:rgba(186,255,0,.045);font-style:italic;pointer-events:none
-}
-#rl97HomeTiming .rl110P1Photo{object-fit:cover!important;box-shadow:0 0 0 3px #11170b,0 0 0 4px #baff00!important}
-#rl97HomeTiming .rl110P1Info h3{letter-spacing:-.025em!important}
-#rl97HomeTiming .rl110P1Stats{position:relative!important;z-index:1}
-#rl97HomeTiming .rl97TableScroll{overflow-x:auto!important}
-#rl97HomeTiming .rl97Table thead{position:sticky!important;top:0!important;z-index:3!important}
-#rl97HomeTiming .rl97Table thead th:first-child{border-radius:5px 0 0 0!important}
-#rl97HomeTiming .rl97Table thead th:last-child{border-radius:0 5px 0 0!important}
-#rl97HomeTiming .rl97Table tbody tr{position:relative!important}
-#rl97HomeTiming .rl97Table tbody tr:nth-child(1){background:linear-gradient(90deg,rgba(186,255,0,.075),#070907 38%)!important}
-#rl97HomeTiming .rl97Table tbody tr:nth-child(1) td:first-child{box-shadow:inset 3px 0 #baff00!important}
-#rl97HomeTiming .rl97Table tbody tr:nth-child(2) td:first-child{box-shadow:inset 3px 0 #cbd2d5!important}
-#rl97HomeTiming .rl97Table tbody tr:nth-child(3) td:first-child{box-shadow:inset 3px 0 #d38a3a!important}
-#rl97HomeTiming .rl97Table tbody td{font-variant-numeric:tabular-nums!important}
-#rl97HomeTiming .rl97Table .rl98Driver{align-items:center!important}
-#rl97HomeTiming .rl97Table .rl98Avatar{object-fit:cover!important;box-shadow:0 2px 8px #0008!important}
-#rl97HomeTiming .rl97Table td:nth-child(7){font-weight:950!important;text-shadow:0 0 12px #baff0020}
-#rl97HomeTiming .rl97Table tbody tr:hover td{border-bottom-color:#52672b!important}
-#rl97HomeTiming .rl97Footer{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important}
-#rl97HomeTiming .rl97Footer:after{content:"ROOKIE LEAGUE • MOTORSPORT";color:#baff00;letter-spacing:.14em;font-weight:800}
-@media(max-width:850px){
- #rl97HomeTiming .rl102RaceGrid{grid-template-columns:1fr!important}
- #rl97HomeTiming .rl97Summary{grid-template-columns:repeat(2,minmax(0,1fr))!important}
- #rl97HomeTiming .rl97Top{flex-wrap:wrap!important}
- #rl97HomeTiming .rl97TopActions{margin-left:0!important}
-}
-@media(prefers-reduced-motion:no-preference){
- #rl97HomeTiming .rl97Table tbody tr{animation:rlTimingRowIn .24s ease both}
- @keyframes rlTimingRowIn{from{opacity:.7;transform:translateY(2px)}to{opacity:1;transform:translateY(0)}}
-}
-
 </style>
 
