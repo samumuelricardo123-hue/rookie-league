@@ -1083,7 +1083,7 @@ input,textarea,select{border-radius:11px!important;max-width:100%}input:focus,te
  .sectionHead{align-items:flex-start;flex-wrap:wrap}
 }
 @media(max-width:470px){.cards{grid-template-columns:1fr}#home .rl105Quick{gap:9px}#home .rl105Quick button{gap:7px;font-size:11px}#home .rl102WeatherGrid{gap:7px}#home .rl102WeatherGrid>div{padding:9px}#home .rl97Summary>div{min-width:0}#home .rl97Summary strong{overflow-wrap:anywhere}body>header .logo{font-size:13px}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important}}
+
 
 /* V109: destacar somente os três primeiros colocados na tabela completa */
 .rlChampStandings tbody tr.rlChampTopThree{background:linear-gradient(90deg,#b5ff0017,#b5ff0008 58%,#ffffff05);box-shadow:inset 4px 0 0 #a9e84a}
@@ -2671,7 +2671,7 @@ header .nav .rlAnimatedLogo img{display:block!important;width:100%!important;hei
 @keyframes rlx-track-beacon{0%,100%{opacity:.65;box-shadow:0 0 9px 2px #c7ff3635}50%{opacity:1;box-shadow:0 0 20px 6px #c7ff3670}}
 @keyframes rlx-logo-flicker{0%,96%,100%{opacity:1}97%{opacity:.75}98%{opacity:1}}
 @keyframes rlx-row-in{from{opacity:.3;transform:translateX(5px)}to{opacity:1;transform:translateX(0)}}
-@media(prefers-reduced-motion:reduce){#rl97HomeTiming *,#rl97HomeTiming *:before,#rl97HomeTiming *:after{animation:none!important;transition:none!important}}
+}
 </style>
 
 <style id="rl99-sector-colors">
@@ -2759,6 +2759,14 @@ header .nav .rlAnimatedLogo img{display:block!important;width:100%!important;hei
 }
 </style>
 
+<style id="rl102-hide-car-track-markers">
+/* Remove somente as bolinhas/indicadores de carros sobre o traçado no Track Monitor. */
+#rl97HomeTiming #rl102CarDots,
+#rl97HomeTiming #rl102CarDots .rlx-car-dot {
+  display: none !important;
+  visibility: hidden !important;
+}
+</style>
 </head>
 <body>
 <div class="entryGate" id="entryGate">
@@ -7290,6 +7298,17 @@ async function rlmCreateOffer(){
 })();
 </script>
 
+
+<style id="rl97-animation-accessibility-fix">
+/* Keep live-timing motion intact on desktop; only disable nonessential smooth scrolling for reduced-motion users. */
+@media (prefers-reduced-motion: reduce) {
+  #rl97HomeTiming { scroll-behavior: auto !important; }
+  #rl97HomeTiming .rlx-driver-photo { transition: none !important; }
+}
+/* Predictable, browser-native animation timing for the timing panel. */
+#rl97HomeTiming .rlx-track-orbit { animation-timing-function: linear !important; }
+#rl97HomeTiming .rlx-track-orbit.two { animation-timing-function: linear !important; }
+</style>
 </body></html>
 <style>/* Perfil sem cabeçalho duplicado: a foto do piloto aparece apenas na carteira Super Licença. */
 #superLicenseProfileContent .rl84DriverTop{display:none!important}
