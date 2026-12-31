@@ -4392,10 +4392,14 @@ function rl99SplitValues(driver){
  return values;
 }
 function rl99SplitDelta(value,best){
- if(!Number.isFinite(value)||!Number.isFinite(best))return '—';
- const delta=value-best;if(delta<=0)return '—';
- const seconds=delta>1e9?delta/1e9:delta>1e5?delta/1000:delta;
- return '+'+seconds.toFixed(3);
+ if(!Number.isFinite(value)||!Number.isFinite(best)||value<=0||best<=0)return '—';
+ // Normaliza cada parcial com a mesma escala usada na exibição dos tempos.
+ // A API pode entregar segundos, milissegundos ou ticks de alta resolução;
+ // converter apenas a diferença bruta causava valores enormes (ex.: +529800 s).
+ const toSeconds=n=>n>1e9?n/1e9:n>1e5?n/1000:n;
+ const delta=toSeconds(value)-toSeconds(best);
+ if(!Number.isFinite(delta)||delta<=0)return '—';
+ return '+'+delta.toFixed(3);
 }
 function renderLiveTimingRows(payload){
  const rows=rl99Drivers(payload),target=document.getElementById('apiTimingRows');if(!target)return;
