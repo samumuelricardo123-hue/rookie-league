@@ -4438,7 +4438,11 @@ function renderLiveTimingRows(payload){
  };
  extraText('rlxLeaderLastLap',rlFormatLastLap(rawLastLap));
  const second=rows[1],secondBest=second?bestTicks(second):Infinity;
- extraText('rlxLeaderGapP2',Number.isFinite(leaderBest)&&Number.isFinite(secondBest)?(secondBest-leaderBest>0?'+'+(secondBest-leaderBest).toFixed(3)+' s':'—'):'—');
+ // GAP TO P2: BestLap pode vir em segundos, ms ou ticks Emperor (1e9 unidades/seg).
+ const rlGapSeconds=value=>{const n=Number(value);if(!Number.isFinite(n)||n<=0)return NaN;return n>1e9?n/1e9:n>1e5?n/1000:n;};
+ const gapP2Seconds=Number.isFinite(leaderBest)&&Number.isFinite(secondBest)?rlGapSeconds(secondBest)-rlGapSeconds(leaderBest):NaN;
+ // Se a diferença não for plausível como tempo de volta, não exibir número bruto enganoso.
+ extraText('rlxLeaderGapP2',Number.isFinite(gapP2Seconds)&&gapP2Seconds>0&&gapP2Seconds<600?'+'+gapP2Seconds.toFixed(3)+' s':'—');
  extraText('rlxLeaderGap','GAP TO P1 — líder');
 if(p1Best)p1Best.textContent=rl99Time(rl99CarData(leader).BestLap??leader.BestLap);
  const p1Laps=document.getElementById('rl110P1Laps');if(p1Laps)p1Laps.textContent=String(leader.TotalNumLaps??leader.Laps??'—');
