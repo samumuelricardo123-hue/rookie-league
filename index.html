@@ -3,7 +3,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/>
-<title>Rookie League Motorsport — Racing Experience V107 alpha</title>
+<title>Rookie League Motorsport — Racing Experience V108 alpha</title>
 <style>
 :root{--bg:#080d0b;--panel:#111916;--panel2:#17211c;--line:#29372f;--green:#a6ff00;--green2:#65c900;--text:#f2f7f1;--muted:#9aa99e;--red:#ff5757;--gold:#ffc857}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#1d351f 0,transparent 48%),var(--bg);color:var(--text);font:15px/1.5 Inter,Segoe UI,Arial,sans-serif}
@@ -2801,6 +2801,191 @@ header .nav .rlAnimatedLogo img{display:block!important;width:100%!important;hei
   }
 }
 </style>
+
+<style id="rl-visual-upgrade-home-racecenter-v1">
+/* Rookie League — refinamento visual da Home e Race Center */
+#home .rl105Intro{position:relative;padding:clamp(22px,3.5vw,38px);margin:12px 0 18px;border:1px solid #456437;border-radius:20px;overflow:hidden;background:radial-gradient(ellipse at 88% 12%,#a6ff0025,transparent 38%),linear-gradient(115deg,#17251a 0%,#0c130e 72%);box-shadow:0 18px 45px #0005}
+#home .rl105Intro:after{content:"ROOKIE LEAGUE";position:absolute;right:-10px;bottom:-27px;font-size:clamp(48px,9vw,115px);font-weight:1000;letter-spacing:-5px;color:#b9ff4b08;pointer-events:none;white-space:nowrap}
+#home .rl105Intro>div{position:relative;z-index:1}
+#home .rl105Intro h1{font-size:clamp(34px,5.5vw,66px);letter-spacing:-2.5px;line-height:.98;margin:12px 0}
+#home .rl105Intro h1 em{font-style:normal;color:#b9ff4b;text-shadow:0 0 24px #a6ff0026}
+#home .rl105Intro p{max-width:680px;color:#bdc9bf;font-size:clamp(13px,1.5vw,16px);line-height:1.65}
+#home .rl105IntroBadge{align-self:flex-start;padding:9px 13px;border:1px solid #b9ff4b45;border-radius:7px;background:#a6ff0010;color:#b9ff4b;font-size:10px;letter-spacing:1.6px;font-weight:900}
+#home .rl105RaceHero{gap:15px}
+#home .rl105RaceHero>.nextRaceAside{position:relative;overflow:hidden;background:radial-gradient(circle at 90% 0%,#a6ff0030,transparent 50%),linear-gradient(145deg,#1a2c1e,#101711)!important;border-color:#55763d!important;box-shadow:0 15px 35px #0004}
+#home .rl105RaceHero>.nextRaceAside:after{content:"01";position:absolute;right:14px;bottom:-24px;font-size:110px;font-weight:1000;color:#b9ff4b0b;pointer-events:none}
+#home .rl105RaceHero>.rl86CountdownPanel{position:relative;overflow:hidden;background:radial-gradient(circle at 100% 0%,#ffffff0a,transparent 45%),linear-gradient(145deg,#17251c,#101912)!important;border-color:#344b3b!important;box-shadow:0 15px 35px #0004}
+#home .rl86CountdownPanel h2{font-size:clamp(20px,2.5vw,28px);letter-spacing:-.6px}
+#home .rl86Countdown>span{padding:13px 7px;border:1px solid #3b503c;border-radius:10px;background:linear-gradient(180deg,#18251b,#0b110d);box-shadow:inset 0 1px #ffffff08}
+#home .rl86Countdown>span:first-child{border-color:#8ebd4a55}
+#home .rl86Countdown>span:not(:first-child){color:#e4eee5}
+#home .rl86Countdown small{display:block;margin-top:5px;color:#8d9d90;font-size:9px;letter-spacing:1.4px}
+#home .rl105Quick{gap:10px;margin:15px 0 20px}
+#home .rl105Quick button{position:relative;overflow:hidden;border:1px solid #304638;border-radius:12px;background:linear-gradient(145deg,#16231a,#0c130e);padding:16px 15px;box-shadow:0 7px 20px #0003;transition:transform .18s,border-color .18s,background .18s}
+#home .rl105Quick button:hover{transform:translateY(-3px);border-color:#91c94f;background:linear-gradient(145deg,#203222,#101912)}
+#home .rl105Quick button span{font-weight:800;letter-spacing:.2px}
+#home .rl105Timing{border-radius:16px;overflow:hidden;border:1px solid #334a37;box-shadow:0 12px 30px #0003}
+#racecenter .rlRaceLiveBanner{border:1px solid #5a783f!important;border-radius:16px!important;background:radial-gradient(ellipse at 90% 0%,#a6ff0023,transparent 40%),linear-gradient(115deg,#17251a,#0c130e)!important;box-shadow:0 12px 30px #0004}
+#racecenter .rlRaceLiveBanner h2{letter-spacing:-.8px}
+#racecenter .rlRaceIntroMark{border:1px solid #b9ff4b40!important;background:#a6ff0010!important;color:#b9ff4b!important;border-radius:10px!important}
+#racecenter .rlRaceSectionHead{padding:4px 0 12px}
+#racecenter .rlRaceSectionHead h2{font-size:clamp(20px,2.5vw,28px);letter-spacing:-.7px}
+#racecenter .rlRaceEventCard{position:relative;overflow:hidden;min-height:180px;padding:18px;background:radial-gradient(circle at 100% 0%,#a6ff0010,transparent 42%),linear-gradient(150deg,#17251b,#0b130e);border-color:#344b3b;border-radius:16px;box-shadow:0 9px 24px #0003}
+#racecenter .rlRaceEventCard:before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:#b9ff4b;opacity:.45;transition:opacity .18s}
+#racecenter .rlRaceEventCard:hover:before,#racecenter .rlRaceEventCard.selected:before{opacity:1}
+#racecenter .rlRaceEventCard:hover,#racecenter .rlRaceEventCard.selected{box-shadow:0 14px 34px #0006,0 0 0 1px #b9ff4b20}
+#racecenter .rlRaceEventCard h3{font-size:18px;letter-spacing:-.3px}
+#racecenter .rlRaceEventCard p{line-height:1.55}
+#racecenter .rlRaceOverview>div{border-radius:12px!important;background:linear-gradient(145deg,#17251b,#0b130e)!important;border-color:#344b3b!important}
+#racecenter .rlRaceDetailStats>div{border-radius:12px!important;background:linear-gradient(145deg,#17251b,#0b130e)!important}
+#racecenter .rlRaceTrackFeature{border-radius:15px!important;border-color:#3a513c!important;background:linear-gradient(145deg,#142019,#0b130e)!important}
+#racecenter input,#racecenter select{border-color:#3a513c!important;background:#0b130e!important}
+@media(max-width:620px){
+ #home .rl105Intro{padding:22px 18px;border-radius:15px}
+ #home .rl105Intro h1{letter-spacing:-1.5px}
+ #home .rl105RaceHero{gap:10px}
+ #home .rl86Countdown>span{padding:10px 3px}
+ #home .rl105Quick button{border-radius:10px}
+ #racecenter .rlRaceEventCard{min-height:unset;padding:15px}
+}
+</style>
+
+
+<style id="rl-pilots-digital-photo-focus-v1">
+/* Pilot directory — digital motorsport cards with portrait-first composition */
+#pilots .pilot-card,#pilots .driver-card,#pilots .rlPilotCard,
+#drivers .pilot-card,#drivers .driver-card,#drivers .rlPilotCard,
+.pilots-grid .pilot-card,.pilots-grid .driver-card,.rl-pilots-grid .rlPilotCard{
+ position:relative;isolation:isolate;overflow:hidden;border:1px solid #3b543d!important;
+ border-radius:16px!important;background:radial-gradient(ellipse at 90% 0%,#a6ff0017,transparent 45%),linear-gradient(150deg,#17251b,#0b130e)!important;
+ box-shadow:0 12px 28px #0004;transition:transform .2s,border-color .2s,box-shadow .2s
+}
+#pilots .pilot-card:hover,#pilots .driver-card:hover,#pilots .rlPilotCard:hover,
+#drivers .pilot-card:hover,#drivers .driver-card:hover,#drivers .rlPilotCard:hover,
+.pilots-grid .pilot-card:hover,.pilots-grid .driver-card:hover,.rl-pilots-grid .rlPilotCard:hover{
+ transform:translateY(-4px);border-color:#b9ff4b!important;box-shadow:0 18px 38px #0006,0 0 0 1px #b9ff4b22
+}
+#pilots .pilot-card img,#pilots .driver-card img,#pilots .rlPilotCard img,
+#drivers .pilot-card img,#drivers .driver-card img,#drivers .rlPilotCard img,
+.pilots-grid .pilot-card img,.pilots-grid .driver-card img,.rl-pilots-grid .rlPilotCard img{
+ display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center 20%;
+ border-radius:0!important;border:0!important;background:#101810
+}
+#pilots .pilot-card img:only-child,#drivers .pilot-card img:only-child{aspect-ratio:4/5}
+#pilots .pilot-card h3,#pilots .driver-card h3,#pilots .rlPilotCard h3,
+#drivers .pilot-card h3,#drivers .driver-card h3,#drivers .rlPilotCard h3,
+.pilots-grid .pilot-card h3,.pilots-grid .driver-card h3,.rl-pilots-grid .rlPilotCard h3{
+ font-weight:900;letter-spacing:-.45px;color:#f0f7ef
+}
+#pilots .pilot-card h3:after,#pilots .driver-card h3:after,#drivers .pilot-card h3:after{
+ content:"";display:block;width:34px;height:2px;margin-top:8px;background:#b9ff4b;box-shadow:0 0 10px #b9ff4b55
+}
+#pilots .pilot-card .badge,#pilots .driver-card .badge,#drivers .pilot-card .badge,
+.pilots-grid .pilot-card .badge,.rl-pilots-grid .rlPilotCard .badge{
+ border:1px solid #b9ff4b40!important;background:#a6ff0010!important;color:#b9ff4b!important;
+ text-transform:uppercase;letter-spacing:1px;font-weight:800
+}
+#pilots .pilot-card .pilot-number,#drivers .pilot-card .pilot-number,
+.pilots-grid .pilot-card .pilot-number{font-weight:1000;color:#b9ff4b;text-shadow:0 0 16px #a6ff0028}
+#pilots .pilot-card .pilot-info,#pilots .driver-card .pilot-info,#drivers .pilot-card .pilot-info,
+.pilots-grid .pilot-card .pilot-info,.rl-pilots-grid .rlPilotCard .pilot-info{padding:15px 16px}
+#pilots .pilot-card button,#pilots .driver-card button,#drivers .pilot-card button,
+.pilots-grid .pilot-card button,.rl-pilots-grid .rlPilotCard button{
+ border:1px solid #587640!important;background:linear-gradient(135deg,#b9ff4b,#80b932)!important;color:#10170e!important;
+ border-radius:8px!important;font-weight:900;letter-spacing:.4px
+}
+/* Profile panels: stronger portrait emphasis while retaining responsive image dimensions */
+#pilot-profile img,#driver-profile img,.pilot-profile img,.driver-profile img{
+ object-fit:cover;object-position:center 18%;border:1px solid #91c94f55!important;
+ box-shadow:0 0 0 5px #a6ff000b,0 16px 35px #0005
+}
+#pilot-profile,#driver-profile,.pilot-profile,.driver-profile{
+ background:radial-gradient(ellipse at 0% 0%,#a6ff0010,transparent 40%),linear-gradient(145deg,#142019,#0b130e)
+}
+@media(max-width:620px){
+ #pilots .pilot-card img,#pilots .driver-card img,#drivers .pilot-card img,
+ .pilots-grid .pilot-card img,.rl-pilots-grid .rlPilotCard img{aspect-ratio:3/4}
+ #pilots .pilot-card,#pilots .driver-card,#drivers .pilot-card,.pilots-grid .pilot-card{border-radius:12px!important}
+}
+</style>
+
+
+<style id="rl90-driver-grid-photo-first-digital-fix">
+/* Correct target: actual Pilots page card components */
+#drivers .rl90DriverGrid{
+ grid-template-columns:repeat(auto-fit,minmax(250px,1fr))!important;
+ gap:16px!important
+}
+#drivers .rl90DriverCard{
+ position:relative;isolation:isolate;min-width:0;border:1px solid #426044!important;
+ border-radius:15px!important;overflow:hidden!important;
+ background:linear-gradient(155deg,#14251a 0%,#0a120d 78%)!important;
+ box-shadow:0 12px 28px #0006,inset 0 1px #b9ff4b0b!important;
+ transition:transform .2s,border-color .2s,box-shadow .2s!important
+}
+#drivers .rl90DriverCard:hover{
+ transform:translateY(-4px)!important;border-color:#b9ff4b!important;
+ box-shadow:0 18px 38px #0008,0 0 0 1px #b9ff4b20!important
+}
+/* Foto ocupa a faixa superior inteira, em vez de avatar pequeno ao lado do número */
+#drivers .rl90DriverPhoto{
+ position:relative!important;display:block!important;height:245px!important;min-height:245px!important;
+ padding:0!important;overflow:hidden!important;
+ background:linear-gradient(135deg,#1b3421,#0c150f)!important;
+ border-bottom:1px solid #405b3d!important
+}
+#drivers .rl90DriverPhoto:after{
+ content:"ROOKIE LEAGUE • DRIVER GRID";position:absolute;left:13px;bottom:11px;z-index:2;
+ font-size:9px;font-weight:900;letter-spacing:1.6px;color:#d6f6b9;
+ text-shadow:0 2px 8px #000;pointer-events:none
+}
+#drivers .rl90DriverPhoto .rl90Avatar,
+#drivers .rl90DriverPhoto .rl90LargeAvatar{
+ position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
+ max-width:none!important;min-width:0!important;aspect-ratio:auto!important;
+ border:0!important;border-radius:0!important;box-shadow:none!important;
+ font-size:50px!important;background:#14251a!important
+}
+#drivers .rl90DriverPhoto img,
+#drivers .rl90DriverPhoto .rl90Avatar img,
+#drivers .rl90DriverPhoto .rl90LargeAvatar img{
+ display:block!important;width:100%!important;height:100%!important;
+ object-fit:cover!important;object-position:center 22%!important;border-radius:0!important
+}
+#drivers .rl90DriverNumber{
+ position:absolute!important;top:12px!important;right:12px!important;z-index:3;
+ padding:8px 11px!important;border:1px solid #b9ff4b55!important;border-radius:7px!important;
+ background:#071009d9!important;color:#caff91!important;font-size:11px!important;
+ letter-spacing:1px!important;box-shadow:0 4px 12px #0005!important
+}
+#drivers .rl90DriverInfo{padding:17px 18px 18px!important}
+#drivers .rl90DriverInfo>small{color:#b9ff4b!important;letter-spacing:1.5px!important}
+#drivers .rl90DriverInfo h3{font-size:21px!important;font-weight:900!important;letter-spacing:-.5px!important}
+#drivers .rl90DriverInfo p{font-size:12px!important;color:#aab9ad!important}
+#drivers .rl90DriverNumbers{gap:7px!important}
+#drivers .rl90DriverNumbers>span{
+ border:1px solid #2e4533!important;border-radius:9px!important;
+ background:linear-gradient(180deg,#142219,#0b130e)!important;padding:11px 4px!important
+}
+#drivers .rl90DriverNumbers strong{color:#d4ffad!important;font-size:21px!important}
+#drivers .rl90DriverNumbers small{font-size:9px!important;letter-spacing:.5px!important;color:#829787!important}
+#drivers .rl90DriverSummary>span{
+ border-color:#3a553c!important;background:linear-gradient(135deg,#16271b,#0d1710)!important;
+ box-shadow:inset 0 1px #b9ff4b0b!important
+}
+@media(max-width:650px){
+ #drivers .rl90DriverGrid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+ #drivers .rl90DriverPhoto{height:190px!important;min-height:190px!important}
+ #drivers .rl90DriverInfo{padding:13px!important}
+ #drivers .rl90DriverInfo h3{font-size:17px!important}
+ #drivers .rl90DriverNumbers strong{font-size:17px!important}
+}
+@media(max-width:390px){
+ #drivers .rl90DriverGrid{grid-template-columns:1fr!important}
+ #drivers .rl90DriverPhoto{height:235px!important;min-height:235px!important}
+}
+</style>
+
 </head>
 <body>
 <div class="entryGate" id="entryGate">
@@ -6064,7 +6249,43 @@ async function addResult(){
  if(button){button.disabled=false;button.textContent='LANÇAR RESULTADOS'}
  alert(selected.length+' resultado(s) enviado(s) e confirmado(s) no Supabase.');
 }
-function addTitle(){let driverId=document.getElementById('titleDriver').value,champId=document.getElementById('titleChamp').value,season=document.getElementById('titleSeason').value.trim();if(!driverId||!champId)return alert('Selecione piloto e campeonato.');db.titles.push({driverId,champId,season});document.getElementById('titleSeason').value='';save();alert('Título registrado no Hall da Fama!')}
+async function addTitle(){
+ const driverId=String(document.getElementById('titleDriver')?.value||'').trim();
+ const champId=String(document.getElementById('titleChamp')?.value||'').trim();
+ const season=String(document.getElementById('titleSeason')?.value||'').trim();
+ if(!driverId||!champId)return alert('Selecione piloto e campeonato.');
+ const driver=db.drivers.find(d=>String(d.id)===driverId);
+ const champ=db.championships.find(c=>String(c.id)===champId);
+ if(!driver||!champ)return alert('Piloto/campeonato não encontrado. Atualize a página e confira os cadastros.');
+ if((db.titles||[]).some(t=>String(t.driverId)===driverId&&String(t.champId)===champId&&String(t.season||'')===season))
+  return alert('Este título já existe para o piloto, campeonato e temporada informados.');
+ const title={id:uid(),driverId,champId,season};
+ db.titles=Array.isArray(db.titles)?db.titles:[];
+ db.titles.push(title);
+ try{localStorage.setItem('rlm_portal_v2',JSON.stringify(db));renderAll();}
+ catch(e){db.titles=db.titles.filter(t=>t.id!==title.id);return alert('Erro ao salvar localmente: '+(e.message||e));}
+ document.getElementById('titleSeason').value='';
+ if(!cloudReady||!cloudIsAdmin){
+  alert('Título salvo neste navegador. Entre com a conta administradora para sincronizar com o Supabase.');
+  return;
+ }
+ const status=document.getElementById('cloudStatus');
+ if(status)status.textContent='Registrando somente o título no Supabase…';
+ try{
+  /* Evita sincronizar novamente pilotos/equipes/campeonatos: o endpoint geral
+     pode disparar regras de limite de elenco que não têm relação com títulos. */
+  const row={id:String(title.id),driver_id:String(title.driverId),championship_id:String(title.champId),season:title.season||null};
+  const {data,error}=await supabaseClient.from('titles').upsert(row).select().single();
+  if(error)throw error;
+  if(status)status.textContent='Título sincronizado com Supabase.';
+  alert('Título registrado e sincronizado com o Supabase!');
+ }catch(e){
+  console.error('Erro Supabase ao registrar título:',e);
+  const detail=[e.message,e.details,e.hint,e.code].filter(Boolean).join(' | ');
+  if(status)status.textContent='Falha ao sincronizar título: '+detail;
+  alert('Falha ao gravar somente na tabela titles:\\n'+detail+'\\n\\nAgora a operação não reenvia os dados de pilotos/equipes. Confira a estrutura e as políticas RLS da tabela titles.');
+ }
+}
 function exportData(){let blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='rookie-league-backup.json';a.click();URL.revokeObjectURL(a.href)}
 function resetData(){if(!confirm('Isso apagará todos os cadastros e resultados adicionados neste navegador. Continuar?'))return;db=JSON.parse(JSON.stringify(seed));save()}
 
@@ -7636,6 +7857,8 @@ document.addEventListener('DOMContentLoaded',function(){const tabs=document.quer
 }
 </style>
 
+
+<script id="rl-title-register-debug-fix">/* addTitle now awaits Supabase upsert and shows actual server error */</script>
 </body></html>
 <style>/* Perfil sem cabeçalho duplicado: a foto do piloto aparece apenas na carteira Super Licença. */
 #superLicenseProfileContent .rl84DriverTop{display:none!important}
