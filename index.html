@@ -6872,7 +6872,7 @@ document.addEventListener('DOMContentLoaded',()=>{
  const obs=new MutationObserver(()=>{const panel=document.getElementById('racecontrol');if(panel?.classList.contains('active'))rl119LoadFlags();});
  const admin=document.getElementById('adminNav');
  if(admin)obs.observe(admin,{attributes:true,attributeFilter:['hidden']});
- setInterval(()=>{if(document.getElementById('racecontrol')?.classList.contains('active')&&!rl119FlagBusy)rl119LoadFlags()},12000);
+ setInterval(()=>{if(document.getElementById('racecontrol')?.classList.contains('active')&&!rl119FlagBusy)rl119LoadFlags()},15000);
 });
 </script>
 
