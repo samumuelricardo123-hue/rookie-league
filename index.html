@@ -2816,6 +2816,11 @@ header .nav .rlAnimatedLogo img{display:block!important;width:100%!important;hei
 <label class="entryField" id="entryNameLabel" style="display:none">NOME DO PILOTO
       <input autocomplete="name" id="entryName" placeholder="Seu nome no grid"/>
 </label>
+<label class="entryField" id="entryPhotoLabel" style="display:none">FOTO DE PERFIL OBRIGATÓRIA
+      <input accept="image/jpeg,image/png,image/webp" id="entryProfilePhoto" type="file"/>
+      <small>Envie uma foto real sua para identificação no grid. JPG, PNG ou WEBP · até 5 MB.</small>
+      <img id="entryProfilePhotoPreview" alt="Prévia da foto de perfil" hidden style="display:none;width:84px;height:84px;object-fit:cover;border-radius:12px;border:2px solid #a6ff00;margin-top:8px"/>
+</label>
 <label class="entryField">E-MAIL
       <input autocomplete="email" id="entryEmail" placeholder="seu@email.com" type="email"/>
 </label>
@@ -2828,7 +2833,7 @@ header .nav .rlAnimatedLogo img{display:block!important;width:100%!important;hei
 <p class="entryMessage" id="entryMessage" role="status">A administração é exclusiva da conta autorizada da liga.</p>
 </div>
 </div>
-<div aria-hidden="true" aria-live="polite" class="rl115Welcome" id="rl115Welcome" role="status"><div class="rl115WelcomeContent"><div aria-hidden="true" class="rl115WelcomeLogo">◩</div><div class="rl115WelcomeKicker">AUTENTICAÇÃO CONCLUÍDA</div><div class="rl115WelcomeTitle">BEM-VINDO AO <span>GRID</span></div><div class="rl115WelcomeSub">ROOKIE LEAGUE MOTORSPORT · RACE CENTER</div><div class="rl115WelcomeBar"><i></i></div></div></div>
+<div aria-hidden="true" aria-live="polite" class="rl115Welcome" id="rl115Welcome" role="status"><div class="rl115WelcomeContent"><div class="rlDigitalWelcomeTop"><span>RL MOTORSPORT</span><span class="rlDigitalWelcomeStatus"><i></i> ACCESS GRANTED</span></div><div aria-hidden="true" class="rl115WelcomeLogo">RL<span>+</span></div><div class="rl115WelcomeKicker">SISTEMA DE PILOTOS · CONEXÃO ESTABELECIDA</div><div class="rl115WelcomeTitle">BEM-VINDO<br/>AO <span>GRID</span></div><div class="rl115WelcomeSub">ROOKIE LEAGUE MOTORSPORT <b> / </b> RACE CENTER</div><div class="rlDigitalWelcomeTelemetry"><span>IDENTIDADE <b>VERIFICADA</b></span><span>PORTAL <b>ONLINE</b></span><span>STATUS <b>PRONTO</b></span></div><div class="rl115WelcomeBar"><i></i></div><div class="rlDigitalWelcomeFooter">PREPARE-SE PARA A PRÓXIMA SESSÃO <span>●</span></div></div></div>
 <div aria-hidden="true" class="rl107Transition" id="rl107Transition"><div class="rl107TransitionInner"><div class="rl107TransitionMark">◩</div><div class="rl107TransitionName">ROOKIE <b>LEAGUE</b></div><div class="rl107TransitionSub">MOTORSPORT · RACE CENTER</div><div class="rl107TransitionLine"></div></div></div>
 <header><div class="shell nav">
 <div class="logo"><span class="flag">◩</span> ROOKIE <b>LEAGUE</b><br/><small style="font-size:10px;letter-spacing:4px;color:#a9b7ac;margin-left:34px">MOTORSPORT</small></div>
@@ -5206,7 +5211,8 @@ async function uploadTrackLayout(trackId,input){
 function deleteTrack(id){if(db.races.some(r=>r.trackId===id))return alert('Esta pista está vinculada a uma etapa. Altere ou exclua a etapa antes.');if(confirm('Excluir esta pista?')){db.tracks=db.tracks.filter(t=>t.id!==id);save()}}
 
 function setAuthMode(mode){authMode=mode;const nf=document.getElementById('authNameField');if(nf)nf.style.display=mode==='login'?'none':'block';const s=document.getElementById('authSubmit');if(s)s.textContent=mode==='login'?'ENTRAR':'CRIAR CONTA';const l=document.getElementById('loginMode'),r=document.getElementById('registerMode');if(l)l.className=mode==='login'?'btn small':'btn secondary small';if(r)r.className=mode==='register'?'btn small':'btn secondary small';}
-function setEntryMode(mode){
+document.getElementById('entryProfilePhoto')?.addEventListener('change',function(){const f=this.files?.[0],img=document.getElementById('entryProfilePhotoPreview');if(!img)return;if(!f){img.hidden=true;img.style.display='none';return}if(!['image/jpeg','image/png','image/webp'].includes(f.type)||f.size>5*1024*1024){alert('Foto inválida. Use JPG, PNG ou WEBP de até 5 MB.');this.value='';img.hidden=true;img.style.display='none';return}img.src=URL.createObjectURL(f);img.hidden=false;img.style.display='block'});
+function setEntryMode(mode){const pf=document.getElementById('entryPhotoLabel');if(pf)pf.style.display=mode==='register'?'block':'none';const photo=document.getElementById('entryProfilePhoto');if(photo)photo.required=mode==='register';
   authMode=mode;
   document.getElementById('entryNameLabel').style.display=mode==='register'?'block':'none';
   document.getElementById('entryTitle').textContent=mode==='register'?'Cadastro de piloto':'Entre no portal';
@@ -5252,11 +5258,11 @@ function rl118WelcomeError(){
 
 async function submitEntryAuth(){
  const name=document.getElementById('entryName').value.trim(),email=document.getElementById('entryEmail').value.trim(),pass=document.getElementById('entryPassword').value;
- if(!email||pass.length<6||(authMode==='register'&&!name)){document.getElementById('entryMessage').textContent='Informe os dados. A senha deve ter pelo menos 6 caracteres.';return}
+ const photoFile=document.getElementById('entryProfilePhoto')?.files?.[0];if(!email||pass.length<6||(authMode==='register'&&!name)||(authMode==='register'&&!photoFile)){document.getElementById('entryMessage').textContent=authMode==='register'?'Preencha nome, e-mail, senha e selecione uma foto de perfil obrigatória.':'Informe e-mail e senha. A senha deve ter pelo menos 6 caracteres.';return}if(authMode==='register'&&photoFile&&(!['image/jpeg','image/png','image/webp'].includes(photoFile.type)||photoFile.size>5*1024*1024)){document.getElementById('entryMessage').textContent='A foto deve ser JPG, PNG ou WEBP de até 5 MB.';return}
  const btn=document.getElementById('entrySubmit');btn.disabled=true;btn.textContent='AGUARDE...';
  try{
   let result;
-  if(authMode==='register') result=await supabaseClient.auth.signUp({email,password:pass,options:{data:{name,display_name:name}}});
+  if(authMode==='register'){const photoData=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(String(reader.result||''));reader.onerror=reject;reader.readAsDataURL(photoFile)});result=await supabaseClient.auth.signUp({email,password:pass,options:{data:{name,display_name:name,profile_photo_data:photoData,profile_photo_required:true}}});}
   else result=await supabaseClient.auth.signInWithPassword({email,password:pass});
   if(result.error)throw result.error;
   if(authMode==='register'&&!result.data.session){document.getElementById('entryMessage').textContent='Cadastro de piloto criado! Seu perfil de piloto e carteira R (SR 2,50) já foram provisionados. Confirme seu e-mail pelo link enviado e depois entre.';return}
@@ -5756,13 +5762,46 @@ function buildPilotCareerMarkup(results,evals,titles,srHistory=[],srBaseline=nul
   ['🔥','Vencedor múltiplo','Conquiste 5 vitórias.',winsCount>=5],
   ['🏆','Pódio de respeito','Conquiste 10 pódios.',podiumCount>=10],
   ['👑','Campeão','Conquiste seu primeiro título oficial.',titles.length>=1],
+  ['🏆','Campeão Anual','Seja confirmado como campeão do Campeonato Anual da Rookie League.',titles.some(t=>{const c=db.championships.find(ch=>String(ch.id)===String(t.champId));const n=String(c?.name||t.championshipName||t.name||'').toLowerCase();return n.includes('anual')||n.includes('campeonato do ano')||n.includes('annual');})],
+  ['🏗️','Campeão de Construtores','Sua equipe deve ser registrada oficialmente como campeã anual de construtores.',false],
+  ['🌟','Top 10','Termine entre os dez primeiros em 10 etapas oficiais.',results.filter(x=>Number(x.position)>0&&Number(x.position)<=10).length>=10],
+  ['💯','50 largadas','Complete 50 etapas oficiais.',results.length>=50],
+  ['🥇','25 vitórias','Conquiste 25 vitórias oficiais.',winsCount>=25],
+  ['🏆','50 pódios','Conquiste 50 pódios oficiais.',podiumCount>=50],
+  ['⚡','Hat-trick','Conquiste vitória, pole e volta mais rápida na mesma etapa (quando esses dados oficiais estiverem disponíveis).',false],
+  ['🛡️','Fair Play','Receba reconhecimento oficial de Fair Play da direção de prova.',false],
   ['📈','Em evolução','Registre sua primeira evolução por resultado oficial.',srHistory.length>=1],
   ['💚','Safety Rating 3.00','Alcance Safety Rating igual ou superior a 3,00.',currentSR>=3],
-  ['🚀','Licença C ou superior','Alcance a licença C, B ou A.',['C','B','A'].includes(currentLicense)]
+  ['🚀','Licença C ou superior','Alcance a licença C, B ou A.',['C','B','A'].includes(currentLicense)],
+  ['🏁','50 etapas','Registre 50 resultados oficiais.',results.length>=50],
+  ['🏁','100 etapas','Registre 100 resultados oficiais.',results.length>=100],
+  ['🏁','200 etapas','Registre 200 resultados oficiais.',results.length>=200],
+  ['🥈','Vice-campeão','Conquiste um vice-campeonato oficial.',titles.some(t=>Number(t.position)===2||String(t.title||t.category||'').toLowerCase().includes('vice'))],
+  ['🥉','Terceiro no campeonato','Conquiste um terceiro lugar oficial no campeonato.',titles.some(t=>Number(t.position)===3||String(t.title||t.category||'').toLowerCase().includes('terceiro'))],
+  ['📊','100 pontos','Some 100 pontos em resultados oficiais.',results.reduce((a,x)=>a+Number(x.points||0),0)>=100],
+  ['📊','500 pontos','Some 500 pontos em resultados oficiais.',results.reduce((a,x)=>a+Number(x.points||0),0)>=500],
+  ['📊','1.000 pontos','Some 1.000 pontos em resultados oficiais.',results.reduce((a,x)=>a+Number(x.points||0),0)>=1000],
+  ['🎖️','10 Top 5','Termine entre os cinco primeiros em 10 etapas.',results.filter(x=>Number(x.position)>0&&Number(x.position)<=5).length>=10],
+  ['🎖️','25 Top 5','Termine entre os cinco primeiros em 25 etapas.',results.filter(x=>Number(x.position)>0&&Number(x.position)<=5).length>=25],
+  ['🌟','25 Top 10','Termine entre os dez primeiros em 25 etapas.',results.filter(x=>Number(x.position)>0&&Number(x.position)<=10).length>=25],
+  ['🌟','50 Top 10','Termine entre os dez primeiros em 50 etapas.',results.filter(x=>Number(x.position)>0&&Number(x.position)<=10).length>=50],
+  ['🏆','100 pódios','Conquiste 100 pódios oficiais.',podiumCount>=100],
+  ['🥇','50 vitórias','Conquiste 50 vitórias oficiais.',winsCount>=50],
+  ['🥇','100 vitórias','Conquiste 100 vitórias oficiais.',winsCount>=100],
+  ['🧱','Pontos em sequência','Pontue em 5 etapas consecutivas (com classificação oficial).',ordered.length>=5&&ordered.slice(-5).every(x=>Number(x.points||0)>0)],
+  ['🧱','Consistência de campeão','Pontue em 10 etapas consecutivas.',ordered.length>=10&&ordered.slice(-10).every(x=>Number(x.points||0)>0)],
+  ['🧼','Sem abandono','Tenha 10 resultados classificados sem abandono registrado.',results.filter(x=>Number(x.position)>0).length>=10&&results.every(x=>!String(x.status||'').toLowerCase().includes('aband'))],
+  ['🎯','Melhor resultado','Alcance um resultado oficial entre os cinco primeiros.',bestPosition<=5],
+  ['👑','Lenda da Rookie League','Registre 100 etapas oficiais e pelo menos 25 pódios.',results.length>=100&&podiumCount>=25],
+  ['🏗️','Equipe de ouro','Conquiste título oficial de construtores (registro administrativo necessário).',false],
+  ['🌧️','Especialista em chuva','Reconhecimento oficial em etapa molhada (registro necessário).',false],
+  ['⚡','Volta mais rápida','Registre volta mais rápida oficial (dado necessário).',false],
+  ['🚦','Pole position','Registre pole position oficial (dado necessário).',false],
+  ['🏅','Grand Slam','Pole, vitória, volta rápida e liderança integral em uma etapa (dados oficiais necessários).',false] 
  ];
  const unlocked=badgeDefinitions.filter(b=>b[3]).length;
  const badgeWall=badgeDefinitions.map(b=>`<div class="badgeMedal ${b[3]?'earned':'locked'}"><span class="badgeMedalIcon">${b[0]}</span><div><strong>${b[1]} ${b[3]?'✓':''}</strong><small>${b[2]}</small></div></div>`).join('');
- return `<div class="license-card careerCard"><div class="kicker">ROOKIE LEAGUE MOTORSPORT</div><h3>Minha carreira</h3><p class="hint">Sua trajetória oficial dentro da liga.</p><div class="careerCareerStats"><div><small>Etapas</small><strong>${results.length}</strong></div><div><small>Vitórias</small><strong>${results.filter(x=>Number(x.position)===1).length}</strong></div><div><small>Pódios</small><strong>${results.filter(x=>Number(x.position)>0&&Number(x.position)<=3).length}</strong></div><div><small>Pontos</small><strong>${results.reduce((a,x)=>a+Number(x.points||0),0)}</strong></div></div><h4>Histórico de Safety Rating</h4><div class="careerChart"><svg viewBox="0 0 320 105" role="img" aria-label="Histórico estimado do Safety Rating"><line x1="10" y1="90" x2="310" y2="90" stroke="currentColor" opacity=".2"/><line x1="10" y1="15" x2="310" y2="15" stroke="currentColor" opacity=".2"/><polyline points="${pts}" fill="none" stroke="#a6ff00" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="careerChartLabels"><span>Base: ${Number(srBaseline??window.__rookieCareerSR??2.5).toFixed(2)}</span><span>Atual: ${Number(window.__rookieCareerSR??sr).toFixed(2)}</span></div><small class="hint">Evolução calculada pelos resultados oficiais das etapas.</small></div><h4>Campeonatos disputados</h4><div class="careerSeasonList">${seasons}</div><h4>Medalhas e conquistas</h4><div class="badgeWallSummary"><span><b>${unlocked}</b> de ${badgeDefinitions.length} medalhas desbloqueadas</span><span class="hint">Atualização automática</span></div><div class="badgeWall">${badgeWall}</div><h4>Linha do tempo</h4><div class="careerTimeline">${timeline}</div></div>`;
+ return `<div class="license-card careerCard"><div class="kicker">ROOKIE LEAGUE MOTORSPORT</div><h3>Minha carreira</h3><p class="hint">Sua trajetória oficial dentro da liga.</p><div class="careerCareerStats"><div><small>Etapas</small><strong>${results.length}</strong></div><div><small>Vitórias</small><strong>${results.filter(x=>Number(x.position)===1).length}</strong></div><div><small>Pódios</small><strong>${results.filter(x=>Number(x.position)>0&&Number(x.position)<=3).length}</strong></div><div><small>Pontos</small><strong>${results.reduce((a,x)=>a+Number(x.points||0),0)}</strong></div></div><h4>Histórico de Safety Rating</h4><div class="careerChart"><svg viewBox="0 0 320 105" role="img" aria-label="Histórico estimado do Safety Rating"><line x1="10" y1="90" x2="310" y2="90" stroke="currentColor" opacity=".2"/><line x1="10" y1="15" x2="310" y2="15" stroke="currentColor" opacity=".2"/><polyline points="${pts}" fill="none" stroke="#a6ff00" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="careerChartLabels"><span>Base: ${Number(srBaseline??window.__rookieCareerSR??2.5).toFixed(2)}</span><span>Atual: ${Number(window.__rookieCareerSR??sr).toFixed(2)}</span></div><small class="hint">Evolução calculada pelos resultados oficiais das etapas.</small></div><h4>Campeonatos disputados</h4><div class="careerSeasonList">${seasons}</div><h4>Medalhas e conquistas</h4><div class="badgeWallSummary"><span><b>${unlocked}</b> de ${badgeDefinitions.length} medalhas desbloqueadas</span><span class="hint">Atualização automática</span></div><div class="badgeProgressTrack" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(unlocked/badgeDefinitions.length*100)}"><div class="badgeProgressFill" style="width:${Math.round(unlocked/badgeDefinitions.length*100)}%"></div></div><small class="hint">${Math.round(unlocked/badgeDefinitions.length*100)}% da coleção conquistada · Medalhas cinzas ainda bloqueadas</small><div class="badgeWall">${badgeWall}</div><h4>Linha do tempo</h4><div class="careerTimeline">${timeline}</div></div>`;
 }
 async function renderProfile(){
  const box=document.getElementById('pilotProfile');if(!box)return;const security=document.getElementById('rlAccountSecurity');if(security)security.hidden=!cloudUser;if(!cloudUser){box.innerHTML='';return}
@@ -7384,7 +7423,220 @@ document.addEventListener('DOMContentLoaded',function(){const tabs=document.quer
  yearSel.addEventListener('change',renderAnnualLive);document.querySelectorAll('[data-annual-tab]').forEach(b=>b.addEventListener('click',()=>{annualTab=b.dataset.annualTab;const c=document.getElementById('rlannualConstructors'),d=document.getElementById('rlannualDriverRows').closest('.rlannual-table');if(c)c.hidden=annualTab!=='constructors';if(d)d.hidden=annualTab==='constructors';}));
  window.renderAnnualLiveResults=renderAnnualLive;document.addEventListener('DOMContentLoaded',renderAnnualLive);setTimeout(renderAnnualLive,1200);
 })();
-</script></body></html>
+</script>
+<style id="rl-superlicense-medals-visible">
+/* Exibe as medalhas já existentes no painel da Super Licença, sem duplicar conquistas. */
+#superLicenseProfileContent #pilotProfileCareer{display:block!important;margin-top:14px!important}
+#superLicenseProfileContent #pilotProfileCareer .careerCard{display:block!important;padding:14px!important}
+#superLicenseProfileContent #pilotProfileCareer .careerCard>*{display:none!important}
+#superLicenseProfileContent #pilotProfileCareer .careerCard>h4:nth-of-type(3),
+#superLicenseProfileContent #pilotProfileCareer .careerCard>.badgeWallSummary,
+#superLicenseProfileContent #pilotProfileCareer .careerCard>.badgeWall{display:block!important}
+#superLicenseProfileContent #pilotProfileCareer .careerCard>.badgeWall{display:grid!important}
+#superLicenseProfileContent #pilotProfileCareer .careerCard>h4:nth-of-type(3){margin-top:0!important}
+</style>
+<style id="rl-achievement-progress-enhanced">.badgeProgressTrack{height:9px;border-radius:99px;background:rgba(130,145,160,.2);overflow:hidden;margin:10px 0 6px}.badgeProgressFill{height:100%;border-radius:99px;background:linear-gradient(90deg,#8fb900,#d5ff45);box-shadow:0 0 12px rgba(166,255,0,.35);transition:width .45s ease}.badgeMedal.locked{filter:grayscale(1);opacity:.62}.badgeMedal.earned{border-color:rgba(166,255,0,.45);box-shadow:inset 0 0 0 1px rgba(166,255,0,.08)}@media(prefers-reduced-motion:reduce){.badgeProgressFill{transition:none}}</style>
+
+<style id="rl-homepage-pro-redesign">
+/* Rookie League homepage — editorial motorsport redesign, scoped to home only */
+#home{--rl-red:#e32636;--rl-red2:#ff4050;--rl-carbon:#080a0d;--rl-steel:#171b21;--rl-muted:#9ca5b1;color:#f4f6f8}
+#home .rl105Intro{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;padding:30px 0 20px;border-bottom:1px solid #30343b;margin-bottom:20px}
+#home .rl105Eyebrow{font-size:10px;letter-spacing:.22em;font-weight:900;color:#ff4a58}
+#home .rl105Intro h1{font-size:clamp(44px,7vw,92px);line-height:.9;letter-spacing:-.07em;font-weight:1000;margin:14px 0 12px;text-transform:uppercase}
+#home .rl105Intro h1 em{font-style:normal;color:#e32636;text-shadow:0 0 30px #e326362c}
+#home .rl105Intro p{color:#aeb5bf;font-size:15px;max-width:580px;margin:0}
+#home .rl105IntroBadge{border:1px solid #e32636;color:#ff5360;font-size:10px;letter-spacing:.16em;font-weight:900;padding:10px 13px;white-space:nowrap;transform:skew(-8deg)}
+#home .rl105RaceHero{display:grid;grid-template-columns:1.15fr .85fr;gap:14px;margin:20px 0}
+#home .nextRaceAside{position:relative;overflow:hidden;min-height:300px;padding:24px 26px;border:1px solid #383c44;border-radius:5px;background:linear-gradient(120deg,#161a20 0%,#0d1015 60%,#230d12 100%);box-shadow:inset 4px 0 0 #e32636}
+#home .nextRaceAside:after{content:"ROOKIE\A LEAGUE";white-space:pre;position:absolute;right:-8px;bottom:-28px;font-size:clamp(70px,10vw,140px);line-height:.8;font-weight:1000;letter-spacing:-.09em;color:#ffffff08;pointer-events:none}
+#home .asideTop{display:flex;justify-content:space-between;gap:10px;color:#8f98a4;font-size:9px;letter-spacing:.18em;font-weight:900;border-bottom:1px solid #343942;padding-bottom:14px}
+#home .nextRaceKicker{margin-top:28px;color:#ff4a58;font-size:10px;font-weight:900;letter-spacing:.2em}
+#home .nextRaceDate{font-size:clamp(52px,6vw,78px);font-weight:1000;letter-spacing:-.06em;color:#fff;text-shadow:none;margin:8px 0}
+#home .nextRaceAside h3{font-size:clamp(22px,3vw,34px);text-transform:uppercase;letter-spacing:-.04em;margin:0 0 8px}
+#home .nextRaceAside p{color:#aab1bb;font-size:13px;max-width:440px}
+#home .nextRaceAside .btn{position:relative;z-index:2;margin-top:15px;background:#e32636;border-color:#e32636;color:#fff;border-radius:3px;font-weight:900;letter-spacing:.05em}
+#home .rl86CountdownPanel{border:1px solid #383c44;border-radius:5px;padding:24px;background:linear-gradient(145deg,#171b21,#0c0f13);display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden}
+#home .rl86CountdownPanel:before{content:"";position:absolute;top:0;right:0;width:36%;height:4px;background:#e32636}
+#home .rl86Eyebrow{font-size:10px;letter-spacing:.2em;color:#ff4a58;font-weight:900}
+#home .rl86CountdownPanel h2{font-size:24px;letter-spacing:-.04em;text-transform:uppercase;margin:10px 0 22px}
+#home .rl86Countdown{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+#home .rl86Countdown>span{background:#090b0e;border:1px solid #30343b;border-radius:3px;text-align:center;padding:14px 5px;font-size:clamp(24px,3vw,42px);font-weight:1000;color:#fff;line-height:1}
+#home .rl86Countdown small{display:block;color:#89929e;font-size:8px;letter-spacing:.14em;margin-top:9px}
+#home .rl86CountdownPanel p{color:#aab1bb;font-size:12px;margin:17px 0}
+#home .rl86CountdownPanel .btn{align-self:flex-start;border-radius:3px}
+#home .rl105Quick{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:18px 0 24px}
+#home .rl105Quick button{display:flex;align-items:center;gap:12px;text-align:left;padding:16px;border:1px solid #30343b;background:#11151a;border-radius:4px;color:#e8ebef;font-size:20px;transition:background .18s,border-color .18s,transform .18s}
+#home .rl105Quick button span{font-size:11px;font-weight:900;letter-spacing:.08em;text-transform:uppercase}
+#home .rl105Quick button:hover{background:#1b2027;border-color:#e32636;transform:translateY(-2px)}
+#home .rl97Timing{border:1px solid #383c44;border-radius:5px;background:#0b0e12;overflow:hidden}
+#home .rl97Timing .rlx-header{background:#12161c;border-bottom:1px solid #30343b;padding:18px 20px}
+#home .rl97Timing .rlx-brand-mark{background:#e32636;color:#fff;border-radius:2px}
+#home .rl97Timing .rlx-brand b{letter-spacing:.1em}
+#home .rl97Timing .rlx-live span{color:#ff4a58;font-weight:900;letter-spacing:.12em}
+#home .rl97Timing .rlx-session-strip{background:#090b0e;border-bottom:1px solid #30343b}
+#home .rl97Timing .rlx-session-strip>div{border-right:1px solid #252a31;padding:14px 18px}
+#home .rl97Timing .rlx-session-strip label,#home .rl97Timing .rlx-leader-metrics label{color:#818b98;letter-spacing:.14em;font-size:9px}
+#home .rl97Timing .rlx-session-strip strong{color:#e8edf2;font-size:12px}
+#home .rl97Timing .rlx-leader{background:linear-gradient(125deg,#171b21,#0b0e12);border-color:#30343b}
+#home .rl97Timing .rlx-leader-top{color:#ff4a58}
+#home .rl97Timing .rlx-position{color:#e32636}
+#home .rl97Timing .rlx-position span{color:#fff}
+#home .rl97Timing .rlx-leader-metrics>div,#home .rl97Timing .rlx-leader-extra>div{background:#0a0d11;border:1px solid #2c3139}
+#home .rl97Timing .rlx-track-panel{background:#10141a;border-color:#30343b}
+#home .rl97Timing .rlx-track-graphic{background:radial-gradient(circle,#252b34,#0b0e12 70%)}
+#home .rl97Timing .rlx-track-line{color:#e32636}
+#home .rl97Timing .rlx-table-heading{background:#12161c;border-top:1px solid #30343b}
+#home .rl97Timing .rl97Table th{background:#171b21;color:#9ba4af;letter-spacing:.1em;font-size:9px}
+#home .rl97Timing .rl97Table td{border-color:#252a31}
+#home .rl97Timing .rl97Table tr:hover td{background:#171b21}
+#home .rl97Timing .rlx-footer{background:#090b0e;color:#77818d;border-top:1px solid #30343b}
+#home .rl105Bottom{border:1px solid #30343b;border-left:4px solid #e32636;background:#11151a;border-radius:4px;padding:18px 20px;margin:20px 0;display:flex;align-items:center;justify-content:space-between;gap:20px}
+#home .rl105Bottom strong{font-size:11px;letter-spacing:.15em;color:#ff4a58}
+#home .rl105Bottom p{color:#aab1bb;font-size:12px;margin:6px 0 0}
+#home .rl105Bottom .btn{border-radius:3px}
+@media(max-width:850px){#home .rl105RaceHero{grid-template-columns:1fr}#home .rl105Intro{align-items:flex-start;flex-direction:column}#home .rl105Quick{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:540px){#home .rl105Quick button{padding:12px;gap:8px}#home .rl105Quick button span{font-size:9px}#home .rl105IntroBadge{display:none}#home .nextRaceAside{padding:20px}#home .rl86CountdownPanel{padding:18px}#home .rl105Bottom{align-items:flex-start;flex-direction:column}}
+</style>
+
+
+<style id="rl-home-digital-v2">
+/* Digital race command interface — homepage only */
+#home{--rl-digital:#00e5ff;--rl-lime:#b7ff39;position:relative;isolation:isolate;background:radial-gradient(ellipse at 50% -10%,#0b2734 0%,#080d13 48%,#06090d 100%);padding:0 0 30px;color:#e7f4fb}
+#home:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(#00d9ff08 1px,transparent 1px),linear-gradient(90deg,#00d9ff08 1px,transparent 1px);background-size:34px 34px;mask-image:linear-gradient(to bottom,#000 0%,transparent 78%)}
+#home .hero{padding-top:24px;gap:12px}
+#home .heroMain,#home .heroAside,#home .rl86UpcomingPanel,#home .rl86CountdownPanel,#home .rl87HomePulse,#home .rl87InsightPanel{border-radius:5px!important;border:1px solid #1b5364!important;background:linear-gradient(135deg,#0c1b26f5,#09121bf5)!important;box-shadow:inset 0 1px #b4f8ff0c,0 15px 40px #0008;position:relative}
+#home .heroMain:before,#home .heroAside:before,#home .rl86UpcomingPanel:before,#home .rl86CountdownPanel:before{content:"";position:absolute;top:0;left:0;width:42px;height:3px;background:var(--rl-digital);box-shadow:0 0 14px #00e5ff66}
+#home .heroMain{min-height:390px;background:radial-gradient(ellipse at 80% 80%,#00d9ff14,transparent 45%),linear-gradient(125deg,#102535,#07111a 75%)!important}
+#home .heroMain .kicker,#home .rl86Eyebrow,#home .rl87Eyebrow,#home .nextRaceKicker{color:var(--rl-digital)!important;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.18em}
+#home .heroMain h1{font-family:Impact,"Arial Narrow",system-ui,sans-serif;font-weight:950;letter-spacing:-.04em;text-shadow:0 0 25px #00d9ff18}
+#home .heroMain h1 span{color:var(--rl-digital)!important;text-shadow:0 0 24px #00e5ff55}
+#home .heroMain p{color:#a8c4d2}
+#home .heroAside{background:radial-gradient(ellipse at 90% 0%,#00e5ff18,transparent 50%),linear-gradient(145deg,#102331,#07121a)!important}
+#home .nextRaceDate,#home .bigNum{color:var(--rl-digital)!important;text-shadow:0 0 20px #00e5ff44}
+#home .rl86CommandBar{gap:6px;margin:12px 0 18px}
+#home .rl86CommandTitle,#home .rl86CommandBar>button{border-radius:4px!important;background:#0a1923!important;border:1px solid #174454!important;box-shadow:inset 0 1px #c6f9ff08}
+#home .rl86CommandTitle strong{font-family:ui-monospace,monospace;letter-spacing:.1em;color:#d7f3fc}
+#home .rl86CommandTitle small{color:#66899a;font-family:ui-monospace,monospace}
+#home .rl86Pulse{background:var(--rl-digital)!important;box-shadow:0 0 0 4px #00e5ff19,0 0 16px #00e5ff88!important}
+#home .rl86CommandBar>button{font-family:ui-monospace,monospace;font-size:10px;letter-spacing:.06em}
+#home .rl86CommandBar>button span{color:var(--rl-digital)!important}
+#home .rl86CommandBar>button:hover{background:#103041!important;border-color:var(--rl-digital)!important;box-shadow:0 0 18px #00e5ff16}
+#home .rl86UpcomingPanel,#home .rl86CountdownPanel{padding:20px}
+#home .rl86EventRow,#home .rl87ResultRow{border-radius:4px!important;background:#07131d!important;border:1px solid #163747!important}
+#home .rl86EventDate strong{color:var(--rl-digital)!important;font-family:ui-monospace,monospace}
+#home .rl86EventRank{color:var(--rl-lime)!important;font-family:ui-monospace,monospace}
+#home .rl86Countdown>span{border-radius:4px!important;background:#050c12!important;border-color:#1d5263!important;color:#d8faff!important;font-family:ui-monospace,monospace;box-shadow:inset 0 0 18px #00e5ff08}
+#home .rl86Countdown small{color:#5d91a2!important;font-family:ui-monospace,monospace}
+#home .metrics .metric{border-radius:4px!important;border-color:#194252!important;background:linear-gradient(135deg,#0e202c,#07131b)!important}
+#home .metrics .metric strong,#home .metrics .metric .value{font-family:ui-monospace,monospace;color:#d9f8ff}
+#home .sectionHead h2,#home .rl86PanelHeading h2,#home .rl87InsightPanel h2{font-family:Impact,"Arial Narrow",system-ui,sans-serif;letter-spacing:.025em;text-transform:uppercase}
+#home .sectionHead .eyebrow{color:var(--rl-digital)!important}
+#home .rl87HomePulse{grid-template-columns:minmax(0,1fr) minmax(140px,250px) 65px;background:linear-gradient(110deg,#0d202b,#07121a)!important}
+#home .rl87HomePulse strong{font-family:ui-monospace,monospace;color:#e2f8ff}
+#home .rl87SeasonBar{border-radius:2px!important;border-color:#174454!important}
+#home .rl87SeasonBar span{background:linear-gradient(90deg,#00a9d5,var(--rl-digital),var(--rl-lime))!important;box-shadow:0 0 12px #00e5ff33}
+#home .rl87SeasonPercent{color:var(--rl-digital)!important;font-family:ui-monospace,monospace}
+#home .rl87HomeFilters button{border-radius:3px!important;background:#091720!important;border-color:#174454!important;color:#8fb5c5!important;font-family:ui-monospace,monospace}
+#home .rl87HomeFilters button.active,#home .rl87HomeFilters button:hover{background:var(--rl-digital)!important;color:#041016!important;border-color:var(--rl-digital)!important}
+#home .rl87InsightPanel{background:linear-gradient(140deg,#102331,#07121a)!important}
+#home .rl87NextStep{background:radial-gradient(circle at 85% 0%,#00e5ff18,transparent 45%),linear-gradient(140deg,#102735,#07121a)!important}
+#home .btn{border-radius:4px!important;letter-spacing:.07em;font-weight:900}
+#home .btn-primary{background:var(--rl-digital)!important;color:#06131a!important;border-color:var(--rl-digital)!important;box-shadow:0 0 22px #00e5ff22}
+#home .btn-primary:hover{box-shadow:0 0 26px #00e5ff55;filter:brightness(1.08)}
+#home .cards>*{border-radius:5px!important;border-color:#194252!important;background:linear-gradient(140deg,#0e202c,#07131b)!important}
+#home .cards>*:hover{border-color:var(--rl-digital)!important;box-shadow:0 0 22px #00e5ff12}
+#home .status,#home .badge{font-family:ui-monospace,monospace;letter-spacing:.06em}
+@media(max-width:650px){#home .heroMain{min-height:unset}#home .rl86UpcomingPanel,#home .rl86CountdownPanel{padding:14px}#home .heroMain h1{font-size:clamp(36px,10vw,60px)}}
+@media(prefers-reduced-motion:reduce){#home *{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+
+
+<style id="rl-home-digital-welcome-v3">
+/* Digital Racing welcome overlay */
+.rl115Welcome{background:radial-gradient(ellipse at 50% 42%,#183323 0%,#07110b 46%,#010402 100%)!important}
+.rl115Welcome::before{opacity:.65;background:linear-gradient(90deg,transparent 49.8%,#b6ff4914 50%,transparent 50.2%),linear-gradient(0deg,transparent 49.8%,#b6ff4914 50%,transparent 50.2%),repeating-linear-gradient(115deg,transparent 0 88px,#b6ff4910 89px 90px)!important}
+.rl115WelcomeContent{width:min(760px,94vw);padding:clamp(22px,5vw,52px)!important;border:1px solid #b6ff4935;background:linear-gradient(145deg,#0a170ee8,#030805f5);box-shadow:0 25px 100px #000b,0 0 65px #b6ff4910;clip-path:polygon(0 0,calc(100% - 22px) 0,100% 22px,100% 100%,22px 100%,0 calc(100% - 22px))}
+.rlDigitalWelcomeTop{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:clamp(25px,5vw,48px);padding-bottom:13px;border-bottom:1px solid #ffffff1a;color:#8da995;font:800 10px/1.2 ui-monospace,monospace;letter-spacing:.18em}
+.rlDigitalWelcomeStatus{color:#b6ff49;display:flex;align-items:center;gap:7px}
+.rlDigitalWelcomeStatus i{width:7px;height:7px;border-radius:50%;background:#b6ff49;box-shadow:0 0 12px #b6ff49;animation:rlWelcomePulse 1s infinite alternate}
+.rl115WelcomeLogo{position:relative;width:clamp(76px,12vw,110px);height:clamp(76px,12vw,110px);margin:0 auto 25px;border-radius:0;transform:skew(-8deg);font:1000 clamp(35px,7vw,58px)/1 ui-monospace,monospace;letter-spacing:-.12em;color:#fff;background:linear-gradient(145deg,#243e25,#071009);border:1px solid #b6ff49;box-shadow:inset 0 0 28px #b6ff491c,0 0 35px #b6ff4920}
+.rl115WelcomeLogo span{color:#b6ff49;font-size:.45em;vertical-align:top;letter-spacing:0}
+.rl115WelcomeKicker{font:800 10px/1.5 ui-monospace,monospace;letter-spacing:.22em;color:#b6ff49}
+.rl115WelcomeTitle{font:1000 clamp(36px,7.8vw,76px)/.98 ui-monospace,monospace;letter-spacing:-.075em;margin:18px 0 20px;text-shadow:0 0 32px #b6ff4910}
+.rl115WelcomeTitle span{color:#b6ff49}
+.rl115WelcomeSub{font:700 clamp(10px,2vw,13px)/1.5 ui-monospace,monospace;letter-spacing:.12em;color:#a9c3ad}
+.rl115WelcomeSub b{color:#b6ff49}
+.rlDigitalWelcomeTelemetry{display:flex;justify-content:center;gap:clamp(12px,3vw,28px);flex-wrap:wrap;margin:28px 0 0;color:#7d9684;font:700 9px/1.4 ui-monospace,monospace;letter-spacing:.1em}
+.rlDigitalWelcomeTelemetry b{display:block;color:#e4f4e7;font-size:10px;margin-top:4px}
+.rl115WelcomeBar{width:min(420px,80vw);height:2px;margin:25px auto 0;background:#ffffff18;border-radius:0}
+.rl115WelcomeBar i{background:linear-gradient(90deg,#7bba2d,#d4ff79,#b6ff49);box-shadow:0 0 12px #b6ff49}
+.rlDigitalWelcomeFooter{margin-top:20px;color:#69816e;font:700 9px/1.5 ui-monospace,monospace;letter-spacing:.15em}
+.rlDigitalWelcomeFooter span{color:#b6ff49;margin-left:6px}
+@keyframes rlWelcomePulse{to{opacity:.35;box-shadow:0 0 3px #b6ff49}}
+@media(max-width:520px){.rlDigitalWelcomeTop{font-size:8px;margin-bottom:25px}.rlDigitalWelcomeTelemetry{gap:14px}.rlDigitalWelcomeFooter{font-size:8px;letter-spacing:.08em}}
+</style>
+
+
+<style id="rl-welcome-digital-green-from-user-file">
+/* Digital green welcome identity — override blue accents only in welcome overlay */
+#rl-home-digital-welcome-v3 {
+  background:
+    radial-gradient(ellipse at 72% 28%, rgba(76,255,55,.15), transparent 43%),
+    linear-gradient(135deg, #050806 0%, #101712 52%, #030504 100%) !important;
+  color: #f2fff3 !important;
+}
+#rl-home-digital-welcome-v3::before {
+  background-image:
+    linear-gradient(rgba(91,255,72,.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(91,255,72,.055) 1px, transparent 1px) !important;
+}
+#rl-home-digital-welcome-v3,
+#rl-home-digital-welcome-v3 * {
+  --primary: #63ff45 !important;
+  --primary-color: #63ff45 !important;
+  --accent: #63ff45 !important;
+  --accent-color: #63ff45 !important;
+  --brand: #63ff45 !important;
+  --highlight: #63ff45 !important;
+}
+#rl-home-digital-welcome-v3 [class*="panel"],
+#rl-home-digital-welcome-v3 [class*="card"] {
+  background: linear-gradient(145deg, rgba(17,31,22,.97), rgba(6,13,9,.98)) !important;
+  border-color: rgba(99,255,69,.24) !important;
+  box-shadow: 0 18px 50px rgba(0,0,0,.5), inset 3px 0 0 #63ff45 !important;
+}
+#rl-home-digital-welcome-v3 [class*="live"],
+#rl-home-digital-welcome-v3 .rl-tv-live,
+#rl-home-digital-welcome-v3 .live-badge,
+#rl-home-digital-welcome-v3 .welcome-live-label {
+  display: none !important;
+}
+#rl-home-digital-welcome-v3 h1,
+#rl-home-digital-welcome-v3 h2,
+#rl-home-digital-welcome-v3 [class*="title"] {
+  color: #f2fff3 !important;
+  text-shadow: 0 0 22px rgba(99,255,69,.15) !important;
+}
+#rl-home-digital-welcome-v3 button,
+#rl-home-digital-welcome-v3 [role="button"] {
+  background: linear-gradient(180deg,#75ff50,#36c832) !important;
+  color: #061007 !important;
+  border: 1px solid #a0ff86 !important;
+  box-shadow: 0 8px 24px rgba(75,255,70,.2) !important;
+}
+#rl-home-digital-welcome-v3 button:hover,
+#rl-home-digital-welcome-v3 [role="button"]:hover {
+  background: #f2fff3 !important;
+  color: #16842a !important;
+}
+#rl-home-digital-welcome-v3 small,
+#rl-home-digital-welcome-v3 [class*="muted"],
+#rl-home-digital-welcome-v3 [class*="meta"] {
+  color: #8ba995 !important;
+}
+</style>
+
+</body></html>
 <style>/* Perfil sem cabeçalho duplicado: a foto do piloto aparece apenas na carteira Super Licença. */
 #superLicenseProfileContent .rl84DriverTop{display:none!important}
 
