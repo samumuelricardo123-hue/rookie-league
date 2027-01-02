@@ -921,6 +921,7 @@ body.rl88ReaderOpen{overflow:hidden}
 #rl97HomeTiming #rl102CarDots{position:absolute!important;inset:0!important;z-index:99!important;display:block!important;visibility:visible!important;pointer-events:none!important}
 #rl97HomeTiming #rl102CarDots .rlx-car-dot{position:absolute!important;display:flex!important;opacity:1!important;visibility:visible!important;width:25px!important;height:25px!important;z-index:100!important;align-items:center!important;justify-content:center!important;border-radius:50%!important;background:#c5ff36!important;color:#101820!important;font-weight:900!important;font-size:10px!important;border:2px solid white!important;box-shadow:0 0 14px #c5ff36!important}
 #rl97HomeTiming #rl102CarDots .rlx-car-dot.is-p1{background:#42d9ff!important;box-shadow:0 0 14px #42d9ff!important}
+#rlChampPaymentFlow[hidden]{display:none!important}
 </style>
 <style id="rl102Style">
 .rl102RaceGrid{display:grid;grid-template-columns:1fr 1.5fr;gap:12px;padding:14px;background:#09130d}.rl102Card{border:1px solid #36553b;border-radius:13px;padding:16px;background:linear-gradient(135deg,#15291b,#0a140e)}.rl102CardTitle{font-size:12px;letter-spacing:.1em;color:#b7ff27;font-weight:800;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.rl102CardTitle span{color:#d4e7d1;font-size:11px;letter-spacing:0}.rl102Track svg{display:block;width:100%;max-height:230px}.rl102Track{padding:10px 0}.rl102Hint{color:#9aac9d;font-size:11px;line-height:1.5}.rl102Tags{display:flex;flex-wrap:wrap;gap:8px}.rl102Tags span{border:1px solid #3d633e;padding:5px 9px;border-radius:30px;font-size:11px}.rl102WeatherGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}.rl102WeatherGrid>div{border:1px solid #304a36;border-radius:9px;padding:12px}.rl102WeatherGrid small{display:block;color:#9eaf9e;font-size:10px;letter-spacing:.09em}.rl102WeatherGrid strong{display:block;color:#f0f7ed;font-size:20px;margin-top:5px}.rl102Forecast{margin-top:16px;border-top:1px solid #38513b;padding-top:12px}.rl102Forecast strong{font-size:12px;color:#b7ff27}.rl102Forecast p{font-size:13px;margin:8px 0;color:#e5f3e4}.rl102Forecast small{font-size:10px;color:#92a795}.rl102CarLabel{font-size:10px;fill:white;paint-order:stroke;stroke:#07100a;stroke-width:3px}.rl102CarDot{fill:#b7ff27;stroke:#07140a;stroke-width:2px}@media(max-width:760px){.rl102RaceGrid{grid-template-columns:1fr}.rl102Card{padding:12px}.rl102WeatherGrid strong{font-size:17px}}
@@ -2986,6 +2987,16 @@ header .nav .rlAnimatedLogo img{display:block!important;width:100%!important;hei
 }
 </style>
 
+<style id="rl-dedicated-registration-style">
+#champRegistration .pageHead{margin-bottom:22px}
+.rlDedicatedPay{max-width:900px;margin:0 auto;padding:26px}
+.rlRegistrationFee{display:flex;align-items:center;justify-content:space-between;padding:18px;margin:18px 0;border:1px solid #91c83d;border-radius:12px;background:rgba(129,190,49,.09)}
+.rlRegistrationFee span{font-size:13px;color:#b8c9b7}.rlRegistrationFee strong{font-size:26px;color:#c4ff69}
+.rlRegistrationPilot{display:flex;flex-direction:column;gap:5px;padding:13px;border:1px solid #314b35;border-radius:10px;background:#0a140d;margin:10px 0 20px}
+.rlRegistrationPilot span{font-size:12px;color:#9eb09f}
+.rlDedicatedPay>label{display:block;margin:12px 0 6px;font-size:12px;color:#c5d6c5;font-weight:800}
+@media(max-width:600px){.rlDedicatedPay{padding:16px}.rlRegistrationFee strong{font-size:22px}}
+</style>
 </head>
 <body>
 <div class="entryGate" id="entryGate">
@@ -3099,6 +3110,11 @@ header .nav .rlAnimatedLogo img{display:block!important;width:100%!important;hei
 <section class="page" id="annual"><div class="rlannual-hero"><div><span class="rlannual-kicker">ROOKIE LEAGUE MOTORSPORT • TEMPORADA OFICIAL</span><h1>CAMPEONATO <em>ANUAL.</em></h1><p>Classificação anual de pilotos e construtores calculada somente com resultados oficiais lançados no portal.</p></div><div class="rlannual-cup">🏆<small>CAMPEÃO<br>DA TEMPORADA</small></div></div><div class="rlannual-controls"><label>Temporada <select id="rlannualYear"></select></label><span class="rlannual-status"><i></i> RESULTADOS OFICIAIS</span></div><div class="rlannual-stats"><article><small>CAMPEONATOS NO ANO</small><strong id="rlannualChampCount">0</strong><span>Com resultados oficiais</span></article><article><small>ETAPAS COMPUTADAS</small><strong id="rlannualRaceCount">0</strong><span>Resultados homologados</span></article><article><small>LÍDER DA TEMPORADA</small><strong id="rlannualLeaderPoints">— <b>PTS</b></strong><span>Calculado pelos resultados oficiais</span></article></div><div class="rlannual-feature"><div class="rlannual-rank">—</div><div><small>LÍDER DA TEMPORADA</small><h2 id="rlannualLeader">Aguardando resultados oficiais</h2><p id="rlannualLeaderTeam">A classificação será calculada quando os resultados oficiais da temporada forem lançados.</p></div><div class="rlannual-points">— <small>PTS</small></div></div><div class="rlannual-sectionhead"><div><h2>Classificação do campeonato anual</h2><p>Disputa individual dos pilotos e pontuação acumulada das equipes construtoras.</p></div><span>ATUALIZADA PELOS RESULTADOS DO PORTAL</span></div><div class="rlannual-tabs" role="tablist" aria-label="Categorias do Campeonato Anual"><button type="button" class="active" data-annual-tab="drivers">🏎️ Campeonato de Pilotos</button><button type="button" data-annual-tab="constructors">🏁 Campeonato de Construtores</button></div><div class="panel tableWrap rlannual-table"><table><thead><tr><th>POS.</th><th>PILOTO</th><th>CAMPEONATOS</th><th>VITÓRIAS</th><th>PÓDIOS</th><th>PONTOS TOTAIS</th></tr></thead><tbody id="rlannualDriverRows"><tr><td colspan="6">Nenhum resultado oficial para esta temporada.</td></tr></tbody></table></div><div class="panel tableWrap rlannual-table" id="rlannualConstructors" hidden><table><thead><tr><th>POS.</th><th>EQUIPE / CONSTRUTOR</th><th>CAMPEONATOS</th><th>VITÓRIAS</th><th>PÓDIOS</th><th>PONTOS TOTAIS</th></tr></thead><tbody id="rlannualConstructorRows"><tr><td colspan="6">Nenhum resultado oficial para esta temporada.</td></tr></tbody></table></div><div class="rlannual-note" id="rlannualNote">Temporada atual limpa: nenhuma pontuação de demonstração é exibida. Os rankings serão preenchidos com resultados oficiais.</div></section>
 <section class="page" id="fun"><div class="subhead"><div class="kicker">EVENTOS LIVRES • SEM CAMPEONATO</div><h1>4FUN</h1><p>Encontros, treinos e corridas especiais para diversão. Não contam como etapas de campeonato.</p></div><div class="cards" id="funCards"></div></section>
 <section class="page" id="champDetail"><div class="detailBack"><button class="btn secondary small" onclick="showPage('championships')">← TODOS OS CAMPEONATOS</button></div><div id="champDetailContent"></div></section>
+<section class="page" id="champRegistration">
+ <div class="pageHead"><div class="kicker">ROOKIE LEAGUE · INSCRIÇÃO OFICIAL</div><h1>Inscrição no campeonato</h1><p>Confirme seus dados e envie o comprovante PIX para a administração.</p></div>
+ <div id="rlDedicatedRegistrationContent"></div>
+ <div class="rlEnroll"><button class="btn secondary" type="button" onclick="showPage('champDetail')">VOLTAR AO CAMPEONATO</button></div>
+</section>
 <section class="page" id="dlcCenter"><div class="subhead"><div class="kicker">DOWNLOADS OFICIAIS</div><h1>Central de DLCs</h1><p id="dlcChampSubtitle">Arquivos disponibilizados para este campeonato.</p></div><div class="detailActions"><button class="btn secondary small" onclick="showPage('championships')" type="button">← VOLTAR AOS CAMPEONATOS</button></div><div class="panel" id="dlcFilesList" style="padding:16px"><p class="empty">Selecione um campeonato para consultar os downloads.</p></div></section>
 <section class="page" id="results"><div class="subhead"><div class="kicker">CLASSIFICAÇÃO OFICIAL</div><h1>Resultados</h1><p>Resultados por etapa e classificação acumulada.</p></div><div class="sectionHead"><div><h2>Classificação oficial importada</h2><p>Tabela de pilotos e pontuação dos campeonatos recebidos do Emperor Servers.</p></div><div class="tools"><select id="officialResultChamp" onchange="renderOfficialResults()"></select></div></div>
 <div class="rl89StandingsHero"><div><span class="rl89Overline">ROOKIE LEAGUE MOTORSPORT</span><h2>Disputa pelo título</h2><p>Consulte as tabelas oficiais importadas e compare a pontuação dos competidores.</p></div><div class="rl89StandingsSummary" id="rl89StandingsSummary"></div></div><div class="rl89Podium" id="rl89Podium"></div><div class="rlSeparatedStandings"><section class="rlSeparatedTable"><h3>🏁 CLASSIFICAÇÃO GERAL</h3><div class="panel tableWrap officialResultsPanel rl89ResultsTable"><table><thead><tr><th>Pos.</th><th>Piloto</th><th>Pontos</th></tr></thead><tbody id="officialStandingsAll"></tbody></table></div></section><section class="rlSeparatedTable"><h3>🟢 CLASSIFICAÇÃO ROOKIE</h3><div class="panel tableWrap officialResultsPanel rl89ResultsTable"><table><thead><tr><th>Pos.</th><th>Piloto</th><th>Pontos</th></tr></thead><tbody id="officialStandingsR"></tbody></table></div></section><section class="rlSeparatedTable"><h3>🔵 CLASSIFICAÇÃO PRO</h3><div class="panel tableWrap officialResultsPanel rl89ResultsTable"><table><thead><tr><th>Pos.</th><th>Piloto</th><th>Pontos</th></tr></thead><tbody id="officialStandingsD"></tbody></table></div></section></div>
@@ -3389,7 +3405,7 @@ header .nav .rlAnimatedLogo img{display:block!important;width:100%!important;hei
 <section class="page" id="admin"><div class="subhead"><div class="kicker">ÁREA DE GESTÃO</div><h1>Central de Administração</h1><p>Controle a operação da Rookie League em um só lugar: pilotos, campeonatos, corridas, conteúdo e gestão.</p></div><div class="adminWorkspace">
 <aside class="adminSidebar">
 <div class="adminSidebarLabel">PAINEL</div>
-<div aria-label="Seções da administração" class="tabs" role="tablist"><button class="active" data-tab="adminOverview" onclick="switchAdminTab('adminOverview',this)" type="button">⌂ <span>Visão geral</span></button><details class="adminNavSection"><summary>COMPETIÇÃO</summary><button data-tab="pilotForm" onclick="switchAdminTab('pilotForm',this)" type="button">♙ <span>Pilotos</span></button><button data-tab="registrationAdmin" onclick="switchAdminTab('registrationAdmin',this)" type="button">☷ <span>Inscrições e carteiras</span></button><button data-tab="profileChangeAdmin" onclick="switchAdminTab('profileChangeAdmin',this)" type="button">♙ <span>Atualização de perfil</span></button><button data-tab="champForm" onclick="switchAdminTab('champForm',this)" type="button">▤ <span>Campeonatos</span></button><button data-tab="funForm" onclick="switchAdminTab('funForm',this)" type="button">★ <span>Eventos 4FUN</span></button><button data-tab="trackForm" onclick="switchAdminTab('trackForm',this)" type="button">⌁ <span>Pistas</span></button><button data-tab="raceForm" onclick="switchAdminTab('raceForm',this)" type="button">▦ <span>Etapas</span></button><button data-tab="resultForm" onclick="switchAdminTab('resultForm',this)" type="button">≡ <span>Registrar resultados</span></button><button data-tab="titleForm" onclick="switchAdminTab('titleForm',this)" type="button">♛ <span>Títulos</span></button></details><details class="adminNavSection"><summary>COMUNICAÇÃO</summary><button data-tab="newsForm" onclick="switchAdminTab('newsForm',this)" type="button">▧ <span>Notícias e mural</span></button><button data-tab="communityAdmin" onclick="switchAdminTab('communityAdmin',this)" type="button">◎ <span>Comunidade</span></button><button data-tab="awardsAdmin" onclick="switchAdminTab('awardsAdmin',this)" type="button">🏆 <span>Premiações</span></button></details><details class="adminNavSection"><summary>DIREÇÃO E SISTEMA</summary><button data-tab="raceControlAdmin" onclick="switchAdminTab('raceControlAdmin',this)" type="button">⚑ <span>Direção de prova</span></button><button data-tab="rlAdminUpdatePanel" onclick="switchAdminTab('rlAdminUpdatePanel',this)" type="button">↻ <span>Atualização Windows</span></button></details></div>
+<div aria-label="Seções da administração" class="tabs" role="tablist"><button class="active" data-tab="adminOverview" onclick="switchAdminTab('adminOverview',this)" type="button">⌂ <span>Visão geral</span></button><details class="adminNavSection"><summary>COMPETIÇÃO</summary><button data-tab="pilotForm" onclick="switchAdminTab('pilotForm',this)" type="button">♙ <span>Pilotos</span></button><button data-tab="registrationAdmin" onclick="switchAdminTab('registrationAdmin',this)" type="button">☷ <span>Inscrições e carteiras</span></button><button data-tab="profileChangeAdmin" onclick="switchAdminTab('profileChangeAdmin',this)" type="button">♙ <span>Atualização de perfil</span></button><button data-tab="champForm" onclick="switchAdminTab('champForm',this)" type="button">▤ <span>Campeonatos</span></button><button data-tab="pixPaymentsAdmin" onclick="switchAdminTab('pixPaymentsAdmin',this)" type="button">▣ <span>Confirmação PIX</span></button><button data-tab="funForm" onclick="switchAdminTab('funForm',this)" type="button">★ <span>Eventos 4FUN</span></button><button data-tab="trackForm" onclick="switchAdminTab('trackForm',this)" type="button">⌁ <span>Pistas</span></button><button data-tab="raceForm" onclick="switchAdminTab('raceForm',this)" type="button">▦ <span>Etapas</span></button><button data-tab="resultForm" onclick="switchAdminTab('resultForm',this)" type="button">≡ <span>Registrar resultados</span></button><button data-tab="titleForm" onclick="switchAdminTab('titleForm',this)" type="button">♛ <span>Títulos</span></button></details><details class="adminNavSection"><summary>COMUNICAÇÃO</summary><button data-tab="newsForm" onclick="switchAdminTab('newsForm',this)" type="button">▧ <span>Notícias e mural</span></button><button data-tab="communityAdmin" onclick="switchAdminTab('communityAdmin',this)" type="button">◎ <span>Comunidade</span></button><button data-tab="awardsAdmin" onclick="switchAdminTab('awardsAdmin',this)" type="button">🏆 <span>Premiações</span></button></details><details class="adminNavSection"><summary>DIREÇÃO E SISTEMA</summary><button data-tab="raceControlAdmin" onclick="switchAdminTab('raceControlAdmin',this)" type="button">⚑ <span>Direção de prova</span></button><button data-tab="rlAdminUpdatePanel" onclick="switchAdminTab('rlAdminUpdatePanel',this)" type="button">↻ <span>Atualização Windows</span></button></details></div>
 <div class="adminSidebarFoot"><span class="adminLiveDot"></span> ROOKIE LEAGUE · ADMIN</div>
 </aside>
 <main class="adminContent">
@@ -3414,7 +3430,7 @@ header .nav .rlAnimatedLogo img{display:block!important;width:100%!important;hei
 </div>
 <div class="panel" hidden="" id="newsForm" style="display:none;margin-top:13px;display:none"><h3>Publicar no mural</h3><div class="formgrid"><div class="field"><label>Título</label><input id="newsTitle" maxlength="120" placeholder="Ex.: Inscrições abertas para a nova temporada"/></div><div class="field"><label>Categoria</label><select id="newsCategory"><option>Comunicado</option><option>Campeonato</option><option>Resultado</option><option>Evento 4FUN</option><option>Atualização</option></select></div><div class="field full"><label>Notícia</label><textarea id="newsBody" maxlength="5000" placeholder="Escreva o comunicado oficial..." rows="5"></textarea></div></div><div class="formactions"><button class="btn" onclick="publishNews()">PUBLICAR NOTÍCIA</button></div><div class="tracklist" id="adminNewsList"></div></div>
 <div class="formactions" data-admin-tab="registrationAdmin" hidden="" style="display:none;margin-top:12px;display:none"><a class="btn" href="https://supabase.com/dashboard/project/lxformxabgtgafykvhkw/editor/17649?schema=public" rel="noopener noreferrer" target="_blank">↗ ABRIR SUPABASE — GERENCIAR INSCRIÇÕES</a></div>
-<div class="panel" hidden="" id="champForm" style="display:none;margin-top:13px;display:none"><div class="formgrid"><div class="field"><label>Nome do campeonato</label><input id="newChampName" placeholder="Ex.: Rookie League GT3"/></div><div class="field"><label>Temporada / ano</label><input id="newChampSeason" placeholder="Ex.: Temporada 2026"/></div><div class="field"><label>Categoria</label><select id="newChampCategory"><option>LMP2</option><option>GT3</option><option>F2</option><option>Porsche Cup</option><option>Multicategoria</option><option>Outra</option></select></div><div class="field full champUrlField"><label>URL para escolha de carro (opcional)</label><input id="newChampCarUrl" placeholder="https://site.com/escolher-carro" type="url"/><small>O link aparecerá para os pilotos com inscrição aprovada.</small></div><div class="formactions"><button class="btn" onclick="addChampionship()">CADASTRAR CAMPEONATO</button><span class="hint">Depois de cadastrar, crie as etapas e defina pista, data e horário de cada corrida.</span></div></div></div>
+<div class="panel" hidden="" id="champForm" style="display:none;margin-top:13px;display:none"><div class="formgrid"><div class="field"><label>Nome do campeonato</label><input id="newChampName" placeholder="Ex.: Rookie League GT3"/></div><div class="field"><label>Temporada / ano</label><input id="newChampSeason" placeholder="Ex.: Temporada 2026"/></div><div class="field"><label>Categoria</label><input id="newChampCategory" type="text" maxlength="60" placeholder="Digite a categoria (ex.: GT3, LMP2, Fórmula 4)"/></div><div class="field"><label>Taxa de inscrição (R$)</label><input id="newChampFee" type="number" min="0" step="0.01" value="0" placeholder="0,00"/></div><div class="field full champUrlField"><label>URL para escolha de carro (opcional)</label><input id="newChampCarUrl" placeholder="https://site.com/escolher-carro" type="url"/><small>O link aparecerá para os pilotos com inscrição aprovada.</small></div><div class="formactions"><button class="btn" onclick="addChampionship()">CADASTRAR CAMPEONATO</button><span class="hint">Depois de cadastrar, crie as etapas e defina pista, data e horário de cada corrida.</span></div></div></div>
 <div class="panel" data-admin-tab="champForm" hidden="" style="display:none;margin-top:13px;display:none"><div class="formgrid">
 <div class="field"><label>Campeonato para configurar</label><select id="carUrlChamp" onchange="loadSelectedChampionshipCarUrl()"></select></div>
 <div class="field full champUrlField"><label>Link de escolha de carro</label><input id="carSelectionUrl" placeholder="https://site.com/escolher-carro" type="url"/><small>O ADM pode alterar esse endereço a qualquer momento.</small></div>
@@ -3474,8 +3490,14 @@ header .nav .rlAnimatedLogo img{display:block!important;width:100%!important;hei
 <div class="tableWrap" style="margin-top:12px"><table><thead><tr><th>Piloto</th><th>Carteira</th><th>SR</th><th>Participação no campeonato</th><th>Próxima classe</th><th>Ajuste manual (ADM)</th></tr></thead><tbody id="licenseAdminRows"></tbody></table></div>
 </div>
 </div><div class="panel" hidden="" id="profileChangeAdmin" style="display:none;margin-top:13px"><div class="sectionHead"><div><h2>Alterações de perfil dos pilotos <span class="adminNoticeBadge" hidden="" id="profileChangeBadge">0</span></h2><p>Revise e aprove as alterações solicitadas.</p></div><button class="btn secondary small" onclick="loadProfileChangeRequests()">↻ ATUALIZAR</button></div><div id="profileChangeRows"><p class="hint">Carregando…</p></div></div>
+<div class="panel" id="pixPaymentsAdmin" hidden style="display:none;margin-top:13px">
+<h2>Confirmação de pagamentos PIX</h2><p class="hint">Confira o comprovante e confirme manualmente o recebimento antes de aprovar a inscrição.</p>
+<div class="formactions"><button class="btn small" type="button" onclick="rlAdminLoadPayments()">↻ ATUALIZAR COMPROVANTES</button></div>
+<div id="rlAdminPaymentsRows">Clique em atualizar para carregar os comprovantes.</div>
+</div>
 </main></div>
 <div class="sectionHead" hidden="" style="display:none"><div><h2>Gerenciar dados</h2><p>Faça backup, restaure dados ou limpe registros.</p></div><div class="actions"><button class="btn secondary small" onclick="exportData()">↓ EXPORTAR BACKUP</button><label class="btn secondary small" style="cursor:pointer">↑ IMPORTAR BACKUP<input accept=".json,application/json" hidden="" id="importFile" onchange="importData(event)" type="file"/></label></div></div><div class="panel quick" hidden="" style="display:none"><div class="rowline"><div><b>Dados do portal</b><small id="dataSummary">Carregando…</small></div><button class="btn danger small" onclick="resetData()">RESTAURAR DADOS INICIAIS</button></div><div class="hint">A restauração apaga os dados adicionados neste navegador. Exporte um backup antes. A importação substitui os dados atuais pelo conteúdo do arquivo selecionado.</div></div>
+
 </section>
 <section class="page" id="contracts">
  <div class="subhead"><div class="kicker">ROOKIE LEAGUE · GESTÃO DE CARREIRA</div><h1>Contratos</h1><p>Consulte seu contrato com a equipe e as condições de vínculo na Rookie League.</p></div>
@@ -3653,7 +3675,7 @@ function renderAdminOverview(){
 }
 renderAdminOverview();
 function switchAdminTab(targetId,button){
- const allowed=['adminOverview','pilotForm','registrationAdmin','profileChangeAdmin','champForm','funForm','trackForm','raceForm','resultForm','titleForm','trophyAdmin','newsForm','communityAdmin','awardsAdmin','raceControlAdmin','rlAdminUpdatePanel'];
+ const allowed=['adminOverview','pilotForm','registrationAdmin','profileChangeAdmin','champForm','pixPaymentsAdmin','funForm','trackForm','raceForm','resultForm','titleForm','trophyAdmin','newsForm','communityAdmin','awardsAdmin','raceControlAdmin','rlAdminUpdatePanel'];
  if(!allowed.includes(targetId))return;
  const admin=document.getElementById('admin');
  if(!admin)return;
@@ -3674,6 +3696,8 @@ function switchAdminTab(targetId,button){
    });
  }
  try{refreshSelects()}catch(error){console.error('Falha ao atualizar listas da administração:',error)}
+ if(targetId==='pixPaymentsAdmin'){rlAdminLoadPayments();}
+ if(targetId==='champForm'){rlPopulateFeeChampSelect();}
  if(targetId==='registrationAdmin'){
   loadRegistrationRequests();
   loadSuperLicenseAdmin();
@@ -4186,6 +4210,7 @@ async function setRegistrationStatus(id,status){
   alert(status==='approved'?'Inscrição aprovada!':status==='rejected'?'Inscrição recusada.':'Inscrição reaberta.');
  }catch(e){alert('Não foi possível atualizar a inscrição: '+(e.message||e));}
 }
+let rlSelectedRegistrationChampionshipId=null;
 async function requestChampionshipRegistration(champId){
  if(!cloudUser){alert('Entre na sua conta de piloto para se inscrever.');return;}
  const champ=db.championships.find(c=>String(c.id)===String(champId));
@@ -4193,18 +4218,27 @@ async function requestChampionshipRegistration(champId){
  const stages=db.races.filter(r=>String(r.champId)===String(champId));
  const done=stages.length?stages.filter(r=>db.results.some(x=>String(x.raceId)===String(r.id))).length>=stages.length:Number(champ.progress||0)===100;
  if(done)return alert('As inscrições para este campeonato estão encerradas.');
- const pilotName=prompt('Informe seu nome de piloto no servidor Emperor Servers:');
- if(!pilotName||!pilotName.trim())return;
- try{
-  const {data:existing,error:checkError}=await supabaseClient.from('championship_registrations').select('id,status').eq('championship_id',String(champId)).eq('user_id',cloudUser.id).maybeSingle();
-  if(checkError)throw checkError;
-  if(existing)return alert('Você já possui uma inscrição neste campeonato. Status: '+(existing.status==='approved'?'APROVADA':'SOLICITADA'));
-  const {error}=await supabaseClient.from('championship_registrations').insert({championship_id:String(champId),user_id:cloudUser.id,pilot_name:pilotName.trim(),status:'pending'});
-  if(error)throw error;
-  alert('Solicitação de inscrição enviada! Aguarde a confirmação da administração.');await refreshPilotChampionshipActions();
- }catch(e){alert('Não foi possível realizar a inscrição: '+(e.message||e));}
+ rlSelectedRegistrationChampionshipId=String(champId);
+ const content=document.getElementById('rlDedicatedRegistrationContent');
+ if(!content)return alert('Página de inscrição não encontrada.');
+ content.innerHTML=rlDedicatedRegistrationMarkup(champ);
+ showPage('champRegistration');
 }
-
+function rlDedicatedRegistrationMarkup(c){
+ const fee=Math.max(0,Number(c.registrationFee||0));
+ return `<section class="rlEnroll rlDedicatedPay">
+  <div class="kicker">CAMPEONATO SELECIONADO</div><h2>${esc(c.name)}</h2>
+  <p>Temporada: <b>${esc(c.season||'—')}</b> · Categoria: <b>${esc(c.category||'—')}</b></p>
+  <div class="rlRegistrationFee"><span>Taxa de inscrição</span><strong>R$ ${fee.toFixed(2).replace('.',',')}</strong></div>
+  <h3>Dados do piloto</h3><p class="rlPayHint">Nome e identificação obtidos automaticamente do seu perfil.</p>
+  <div class="rlRegistrationPilot"><b>${esc(rlEnrollmentProfileName())}</b><span>${esc(cloudUser?.email||'')}</span></div>
+  <h3>Pagamento via PIX</h3><p>Faça o pagamento da taxa e anexe o comprovante abaixo. A inscrição será enviada à administração para conferência.</p>
+  <label for="rlChampProof-${esc(c.id)}">Comprovante PIX (JPG, PNG, WEBP ou PDF)</label>
+  <div class="rlEnrollRow"><input id="rlChampProof-${esc(c.id)}" type="file" accept="image/jpeg,image/png,image/webp,application/pdf">
+  <button class="btn" type="button" onclick="rlSubmitChampProof('${esc(c.id)}')">ENVIAR COMPROVANTE À ADMINISTRAÇÃO</button></div>
+  <div class="rlEnrollStatus" id="rlChampProofStatus-${esc(c.id)}">Após o envio, aguarde a aprovação da administração.</div>
+ </section>`;
+}
 function refreshCarUrlAdmin(){
  const sel=document.getElementById('carUrlChamp');if(!sel)return;
  const current=sel.value;
@@ -4377,7 +4411,7 @@ function renderChampionshipDetail(id){
  const rows=stages.map((r,i)=>{const t=db.tracks.find(x=>String(x.id)===String(r.trackId)),trackName=t?.name||'A definir',res=db.results.filter(x=>x.raceId===r.id).sort((a,b)=>a.position-b.position),winner=res[0];return `<tr><td>${i+1}</td><td><b>${esc(r.name)}</b></td><td>${esc(trackName)}</td><td class="rlTrackSketchCell">${rlTrackSketch(t)}</td><td>${r.date?new Date(r.date+'T12:00:00').toLocaleDateString('pt-BR'):'A definir'}</td><td>${esc(r.time||'—')}</td><td>${winner?esc(driverName(winner.driverId)):'Pendente'}</td></tr>`}).join('');
  root.innerHTML=`<div class="detailHero"><div><div class="kicker">ROOKIE LEAGUE MOTORSPORT · CAMPEONATO OFICIAL</div><div class="detailTitle">${esc(c.name)}</div><p>${esc(c.season||'Temporada não informada')} · ${esc(c.category||'Categoria não informada')}</p></div><div class="detailProgress"><strong>${pct}%</strong><span>temporada concluída</span><div class="progress"><span style="width:${pct}%"></span></div></div></div>
  <div class="detailStats"><div class="metric"><div class="label">Etapas</div><strong>${stages.length||c.events||0}</strong></div><div class="metric"><div class="label">Etapas finalizadas</div><strong>${done}</strong></div><div class="metric"><div class="label">Líder atual</div><strong class="leaderName">${table[0]?esc(table[0].name):'—'}</strong></div></div>
- ${pilotChampActionMarkup(c.id,pct>=100)}
+ ${pilotChampActionMarkup(c.id,pct>=100)}${rlChampRegistrationMarkup(c)}
  <div class="detailGrid rlChampDetailGrid"><div class="panel detailPanel rlChampRankingPanel"><div class="detailSectionHead rlChampRankingHead"><div><div class="kicker">CLASSIFICAÇÃO OFICIAL</div><h2>Ranking de pilotos</h2><p class="rlChampRankingNote">Pódio em destaque e classificação geral a partir do 4º lugar.</p></div><span class="rlChampCount">${table.length} PILOTOS</span></div>${table.length?rl90ChampPodium(table):'<p class="empty">A classificação será exibida após os resultados.</p>'}${table.length>3?`<div class="rlChampRestTitle"><span>CLASSIFICAÇÃO GERAL</span><small>4º lugar em diante</small></div><div class="tableWrap"><table class="rlChampStandings rlChampRestStandings"><thead><tr><th>Pos.</th><th>Piloto</th><th>Etapas</th><th>Pontos</th></tr></thead><tbody>${table.slice(3).map((x,i)=>`<tr class="rlChampStandardRank"><td><span class="rlChampPosition">${i+4}</span></td><td class="driver">${rlChampPilotLine(db.drivers.find(d=>String(d.id)===String(x.id)))}</td><td>${x.starts}</td><td class="count">${x.points}</td></tr>`).join('')}</tbody></table></div>`:''}</div><div class="panel detailPanel rlChampClassTables" id="rlChampClassTables"><div class="detailSectionHead"><div><div class="kicker">CLASSIFICAÇÕES POR CATEGORIA</div><h2>PRO e ROOKIE</h2><p class="rlChampRankingNote">Pontuação das mesmas etapas, separada pela Super Licença de cada piloto.</p></div></div><div id="rlChampProTable"><p class="hint">Carregando classificação PRO…</p></div><div id="rlChampRookieTable"><p class="hint">Carregando classificação ROOKIE…</p></div></div><div class="panel detailPanel rlConstructorPanel"><div class="detailSectionHead"><div><div class="kicker">CAMPEONATO DE EQUIPES</div><h2>Classificação de Construtores</h2><p class="rlChampRankingNote">A pontuação da equipe é a soma dos pontos conquistados por todos os seus pilotos neste campeonato.</p></div></div><div id="rlChampConstructors"></div></div>
  <div class="panel detailPanel rlChampCalendarPanel" id="rlChampCalendarPanel" hidden><div class="detailSectionHead"><div class="kicker">TEMPORADA</div><h2>Calendário oficial</h2></div><div class="tableWrap"><table class="detailTable"><thead><tr><th>#</th><th>Etapa</th><th>Pista</th><th>Traçado</th><th>Data</th><th>Hora</th><th>Vencedor</th></tr></thead><tbody>${rows||'<tr><td colspan="12" class="empty">Etapas ainda não cadastradas.</td></tr>'}</tbody></table></div></div></div>
  <div class="rlChampCalendarAction"><button class="btn secondary" id="rlChampCalendarToggle" type="button" aria-expanded="false" onclick="rlToggleChampCalendar()">▦ VER CALENDÁRIO DA TEMPORADA</button></div>
@@ -5366,9 +5400,9 @@ renderOfficialResults();
 function fillSelect(id,items,placeholder){let el=document.getElementById(id),old=el.value;el.innerHTML=(placeholder?`<option value="">${placeholder}</option>`:'')+items.map(x=>`<option value="${x.value}">${esc(x.label)}</option>`).join('');if(items.some(x=>x.value===old))el.value=old}
 function refreshSelects(){refreshCarUrlAdmin();fillSelect('funTrack',db.tracks.map(t=>({value:t.id,label:t.name+(t.country?' — '+t.country:'')})), 'Pista não definida');renderFunAdminList();fillSelect('raceTrack',db.tracks.map(t=>({value:t.id,label:t.name+(t.country?' — '+t.country:'')})), 'Selecione a pista');fillSelect('raceChamp',db.championships.map(c=>({value:c.id,label:c.name})));fillSelect('titleChamp',db.championships.map(c=>({value:c.id,label:c.name})));fillSelect('titleDriver',db.drivers.map(d=>({value:d.id,label:d.name})), 'Selecione o piloto');fillSelect('resultChampSelect',db.championships.map(c=>({value:c.id,label:c.name})), 'Selecione o campeonato');fillSelect('resultTrackSelect',db.tracks.map(t=>({value:t.id,label:t.name+(t.country?' — '+t.country:'')})), 'Selecione a pista');updateResultRaceOptions();renderResultSlots([]);const champSel=document.getElementById('resultChampSelect');if(champSel?.value)updateResultDriverOptions()}
 function uid(){return 'id'+Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
-function addChampionship(){let name=document.getElementById('newChampName').value.trim(),season=document.getElementById('newChampSeason').value.trim(),category=document.getElementById('newChampCategory').value,carSelectionUrl=document.getElementById('newChampCarUrl').value.trim();if(!name)return alert('Informe o nome do campeonato.');if(carSelectionUrl&&!/^https?:\/\//i.test(carSelectionUrl))return alert('Informe uma URL válida começando com https:// ou http://.');if(db.championships.some(c=>c.name.toLowerCase()===name.toLowerCase()))return alert('Já existe um campeonato com esse nome.');db.championships.push({id:uid(),name,season,category,carSelectionUrl,events:0,entrants:db.drivers.length,progress:0});document.getElementById('newChampName').value='';document.getElementById('newChampSeason').value='';document.getElementById('newChampCarUrl').value='';save();refreshCarUrlAdmin();alert('Campeonato cadastrado! Agora adicione as etapas e defina pista, data e horário.') }
+function addChampionship(){let name=document.getElementById('newChampName').value.trim(),season=document.getElementById('newChampSeason').value.trim(),category=document.getElementById('newChampCategory').value,carSelectionUrl=document.getElementById('newChampCarUrl').value.trim();if(!name)return alert('Informe o nome do campeonato.');if(carSelectionUrl&&!/^https?:\/\//i.test(carSelectionUrl))return alert('Informe uma URL válida começando com https:// ou http://.');if(db.championships.some(c=>c.name.toLowerCase()===name.toLowerCase()))return alert('Já existe um campeonato com esse nome.');const registrationFee=Math.max(0,Number(document.getElementById('newChampFee')?.value||0));db.championships.push({id:uid(),name,season,category,carSelectionUrl,registrationFee,events:0,entrants:db.drivers.length,progress:0});document.getElementById('newChampName').value='';document.getElementById('newChampSeason').value='';document.getElementById('newChampCarUrl').value='';if(document.getElementById('newChampFee'))document.getElementById('newChampFee').value='0';save();refreshCarUrlAdmin();alert('Campeonato cadastrado! Agora adicione as etapas e defina pista, data e horário.') }
 
-function renderFunEvents(){const box=document.getElementById('funCards');if(!box)return;box.innerHTML=db.funEvents.slice().sort((a,b)=>(a.date||'').localeCompare(b.date||'')).map(e=>`<article class="card"><div class="cardBody"><div class="kicker">EVENTO 4FUN</div><h3>${esc(e.name)}</h3><p>${esc(e.date||'Data a definir')}${e.time?' · '+esc(e.time):''}</p><p>${esc(e.trackName||'Pista a definir')}</p><p>${esc(e.description||'Evento livre da Rookie League Motorsport.')}</p>${e.serverUrl?`<a class="btn" href="${esc(e.serverUrl)}" target="_blank" rel="noopener noreferrer">ENTRAR NO EVENTO ↗</a>`:''}</div></article>`).join('')||'<div class="empty">Nenhum evento 4FUN anunciado no momento. Fique de olho nas novidades!</div>'}
+function renderFunEvents(){const box=document.getElementById('funCards');if(!box)return;box.innerHTML=db.funEvents.slice().sort((a,b)=>(a.date||'').localeCompare(b.date||'')).map(e=>`<article class="card"><div class="cardBody"><div class="kicker">EVENTO 4FUN</div><h3>${esc(e.name)}</h3><p>${esc(e.date||'Data a definir')}${e.time?' · '+esc(e.time):''}</p><p>${esc(e.trackName||'Pista a definir')}</p><p>${esc(e.description||'Evento livre da Rookie League Motorsport.')}</p><button class="btn" type="button" onclick="rlRegisterFun('${esc(e.id)}')">CONFIRMAR PRESENÇA NO 4FUN</button><div class="rlPayHint" id="rlFunRoster-${esc(e.id)}"></div>${e.serverUrl?`<a class="btn" href="${esc(e.serverUrl)}" target="_blank" rel="noopener noreferrer">ENTRAR NO EVENTO ↗</a>`:''}</div></article>`).join('')||'<div class="empty">Nenhum evento 4FUN anunciado no momento. Fique de olho nas novidades!</div>'}
 function renderFunAdminList(){const el=document.getElementById('funAdminList');if(!el)return;el.innerHTML=db.funEvents.map(e=>`<div class="trackitem"><b>${esc(e.name)}</b><span>${esc(e.date||'Data a definir')} ${esc(e.time||'')}</span><button class="btn danger small" onclick="deleteFunEvent('${e.id}')">EXCLUIR</button></div>`).join('')||'<p class="hint">Nenhum evento cadastrado.</p>'}
 function addFunEvent(){if(!cloudIsAdmin)return alert('Somente o administrador pode cadastrar eventos.');const name=document.getElementById('funName').value.trim(),date=document.getElementById('funDate').value,time=document.getElementById('funTime').value,trackId=document.getElementById('funTrack').value,trackName=db.tracks.find(t=>String(t.id)===String(trackId))?.name||'',description=document.getElementById('funDescription').value.trim(),serverUrl=document.getElementById('funServerUrl').value.trim();if(!name)return alert('Informe o nome do evento 4FUN.');if(serverUrl&&!/^(https?:\/\/|ac:\/\/)/i.test(serverUrl))return alert('Informe um link http(s):// ou ac:// válido.');db.funEvents.push({id:uid(),name,date,time,trackName,description,serverUrl});['funName','funDate','funTime','funDescription','funServerUrl'].forEach(id=>document.getElementById(id).value='');save();alert('Evento 4FUN cadastrado!');}
 function deleteFunEvent(id){if(!cloudIsAdmin)return alert('Acesso restrito ao administrador.');if(confirm('Excluir este evento 4FUN?')){db.funEvents=db.funEvents.filter(e=>String(e.id)!==String(id));save()}}
@@ -5471,7 +5505,7 @@ async function loadCloudData(){
   season_awards:{select:'id,season,category,driver_id,winner_name,description,created_at',map:r=>({id:String(r.id),season:r.season,category:r.category,driverId:String(r.driver_id||''),winnerName:r.winner_name,description:r.description||'',createdAt:r.created_at})},
   news_posts:{select:'id,title,category,body,created_at,author_name,is_published,requires_approval,event_key,source_type',map:r=>({id:String(r.id),title:r.title,category:r.category||'Comunicado',body:r.body,createdAt:r.created_at,authorName:r.author_name||'Administração',isPublished:r.is_published!==false,requiresApproval:!!r.requires_approval,eventKey:r.event_key||'',sourceType:r.source_type||'manual'})},
   fun_events:{select:'id,name,event_date,event_time,track_name,description,server_url',map:r=>({id:String(r.id),name:r.name,date:r.event_date||'',time:r.event_time||'',trackName:r.track_name||'',description:r.description||'',serverUrl:r.server_url||''})},
-  championships:{select:'id,name,season,category,events,entrants,progress,rules,emperor_url,car_selection_url',map:r=>({...r,id:String(r.id),emperorUrl:r.emperor_url||'',carSelectionUrl:r.car_selection_url||''})},
+  championships:{select:'id,name,season,category,events,entrants,progress,rules,emperor_url,car_selection_url,registration_fee',map:r=>({...r,id:String(r.id),registrationFee:Number(r.registration_fee||0),emperorUrl:r.emperor_url||'',carSelectionUrl:r.car_selection_url||''})},
   drivers:{select:'id,name,team,category,email,user_id,profile_photo_url,team_icon_url,car_number',map:r=>({...r,id:String(r.id),email:r.email||'',userId:r.user_id||'',profile_photo_url:r.profile_photo_url||'',team_icon_url:r.team_icon_url||'',car_number:r.car_number||''})},
   tracks:{select:'id,name,country,layout_image_path',map:r=>({...r,id:String(r.id),layout:null,layoutImagePath:r.layout_image_path||''})},
   races:{select:'id,championship_id,name,race_date,race_time,track_id',map:r=>({id:String(r.id),champId:String(r.championship_id),name:r.name,date:r.race_date||'',time:r.race_time||'',trackId:r.track_id?String(r.track_id):''})},
@@ -6128,7 +6162,7 @@ async function logoutPilot(){
  document.getElementById('cloudStatus').textContent='Desconectado do Supabase.';document.getElementById('authPassword').value='';
  document.getElementById('entryGate').classList.remove('hidden');setEntryMode('login');showPage('home');
 }
-function rowsForCloud(){db.titles.forEach(t=>{if(!t.id)t.id=uid()});return {fun_events:db.funEvents.map(x=>({id:String(x.id),name:x.name,event_date:x.date||null,event_time:x.time||null,track_name:x.trackName||null,description:x.description||null,server_url:x.serverUrl||null})),championships:db.championships.map(x=>({id:String(x.id),name:x.name,season:x.season||null,category:x.category||null,events:Number(x.events||0),entrants:Number(x.entrants||0),progress:Number(x.progress||0),rules:x.rules||null,emperor_url:x.emperorUrl||null,car_selection_url:x.carSelectionUrl||null})),drivers:db.drivers.map(x=>({id:String(x.id),name:x.name,team:x.team||null,category:x.category||null,email:x.email||null})),tracks:db.tracks.map(x=>({id:String(x.id),name:x.name,country:x.country||null,layout_image_path:x.layoutImagePath||null})),races:db.races.map(x=>({id:String(x.id),championship_id:String(x.champId),name:x.name,race_date:x.date||null,race_time:x.time||null,track_id:x.trackId||null})),results:db.results.map(x=>({id:String(x.id),race_id:String(x.raceId),driver_id:String(x.driverId),position:Number(x.position),points:Number(x.points||0)})),titles:db.titles.map(x=>({id:String(x.id||uid()),driver_id:String(x.driverId),championship_id:String(x.champId),season:x.season||null}))}}
+function rowsForCloud(){db.titles.forEach(t=>{if(!t.id)t.id=uid()});return {fun_events:db.funEvents.map(x=>({id:String(x.id),name:x.name,event_date:x.date||null,event_time:x.time||null,track_name:x.trackName||null,description:x.description||null,server_url:x.serverUrl||null})),championships:db.championships.map(x=>({id:String(x.id),name:x.name,season:x.season||null,category:x.category||null,events:Number(x.events||0),entrants:Number(x.entrants||0),progress:Number(x.progress||0),rules:x.rules||null,emperor_url:x.emperorUrl||null,car_selection_url:x.carSelectionUrl||null,registration_fee:Number(x.registrationFee||0)})),drivers:db.drivers.map(x=>({id:String(x.id),name:x.name,team:x.team||null,category:x.category||null,email:x.email||null})),tracks:db.tracks.map(x=>({id:String(x.id),name:x.name,country:x.country||null,layout_image_path:x.layoutImagePath||null})),races:db.races.map(x=>({id:String(x.id),championship_id:String(x.champId),name:x.name,race_date:x.date||null,race_time:x.time||null,track_id:x.trackId||null})),results:db.results.map(x=>({id:String(x.id),race_id:String(x.raceId),driver_id:String(x.driverId),position:Number(x.position),points:Number(x.points||0)})),titles:db.titles.map(x=>({id:String(x.id||uid()),driver_id:String(x.driverId),championship_id:String(x.champId),season:x.season||null}))}}
 async function syncChangedDataToCloud(){
  if(!cloudIsAdmin)throw new Error('Somente o administrador pode alterar os dados.');
  const groups=rowsForCloud();
@@ -7883,6 +7917,70 @@ document.addEventListener('DOMContentLoaded',function(){const tabs=document.quer
  </div>
 </section>
 
+
+<style id="rl-enrollment-v2">
+.rlEnroll{margin:16px 0;padding:18px;border:1px solid #38563c;border-radius:14px;background:linear-gradient(145deg,#132019,#09120d);color:#eef7ed}
+.rlEnroll h3{margin:0 0 8px}.rlEnroll p,.rlEnroll small{color:#a9bca9}.rlEnroll .rlEnrollRow{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.rlEnroll input{max-width:360px;width:100%;padding:10px;background:#08110b;color:white;border:1px solid #3b5940;border-radius:8px}
+.rlEnroll button{margin-top:8px}.rlEnrollStatus{font-size:12px;color:#c6ff82;margin-top:8px}
+.rlEnrollList{font-size:12px;color:#c2d1c2;margin-top:10px}
+</style>
+<script id="rl-enrollment-v2">
+const RL_ENROLL_TABLES={race:'rl_race_checkins',fun:'rl_fun_registrations',pay:'rl_championship_payments'};
+function rlChampRegistrationMarkup(c){return '';}
+
+function rlEnrollmentProfileName(){
+ const uid=cloudUser?.id;
+ const d=(db?.drivers||[]).find(x=>String(x.userId||x.user_id||x.authUserId||x.supabaseUserId||'')===String(uid));
+ return String(d?.name||d?.pilotName||d?.fullName||d?.nome||window.rlCurrentPilotName||cloudUser?.user_metadata?.full_name||cloudUser?.email||'Piloto');
+}
+
+function rlEnrollmentUser(){if(!cloudUser)throw Error('Entre na sua conta de piloto.');return {id:cloudUser.id,email:cloudUser.email||'',name:rlEnrollmentProfileName()}}
+async function rlSubmitChampProof(champId){
+ const status=document.getElementById('rlChampProofStatus-'+champId),file=document.getElementById('rlChampProof-'+champId)?.files?.[0];
+ try{
+  const me=rlEnrollmentUser();if(!file)throw Error('Selecione o comprovante PIX.');
+  if(file.size>8*1024*1024)throw Error('O arquivo deve ter até 8 MB.');
+  if(!['image/jpeg','image/png','image/webp','application/pdf'].includes(file.type))throw Error('Envie JPG, PNG, WEBP ou PDF.');
+  status.textContent='Enviando comprovante…';
+  const ext=(file.name.split('.').pop()||'pdf').toLowerCase().replace(/[^a-z0-9]/g,'')||'pdf';
+  const path=`${me.id}/championship-payments/${champId}/${crypto.randomUUID()}.${ext}`;
+  const {error:upErr}=await supabaseClient.storage.from('rookie-media').upload(path,file,{contentType:file.type,upsert:false});if(upErr)throw upErr;
+  const champ=db.championships.find(x=>String(x.id)===String(champId));
+  const {error}=await supabaseClient.from(RL_ENROLL_TABLES.pay).upsert({championship_id:String(champId),user_id:me.id,pilot_name:me.name,pilot_email:me.email,fee_amount:Number(champ?.registrationFee||0),proof_path:path,status:'pending',submitted_at:new Date().toISOString()},{onConflict:'championship_id,user_id'});
+  if(error)throw error;
+  const {error:regErr}=await supabaseClient.from('championship_registrations').upsert({championship_id:String(champId),user_id:me.id,pilot_name:me.name,status:'pending'},{onConflict:'championship_id,user_id'});
+  if(regErr)throw regErr;
+  status.textContent='Comprovante enviado à administração. Sua inscrição ficará pendente até a confirmação manual do PIX.';
+  await refreshPilotChampionshipActions();
+ }catch(e){status.textContent='Não foi possível enviar: '+e.message}
+}
+async function rlRegisterFun(eventId){
+ try{const me=rlEnrollmentUser();const {error}=await supabaseClient.from(RL_ENROLL_TABLES.fun).upsert({event_id:String(eventId),user_id:me.id,pilot_name:me.name,status:'confirmed',confirmed_at:new Date().toISOString()},{onConflict:'event_id,user_id'});if(error)throw error;alert('Presença no 4FUN confirmada!');await rlLoadFunRoster(eventId)}catch(e){alert('Falha no check-in 4FUN: '+e.message)}
+}
+async function rlLoadFunRoster(eventId){
+ const el=document.getElementById('rlFunRoster-'+eventId);if(!el)return;
+ try{const {data,error}=await supabaseClient.from(RL_ENROLL_TABLES.fun).select('pilot_name').eq('event_id',String(eventId)).eq('status','confirmed').order('confirmed_at');if(error)throw error;el.textContent=(data||[]).length+' confirmados'}catch(e){el.textContent='Lista de presença indisponível'}
+}
+async function rlConfirmRaceCheckin(raceId,button){
+ try{
+  const me=rlEnrollmentUser();if(button)button.disabled=true;
+  const {error}=await supabaseClient.from(RL_ENROLL_TABLES.race).upsert({race_id:String(raceId),user_id:me.id,pilot_name:me.name,confirmed_at:new Date().toISOString()},{onConflict:'race_id,user_id'});if(error)throw error;
+  if(button)button.textContent='✓ PRESENÇA CONFIRMADA';alert('Check-in da corrida confirmado!');
+ }catch(e){if(button)button.disabled=false;alert('Falha no check-in: '+e.message)}
+}
+async function rlAdminLoadPayments(){
+ if(!cloudIsAdmin)return alert('Acesso exclusivo da administração.');
+ const rows=document.getElementById('rlAdminPaymentsRows');if(!rows)return;
+ try{const {data,error}=await supabaseClient.from(RL_ENROLL_TABLES.pay).select('*').order('submitted_at',{ascending:false});if(error)throw error;
+ rows.innerHTML=(data||[]).map(x=>{const champ=db.championships.find(c=>String(c.id)===String(x.championship_id));const url=supabaseClient.storage.from('rookie-media').getPublicUrl(x.proof_path).data.publicUrl;return `<div class="rlEnrollList"><b>${esc(x.pilot_name||'Piloto')}</b> · ${esc(champ?.name||x.championship_id)} · <b>R$ ${Number(x.fee_amount??champ?.registrationFee??0).toFixed(2).replace('.',',')}</b> · ${esc(x.status)}<br><a href="${esc(url)}" target="_blank" rel="noopener">ABRIR COMPROVANTE</a> <button class="btn small" onclick="rlReviewChampPayment('${esc(x.id)}','approved')">CONFIRMAR PIX / APROVAR</button> <button class="btn danger small" onclick="rlReviewChampPayment('${esc(x.id)}','rejected')">RECUSAR</button></div>`}).join('')||'Nenhum comprovante recebido.'}catch(e){rows.textContent='Erro ao carregar: '+e.message}
+}
+async function rlReviewChampPayment(id,status){
+ if(!cloudIsAdmin)return;
+ try{const {error}=await supabaseClient.from(RL_ENROLL_TABLES.pay).update({status,reviewed_at:new Date().toISOString(),reviewed_by:cloudUser.id}).eq('id',id);if(error)throw error;rlAdminLoadPayments()}catch(e){alert('Erro: '+e.message)}
+}
+</script>
+
 </body></html>
 <style>/* Perfil sem cabeçalho duplicado: a foto do piloto aparece apenas na carteira Super Licença. */
 #superLicenseProfileContent .rl84DriverTop{display:none!important}
@@ -8238,6 +8336,36 @@ async function rlcSignTeamContract(){
     if(status)status.textContent='Não foi possível consultar/assinar: '+(e.message||String(e));
     if(button){button.disabled=false;button.innerHTML='<span>✍</span> ASSINAR CONTRATO <i>→</i>';}
   }
+}
+
+function rlPopulateFeeChampSelect(){
+ const sel=document.getElementById('rlFeeChampSelect');if(!sel)return;
+ sel.innerHTML='<option value="">Selecione um campeonato</option>'+db.championships.map(c=>`<option value="${esc(c.id)}">${esc(c.name)} · ${esc(c.season||'')}</option>`).join('');
+ if(sel.options.length>1){sel.value=String(db.championships[0].id);rlLoadChampFee();}
+}
+function rlLoadChampFee(){
+ const id=document.getElementById('rlFeeChampSelect')?.value;
+ const champ=db.championships.find(c=>String(c.id)===String(id));
+ const input=document.getElementById('rlFeeChampValue');if(input)input.value=Number(champ?.registrationFee||0).toFixed(2);
+}
+function rlSaveChampFee(){
+ if(!cloudIsAdmin)return alert('Acesso exclusivo da administração.');
+ const id=document.getElementById('rlFeeChampSelect')?.value;
+ const champ=db.championships.find(c=>String(c.id)===String(id));
+ const value=Number(document.getElementById('rlFeeChampValue')?.value);
+ if(!champ)return alert('Selecione um campeonato.');
+ if(!Number.isFinite(value)||value<0)return alert('Informe um valor válido.');
+ champ.registrationFee=Math.round(value*100)/100;
+ localStorage.setItem('rlm_portal_v2',JSON.stringify(db));
+ const status=document.getElementById('rlFeeChampStatus');
+ if(status)status.textContent='Salvando taxa no banco…';
+ try{
+  if(cloudReady&&cloudIsAdmin)await syncChangedDataToCloud();
+  else if(cloudIsAdmin)throw new Error('A conexão com o Supabase ainda não está pronta.');
+  else throw new Error('Entre com a conta administradora para salvar no banco.');
+  if(status)status.textContent='Taxa de R$ '+champ.registrationFee.toFixed(2).replace('.',',')+' salva para '+champ.name+'.';
+  if(typeof renderAll==='function')renderAll();
+ }catch(e){if(status)status.textContent='Falha ao salvar a taxa: '+e.message;alert('A taxa não foi sincronizada: '+e.message)}
 }
 </script>
 
