@@ -2997,6 +2997,25 @@ header .nav .rlAnimatedLogo img{display:block!important;width:100%!important;hei
 .rlDedicatedPay>label{display:block;margin:12px 0 6px;font-size:12px;color:#c5d6c5;font-weight:800}
 @media(max-width:600px){.rlDedicatedPay{padding:16px}.rlRegistrationFee strong{font-size:22px}}
 </style>
+<style id="rl-registration-contract-style">
+.rlContract{max-width:920px;margin:0 auto;padding:clamp(18px,3vw,34px);background:linear-gradient(145deg,rgba(17,29,20,.98),rgba(7,14,10,.98));border:1px solid #526a43;box-shadow:0 22px 65px #0008;position:relative;overflow:hidden}
+.rlContract:before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(#c6ff62,#467d2d)}
+.rlContractTop{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;padding-bottom:20px;border-bottom:1px solid #334735}
+.rlContractTop h2{font-size:clamp(23px,3vw,32px);margin:8px 0 3px}.rlContractTop p{color:#9eaf9e;margin:0;font-size:13px}
+.rlContractStamp{border:1px solid #8ebd4c;color:#c5ff6b;border-radius:9px;padding:9px 14px;text-align:center;font-weight:1000;letter-spacing:2px;transform:rotate(4deg)}.rlContractStamp small{font-size:8px;letter-spacing:1px}
+.rlContractChamp{padding:20px 0 17px}.rlContractChamp>span,.rlContractIdentity>span,.rlContractTeam>span{font-size:9px;letter-spacing:1.7px;color:#a9d85b;font-weight:900}.rlContractChamp h2{font-size:26px;margin:5px 0}.rlContractChamp p{color:#aab8aa;margin:0;font-size:13px}
+.rlContractSectionTitle{font-size:10px;letter-spacing:1.5px;color:#b8ed6b;font-weight:900;padding:13px 0 10px;border-top:1px solid #304333}
+.rlContractPilot{display:flex;align-items:center;gap:17px;padding:14px;background:#0a150d;border:1px solid #2d4832;border-radius:12px;margin-bottom:18px}
+.rlContractPhoto{width:112px;height:128px;flex:none;border-radius:9px;overflow:hidden;border:2px solid #a8df4e;background:#1c3020;box-shadow:0 0 20px #9bdc3c33}.rlContractPhoto img{width:100%;height:100%;object-fit:cover;display:block}.rlContractAvatarFallback{width:100%;height:100%;display:grid;place-items:center;font-size:42px;color:#c6ff69}
+.rlContractIdentity{min-width:0;flex:1}.rlContractIdentity h3{font-size:22px;margin:5px 0}.rlContractIdentity p{font-size:12px;color:#9fb09f;margin:0 0 13px;overflow-wrap:anywhere}
+.rlContractTeam{display:flex;flex-direction:column;gap:3px}.rlContractTeam b{font-size:15px;color:#f1f7ef}
+.rlContractVerified{font-size:9px;letter-spacing:1px;color:#b8e96b;border:1px solid #55733b;border-radius:7px;padding:8px;text-align:center;font-weight:900}
+.rlContractTerms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:14px}.rlContractTerms>div{display:flex;flex-direction:column;gap:8px;padding:13px;border-radius:9px;background:#0a150d;border:1px solid #2d4430}.rlContractTerms span{font-size:10px;color:#9caf9d}.rlContractTerms strong{font-size:23px;color:#c5ff69}.rlContractTerms b{font-size:12px}.rlContractPending{color:#f2cf68}
+.rlContractText{font-size:12px;line-height:1.7;color:#b3c1b3;padding:13px 15px;background:#101b12;border-left:3px solid #91c84a;border-radius:5px;margin:0 0 18px}
+.rlContractUpload{padding:15px;background:#0a150d;border:1px dashed #557444;border-radius:11px}.rlContractUpload label{display:block;font-size:10px;letter-spacing:.8px;font-weight:900;color:#b9e96c;margin-bottom:10px}.rlContractUpload input{display:block;width:100%;margin-bottom:12px;color:#c4d1c4}.rlContractUpload .btn{width:100%;min-height:46px}
+.rlContractFooter{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;border-top:1px solid #304333;padding-top:15px;margin-top:20px;color:#738875;font-size:9px;letter-spacing:1px;font-weight:900}
+@media(max-width:620px){.rlContractPilot{align-items:flex-start;flex-wrap:wrap}.rlContractPhoto{width:88px;height:104px}.rlContractVerified{margin-left:auto}.rlContractTerms{grid-template-columns:1fr}.rlContractTop{gap:8px}.rlContractStamp{padding:7px 9px}}
+</style>
 </head>
 <body>
 <div class="entryGate" id="entryGate">
@@ -4226,18 +4245,27 @@ async function requestChampionshipRegistration(champId){
 }
 function rlDedicatedRegistrationMarkup(c){
  const fee=Math.max(0,Number(c.registrationFee||0));
- return `<section class="rlEnroll rlDedicatedPay">
-  <div class="kicker">CAMPEONATO SELECIONADO</div><h2>${esc(c.name)}</h2>
-  <p>Temporada: <b>${esc(c.season||'—')}</b> · Categoria: <b>${esc(c.category||'—')}</b></p>
-  <div class="rlRegistrationFee"><span>Taxa de inscrição</span><strong>R$ ${fee.toFixed(2).replace('.',',')}</strong></div>
-  <h3>Dados do piloto</h3><p class="rlPayHint">Nome e identificação obtidos automaticamente do seu perfil.</p>
-  <div class="rlRegistrationPilot"><b>${esc(rlEnrollmentProfileName())}</b><span>${esc(cloudUser?.email||'')}</span></div>
-  <h3>Pagamento via PIX</h3><p>Faça o pagamento da taxa e anexe o comprovante abaixo. A inscrição será enviada à administração para conferência.</p>
-  <label for="rlChampProof-${esc(c.id)}">Comprovante PIX (JPG, PNG, WEBP ou PDF)</label>
-  <div class="rlEnrollRow"><input id="rlChampProof-${esc(c.id)}" type="file" accept="image/jpeg,image/png,image/webp,application/pdf">
-  <button class="btn" type="button" onclick="rlSubmitChampProof('${esc(c.id)}')">ENVIAR COMPROVANTE À ADMINISTRAÇÃO</button></div>
-  <div class="rlEnrollStatus" id="rlChampProofStatus-${esc(c.id)}">Após o envio, aguarde a aprovação da administração.</div>
+ const driver=rlEnrollmentProfileDriver();
+ const pilotName=rlEnrollmentProfileName();
+ const team=String(driver?.team||'Equipe não informada');
+ const photo=driver?.profile_photo_url||driver?.profilePhotoUrl||'';
+ const photoHtml=photo?`<img src="${esc(photo)}" alt="Foto de ${esc(pilotName)}" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'"><span class="rlContractAvatarFallback" style="display:none">🏎</span>`:`<span class="rlContractAvatarFallback">🏎</span>`;
+ return `<section class="rlEnroll rlDedicatedPay rlContract">
+  <div class="rlContractTop"><div><div class="kicker">ROOKIE LEAGUE MOTORSPORT · DOCUMENTO DE INSCRIÇÃO</div><h2>Termo de inscrição no campeonato</h2><p>Ficha de adesão e confirmação de participação</p></div><div class="rlContractStamp">RL<br><small>OFICIAL</small></div></div>
+  <div class="rlContractChamp"><span>CAMPEONATO SELECIONADO</span><h2>${esc(c.name)}</h2><p>Temporada <b>${esc(c.season||'—')}</b> <i>•</i> Categoria <b>${esc(c.category||'—')}</b></p></div>
+  <div class="rlContractSectionTitle">01 · IDENTIFICAÇÃO DO PILOTO</div>
+  <div class="rlContractPilot"><div class="rlContractPhoto">${photoHtml}</div><div class="rlContractIdentity"><span>PILOTO INSCRITO</span><h3>${esc(pilotName)}</h3><p>${esc(cloudUser?.email||'')}</p><div class="rlContractTeam"><span>EQUIPE</span><b>${esc(team)}</b></div></div><div class="rlContractVerified">PERFIL<br>VINCULADO</div></div>
+  <div class="rlContractSectionTitle">02 · CONDIÇÕES DA INSCRIÇÃO</div>
+  <div class="rlContractTerms"><div><span>Taxa de inscrição</span><strong>R$ ${fee.toFixed(2).replace('.',',')}</strong></div><div><span>Forma de inscrição</span><b>${fee>0?'PIX · Comprovante manual':'Inscrição gratuita'}</b></div><div><span>Situação</span><b class="${fee>0?'rlContractPending':''}">${fee>0?'AGUARDANDO PAGAMENTO':'LIBERAÇÃO IMEDIATA'}</b></div></div>
+  <p class="rlContractText">${fee>0?'Ao enviar o comprovante, o piloto solicita sua inscrição neste campeonato. A participação será considerada confirmada somente após a conferência do pagamento e aprovação pela administração da Rookie League Motorsport.':'Este campeonato não possui taxa de inscrição. Basta confirmar abaixo para registrar sua participação, sem PIX e sem envio de comprovante.'}</p>
+  ${fee>0?`<div class="rlContractSectionTitle">03 · COMPROVANTE DE PAGAMENTO</div>
+  <div class="rlContractUpload"><label for="rlChampProof-${esc(c.id)}">ANEXAR COMPROVANTE PIX (JPG, PNG, WEBP OU PDF)</label><input id="rlChampProof-${esc(c.id)}" type="file" accept="image/jpeg,image/png,image/webp,application/pdf"><button class="btn" type="button" onclick="rlSubmitChampProof('${esc(c.id)}')">ENVIAR INSCRIÇÃO À ADMINISTRAÇÃO</button><div class="rlEnrollStatus" id="rlChampProofStatus-${esc(c.id)}">Após o envio, sua solicitação ficará pendente de conferência.</div></div>`:`<div class="rlContractSectionTitle">03 · CONFIRMAÇÃO DA INSCRIÇÃO</div><div class="rlContractUpload"><button class="btn" type="button" onclick="rlConfirmFreeChampionship('${esc(c.id)}')">CONFIRMAR INSCRIÇÃO GRATUITA</button><div class="rlEnrollStatus" id="rlChampProofStatus-${esc(c.id)}">Não é necessário pagamento nem comprovante.</div></div>`}
+  <div class="rlContractFooter"><span>ROOKIE LEAGUE MOTORSPORT</span><span>FICHA DE INSCRIÇÃO DIGITAL · ${new Date().getFullYear()}</span></div>
  </section>`;
+}
+function rlEnrollmentProfileDriver(){
+ const uid=cloudUser?.id;
+ return (db?.drivers||[]).find(x=>String(x.userId||x.user_id||x.authUserId||x.supabaseUserId||'')===String(uid))||null;
 }
 function refreshCarUrlAdmin(){
  const sel=document.getElementById('carUrlChamp');if(!sel)return;
@@ -7936,6 +7964,20 @@ function rlEnrollmentProfileName(){
 }
 
 function rlEnrollmentUser(){if(!cloudUser)throw Error('Entre na sua conta de piloto.');return {id:cloudUser.id,email:cloudUser.email||'',name:rlEnrollmentProfileName()}}
+async function rlConfirmFreeChampionship(champId){
+ const status=document.getElementById('rlChampProofStatus-'+champId);
+ try{
+  const me=rlEnrollmentUser();
+  const champ=db.championships.find(x=>String(x.id)===String(champId));
+  if(!champ)throw Error('Campeonato não encontrado.');
+  if(Number(champ.registrationFee||0)>0)throw Error('Este campeonato possui taxa. Envie o comprovante PIX.');
+  status.textContent='Registrando sua inscrição…';
+  const {error}=await supabaseClient.from('championship_registrations').upsert({championship_id:String(champId),user_id:me.id,pilot_name:me.name,status:'approved'},{onConflict:'championship_id,user_id'});
+  if(error)throw error;
+  status.textContent='Inscrição gratuita confirmada! Você já está registrado neste campeonato.';
+  await refreshPilotChampionshipActions();
+ }catch(e){status.textContent='Não foi possível confirmar: '+e.message}
+}
 async function rlSubmitChampProof(champId){
  const status=document.getElementById('rlChampProofStatus-'+champId),file=document.getElementById('rlChampProof-'+champId)?.files?.[0];
  try{
